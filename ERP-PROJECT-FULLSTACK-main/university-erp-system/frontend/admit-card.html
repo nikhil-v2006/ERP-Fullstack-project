@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admit Card | Stanford ERP</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#dc2626" />
+    <link rel="apple-touch-icon" href="icons/icon.svg" />
+    <link rel="stylesheet" href="css/chat.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar glass">
+        <button class="collapse-btn" type="button" onclick="toggleSidebar()">Menu</button>
+        <!-- Stanford University Logo -->
+        <div class="flex flex-col items-center gap-3 mb-6">
+          <div class="w-14 h-14 rounded-full bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center shadow-lg">
+            <div class="text-white font-bold text-lg text-center">
+              <div class="text-xl leading-none">S</div>
+              <div class="text-xs leading-none mt-1">U</div>
+            </div>
+          </div>
+          <h2 class="text-xl font-semibold text-center">Stanford Student</h2>
+        </div>
+        <nav class="space-y-2">
+          <a href="student-dashboard-isolated.html"><span>Dashboard</span></a>
+          <a href="admit-card.html" class="active"><span>Admit Card</span></a>
+          <a href="attendance.html"><span>Attendance</span></a>
+          <a href="courses.html"><span>Courses</span></a>
+          <a href="timetable.html"><span>Time Table</span></a>
+          <a href="results.html"><span>Report Card</span></a>
+          <a href="fees.html"><span>Fees</span></a>
+          <a href="placements.html"><span>Placements</span></a>
+          <a href="feedback.html"><span>Feedback</span></a>
+          <a href="grievance.html"><span>Grievance</span></a>
+        </nav>
+        <button class="btn-primary" onclick="logout()"><span>Logout</span></button>
+      </aside>
+
+      <main>
+        <div class="topbar">
+          <div>
+            <h1 class="text-2xl font-semibold">Admit Card</h1>
+            <p class="text-sm text-slate-300">Download your examination admit card</p>
+          </div>
+          <div class="topbar-actions">
+            <button id="themeToggle" class="icon-btn" type="button" aria-label="Theme toggle" onclick="toggleTheme()">🌙</button>
+            <button class="icon-btn relative" type="button" aria-label="Notifications" onclick="showNotifications()">
+              🔔<span class="notification-dot"></span>
+            </button>
+            <div class="profile" onclick="toggleProfileMenu()">
+              <div class="avatar"></div>
+              <div class="hidden md:block">
+                <p class="text-sm font-semibold">Student</p>
+                <p class="text-xs text-slate-400">View profile</p>
+              </div>
+            </div>
+            <div id="profileMenu" class="dropdown glass-strong">
+              <a href="#">Profile</a>
+              <a href="#">Settings</a>
+              <a href="#" onclick="logout()">Logout</a>
+            </div>
+            <div class="badge">Semester <span id="studentSemester">-</span></div>
+          </div>
+        </div>
+
+        <section class="px-8 py-6">
+          <div class="glass p-8 rounded-2xl max-w-2xl mx-auto" data-aos="fade-up">
+            <div class="text-center mb-8">
+              <div class="w-32 h-32 mx-auto mb-4 rounded-full bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center">
+                <span class="text-white text-4xl font-bold">S</span>
+              </div>
+              <h2 class="text-3xl font-bold mb-2">Stanford University</h2>
+              <p class="text-slate-400">Examination Admit Card</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-6 mb-8">
+              <div>
+                <p class="text-sm text-slate-400">Student Name</p>
+                <p class="font-semibold" id="studentName">Loading...</p>
+              </div>
+              <div>
+                <p class="text-sm text-slate-400">Roll Number</p>
+                <p class="font-semibold" id="rollNumber">Loading...</p>
+              </div>
+              <div>
+                <p class="text-sm text-slate-400">Department</p>
+                <p class="font-semibold" id="department">Loading...</p>
+              </div>
+              <div>
+                <p class="text-sm text-slate-400">Semester</p>
+                <p class="font-semibold" id="semester">Loading...</p>
+              </div>
+            </div>
+
+            <div class="border-t border-slate-700 pt-6 mb-6">
+              <h3 class="font-semibold mb-4">Examination Details</h3>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <p class="text-sm text-slate-400">Examination</p>
+                  <p class="font-semibold">Mid-Term Examination</p>
+                </div>
+                <div>
+                  <p class="text-sm text-slate-400">Academic Year</p>
+                  <p class="font-semibold">2023-2024</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex gap-4 justify-center">
+              <button class="btn-primary" onclick="downloadAdmitCard()">
+                📥 Download Admit Card
+              </button>
+              <button class="btn-primary" onclick="printAdmitCard()">
+                🖨️ Print Admit Card
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+    <script src="js/ui-components.js"></script>
+    <script src="js/theme-manager.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      AOS.init();
+      
+      // Load student data
+      document.addEventListener('DOMContentLoaded', function() {
+        const userInfo = JSON.parse(localStorage.getItem('user_info') || '{}');
+        document.getElementById('studentName').textContent = userInfo.name || 'Student Name';
+        document.getElementById('rollNumber').textContent = userInfo.erp_id || 'STU001';
+        document.getElementById('department').textContent = userInfo.department || 'Computer Science';
+        document.getElementById('semester').textContent = userInfo.year ? `Year ${userInfo.year}` : 'Year 2';
+      });
+
+      function downloadAdmitCard() {
+        if (window.toastManager) {
+          window.toastManager.success('Admit card downloaded successfully!');
+        }
+      }
+
+      function printAdmitCard() {
+        window.print();
+        if (window.toastManager) {
+          window.toastManager.success('Print dialog opened!');
+        }
+      }
+
+      function toggleTheme() {
+        const body = document.body;
+        const currentTheme = body.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        
+        body.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        
+        const themeBtn = document.getElementById('themeToggle');
+        if (themeBtn) {
+          themeBtn.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+        }
+        
+        if (window.toastManager) {
+          window.toastManager.success(`Switched to ${newTheme} mode`);
+        }
+      }
+
+      function showNotifications() {
+        if (window.toastManager) {
+          window.toastManager.info('You have 3 new notifications');
+        }
+      }
+
+      function toggleProfileMenu() {
+        const profileMenu = document.getElementById('profileMenu');
+        if (profileMenu) {
+          profileMenu.style.display = profileMenu.style.display === 'block' ? 'none' : 'block';
+        }
+      }
+
+      document.addEventListener('click', function(event) {
+        const profile = document.querySelector('.profile');
+        const profileMenu = document.getElementById('profileMenu');
+        
+        if (profile && profileMenu && !profile.contains(event.target)) {
+          profileMenu.style.display = 'none';
+        }
+      });
+    </script>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.js"></script>
+    <script src="js/chat.js"></script>
+  <script>
+  function toggleSidebar() {
+    const sidebar = document.querySelector('.sidebar');
+    if (sidebar) {
+      sidebar.classList.toggle('collapsed');
+    }
+  }
+
+  function logout() {
+    localStorage.removeItem('user_info');
+    localStorage.removeItem('token');
+    localStorage.removeItem('refresh_token');
+    window.location.href = 'login.html';
+  }
+</script></body>
+</html>
+
+

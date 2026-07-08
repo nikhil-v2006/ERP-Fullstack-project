@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stanford University | ERP & Campus Portal</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#dc2626" />
+    <link rel="apple-touch-icon" href="icons/icon.svg" />
+    <link rel="stylesheet" href="css/chat.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-content">
+        <div data-aos="fade-right">
+          <!-- Stanford University Logo -->
+          <div class="flex items-center gap-4 mb-6">
+            <img src="img/logo.png" alt="Stanford University Logo" class="w-20 h-20 object-contain drop-shadow-xl" data-aos="zoom-in">
+            <div>
+              <div class="badge">Stanford ERP Portal</div>
+              <h1 class="text-4xl md:text-5xl font-bold mt-2">
+                Stanford University
+              </h1>
+              <p class="text-xl text-slate-300">Enterprise Resource Planning</p>
+            </div>
+          </div>
+          <p class="text-lg text-slate-300 mt-4">
+            One unified platform for academics, administration, research operations, and student success.
+          </p>
+          <div class="mt-6 flex gap-4">
+            <a href="login.html" class="btn-primary">Secure Login</a>
+            <button class="btn-primary" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+              Explore Modules
+            </button>
+          </div>
+        </div>
+        <div class="glass p-6 rounded-3xl" data-aos="zoom-in">
+          <h3 class="text-xl font-semibold">Campus Analytics</h3>
+          <p class="text-sm text-slate-300 mt-2">Stanford facts at a glance</p>
+          <div class="feature-grid">
+            <div class="glass feature-card">
+              <p class="text-sm text-slate-400">Undergraduate Students</p>
+              <p class="text-2xl font-semibold mt-2" data-counter="7289">0</p>
+            </div>
+            <div class="glass feature-card">
+              <p class="text-sm text-slate-400">Graduate Students</p>
+              <p class="text-2xl font-semibold mt-2" data-counter="10025">0</p>
+            </div>
+            <div class="glass feature-card">
+              <p class="text-sm text-slate-400">Campus Acres</p>
+              <p class="text-2xl font-semibold mt-2" data-counter="8353">0</p>
+            </div>
+            <div class="glass feature-card">
+              <p class="text-sm text-slate-400">Faculty Members</p>
+              <p class="text-2xl font-semibold mt-2" data-counter="2402">0</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="about" class="px-6 py-16 max-w-6xl mx-auto">
+      <div class="text-center" data-aos="fade-up">
+        <h2 class="text-3xl font-semibold">Integrated Stanford Operations</h2>
+        <p class="text-slate-300 mt-3">
+          Built for large universities with secure workflows for students, faculty, and administrators.
+        </p>
+      </div>
+      <div class="marquee mt-8" data-aos="fade-up">
+        <div class="marquee-track">
+          <div class="marquee-item">Research • Innovation • Impact</div>
+          <div class="marquee-item">Admissions • Financial Aid</div>
+          <div class="marquee-item">Libraries • Special Collections</div>
+          <div class="marquee-item">Athletics • Cardinal Spirit</div>
+          <div class="marquee-item">Housing • Residential Communities</div>
+          <div class="marquee-item">Wellness • Student Life</div>
+          <div class="marquee-item">Global • Interdisciplinary</div>
+          <div class="marquee-item">Research • Innovation • Impact</div>
+          <div class="marquee-item">Admissions • Financial Aid</div>
+          <div class="marquee-item">Libraries • Special Collections</div>
+          <div class="marquee-item">Athletics • Cardinal Spirit</div>
+          <div class="marquee-item">Housing • Residential Communities</div>
+          <div class="marquee-item">Wellness • Student Life</div>
+          <div class="marquee-item">Global • Interdisciplinary</div>
+        </div>
+      </div>
+      <div class="feature-grid mt-10">
+        <div class="glass feature-card" data-aos="fade-up">
+          <h3 class="text-lg font-semibold">Student Experience</h3>
+          <p class="text-sm text-slate-300 mt-2">Advising, attendance, results, feedback, placements, and grievances.</p>
+        </div>
+        <div class="glass feature-card" data-aos="fade-up" data-aos-delay="100">
+          <h3 class="text-lg font-semibold">Faculty Control</h3>
+          <p class="text-sm text-slate-300 mt-2">Assessments, mentoring, course materials, and communications.</p>
+        </div>
+        <div class="glass feature-card" data-aos="fade-up" data-aos-delay="200">
+          <h3 class="text-lg font-semibold">Admin Intelligence</h3>
+          <p class="text-sm text-slate-300 mt-2">Admissions, departments, course planning, analytics.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-6 pb-16 max-w-6xl mx-auto">
+      <div class="glass p-8 rounded-3xl" data-aos="fade-up">
+        <h3 class="text-2xl font-semibold">Stanford at a Glance</h3>
+        <div class="grid md:grid-cols-2 gap-6 mt-6 text-slate-300">
+          <div>
+            <p>Founded in 1885 by Leland and Jane Stanford; opened in 1891.</p>
+            <p class="mt-2">Campus spans 8,353 acres with approximately 630 buildings.</p>
+          </div>
+          <div>
+            <p>Enrollment (Autumn 2025): 7,289 undergraduates and 10,025 graduate students.</p>
+            <p class="mt-2">Faculty: 2,402 members across seven schools.</p>
+          </div>
+        </div>
+        <div class="mt-8">
+          <h4 class="text-lg font-semibold">Seven Schools</h4>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-3 mt-3 text-sm text-slate-300">
+            <div class="glass-strong p-3 rounded-xl">Graduate School of Business</div>
+            <div class="glass-strong p-3 rounded-xl">Graduate School of Education</div>
+            <div class="glass-strong p-3 rounded-xl">School of Engineering</div>
+            <div class="glass-strong p-3 rounded-xl">School of Humanities & Sciences</div>
+            <div class="glass-strong p-3 rounded-xl">School of Law</div>
+            <div class="glass-strong p-3 rounded-xl">School of Medicine</div>
+            <div class="glass-strong p-3 rounded-xl">Doerr School of Sustainability</div>
+          </div>
+        </div>
+        <div class="mt-8 grid md:grid-cols-2 gap-6 text-slate-300">
+          <div>
+            <h4 class="text-lg font-semibold">Leadership</h4>
+            <p class="mt-2">President: Jonathan Levin</p>
+            <p>Provost: Jenny Martinez</p>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold">Research</h4>
+            <p class="mt-2">7,500+ externally sponsored projects</p>
+            <p>$2.3B sponsored support revenue (FY 2025)</p>
+            <p>15 independent labs, centers, and institutes</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-6 pb-16 max-w-6xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-6">
+        <div class="glass p-8 rounded-3xl" data-aos="fade-up">
+          <h3 class="text-2xl font-semibold">University Finances</h3>
+          <p class="text-slate-300 mt-4">
+            Stanford operates a $9.7B consolidated budget for FY 2024–25, supporting teaching,
+            scholarship, research, and SLAC.
+          </p>
+          <div class="grid grid-cols-2 gap-4 mt-6 text-sm text-slate-300">
+            <div class="glass-strong p-3 rounded-xl">Endowment: $37.6B (Aug 31, 2024)</div>
+            <div class="glass-strong p-3 rounded-xl">Endowment payout: $1.8B (FY 2024–25)</div>
+            <div class="glass-strong p-3 rounded-xl">Sponsored research: 17% of funds</div>
+            <div class="glass-strong p-3 rounded-xl">Health care services: 24% of funds</div>
+          </div>
+        </div>
+        <div class="glass p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="100">
+          <h3 class="text-2xl font-semibold">Libraries & Resources</h3>
+          <p class="text-slate-300 mt-4">
+            Stanford Libraries include 20 campus libraries, over 12 million items,
+            and 50 subject specialists supporting research and learning.
+          </p>
+          <div class="grid grid-cols-2 gap-4 mt-6 text-sm text-slate-300">
+            <div class="glass-strong p-3 rounded-xl">Stanford Digital Repository</div>
+            <div class="glass-strong p-3 rounded-xl">Cecil H. Green Library</div>
+            <div class="glass-strong p-3 rounded-xl">Special Collections</div>
+            <div class="glass-strong p-3 rounded-xl">Data & Digital Services</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-6 pb-16 max-w-6xl mx-auto">
+      <div class="marquee reverse" data-aos="fade-up">
+        <div class="marquee-track">
+          <div class="marquee-item">Graduate School of Business</div>
+          <div class="marquee-item">Graduate School of Education</div>
+          <div class="marquee-item">School of Engineering</div>
+          <div class="marquee-item">School of Humanities & Sciences</div>
+          <div class="marquee-item">School of Law</div>
+          <div class="marquee-item">School of Medicine</div>
+          <div class="marquee-item">Doerr School of Sustainability</div>
+          <div class="marquee-item">Graduate School of Business</div>
+          <div class="marquee-item">Graduate School of Education</div>
+          <div class="marquee-item">School of Engineering</div>
+          <div class="marquee-item">School of Humanities & Sciences</div>
+          <div class="marquee-item">School of Law</div>
+          <div class="marquee-item">School of Medicine</div>
+          <div class="marquee-item">Doerr School of Sustainability</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-6 pb-16 max-w-6xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-6">
+        <div class="glass p-8 rounded-3xl" data-aos="fade-up">
+          <h3 class="text-2xl font-semibold">Admissions & Financial Aid</h3>
+          <p class="text-slate-300 mt-4">
+            Stanford’s need-based aid covers tuition for families earning under $150,000
+            and covers tuition, room, and board for families under $100,000 (with typical assets).
+          </p>
+          <div class="grid grid-cols-2 gap-4 mt-6 text-sm text-slate-300">
+            <div class="glass-strong p-3 rounded-xl">72% of undergrads receive aid (2023/24)</div>
+            <div class="glass-strong p-3 rounded-xl">87% of recent grads had no student debt</div>
+            <div class="glass-strong p-3 rounded-xl">No tuition under $150k income</div>
+            <div class="glass-strong p-3 rounded-xl">No tuition + room + board under $100k</div>
+          </div>
+        </div>
+        <div class="glass p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="100">
+          <h3 class="text-2xl font-semibold">Athletics</h3>
+          <p class="text-slate-300 mt-4">
+            Stanford sponsors 36 varsity sports (20 women, 16 men) and 50 club sports.
+          </p>
+          <div class="grid grid-cols-2 gap-4 mt-6 text-sm text-slate-300">
+            <div class="glass-strong p-3 rounded-xl">167 NCAA team titles overall</div>
+            <div class="glass-strong p-3 rounded-xl">136 NCAA team titles (current record)</div>
+            <div class="glass-strong p-3 rounded-xl">48-season NCAA team title streak</div>
+            <div class="glass-strong p-3 rounded-xl">2023–24: 4 national championships</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-6 pb-16 max-w-6xl mx-auto">
+      <div class="glass p-8 rounded-3xl" data-aos="fade-up">
+        <h3 class="text-2xl font-semibold">Campus Life & Housing</h3>
+        <p class="text-slate-300 mt-4">
+          As of autumn 2024, 7,108 students live in university-provided undergraduate housing and
+          7,095 students live in university-provided graduate housing.
+        </p>
+        <div class="grid md:grid-cols-2 gap-4 mt-6 text-sm text-slate-300">
+          <div class="glass-strong p-3 rounded-xl">Housing guaranteed for entering first-years for four years</div>
+          <div class="glass-strong p-3 rounded-xl">97% of eligible undergrads live on campus</div>
+          <div class="glass-strong p-3 rounded-xl">80 undergraduate housing facilities</div>
+          <div class="glass-strong p-3 rounded-xl">72% of eligible grads live in university housing</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-6 pb-16 max-w-6xl mx-auto">
+      <div class="glass p-8 rounded-3xl" data-aos="fade-up">
+        <h3 class="text-2xl font-semibold">Why Stanford ERP</h3>
+        <div class="grid md:grid-cols-3 gap-6 mt-6">
+          <div>
+            <p class="text-slate-300">Role-based access with JWT security & encrypted credentials.</p>
+          </div>
+          <div>
+            <p class="text-slate-300">Futuristic UI with glassmorphism, gradients, and motion.</p>
+          </div>
+          <div>
+            <p class="text-slate-300">Modular APIs for attendance, results, placements, and more.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      © 2026 Stanford University ERP. All rights reserved.
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="js/ui-components.js"></script>
+    <script src="js/theme-manager.js"></script>
+    <script src="js/performance.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.js"></script>
+    <script src="js/chat.js"></script>
+  </body>
+</html>
+

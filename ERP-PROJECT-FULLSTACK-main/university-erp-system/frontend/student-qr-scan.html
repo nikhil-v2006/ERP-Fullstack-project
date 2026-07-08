@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QR Attendance Scan | Stanford ERP</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#dc2626" />
+    <link rel="apple-touch-icon" href="icons/icon.svg" />
+    <link rel="stylesheet" href="css/chat.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar glass">
+        <button class="collapse-btn" type="button" onclick="toggleSidebar()">Menu</button>
+        <!-- Stanford University Logo -->
+        <div class="flex flex-col items-center gap-3 mb-6">
+          <img src="img/logo.png" alt="University Logo" class="w-16 h-16 object-contain drop-shadow-md">
+          <h2 class="text-xl font-semibold text-center">Stanford Student</h2>
+        </div>
+        <nav class="space-y-2">
+          <a href="student-dashboard-isolated.html"><span>Dashboard</span></a>
+          <a href="student-qr-scan.html" class="active"><span>QR Attendance</span></a>
+          <a href="attendance.html"><span>Attendance</span></a>
+          <a href="courses.html"><span>Courses</span></a>
+          <a href="timetable.html"><span>Time Table</span></a>
+          <a href="results.html"><span>Report Card</span></a>
+        </nav>
+        <button class="btn-primary" onclick="logout()"><span>Logout</span></button>
+      </aside>
+
+      <main>
+        <div class="topbar">
+          <div>
+            <h1 class="text-2xl font-semibold">QR Attendance Scanner</h1>
+            <p class="text-sm text-slate-300">Scan QR codes or enter codes to mark attendance</p>
+          </div>
+          <div class="topbar-actions">
+            <button id="themeToggle" class="icon-btn" type="button" aria-label="Theme toggle" onclick="toggleTheme()">🌙</button>
+            <button class="icon-btn relative" type="button" aria-label="Notifications" onclick="showNotifications()">
+              🔔<span class="notification-dot"></span>
+            </button>
+            <div class="profile" onclick="toggleProfileMenu()">
+              <div class="avatar"></div>
+              <div class="hidden md:block">
+                <p class="text-sm font-semibold">Student</p>
+                <p class="text-xs text-slate-400">View profile</p>
+              </div>
+            </div>
+            <div id="profileMenu" class="dropdown glass-strong">
+              <a href="#">Profile</a>
+              <a href="#">Settings</a>
+              <a href="#" onclick="logout()">Logout</a>
+            </div>
+          </div>
+        </div>
+
+        <section class="px-8 py-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- QR Scanner -->
+            <div class="glass p-6 rounded-2xl" data-aos="fade-up">
+              <h2 class="text-xl font-semibold mb-4">Scan QR Code</h2>
+              
+              <div class="mb-4">
+                <div id="qr-reader" class="w-full bg-black rounded-lg overflow-hidden" style="height: 300px;"></div>
+              </div>
+
+              <div class="flex gap-4">
+                <button id="startScanBtn" class="btn-primary" onclick="startScanning()">Start Camera</button>
+                <button id="stopScanBtn" class="btn-primary" onclick="stopScanning()" disabled>Stop Camera</button>
+              </div>
+
+              <div class="mt-4 text-center">
+                <p class="text-sm text-slate-400">Scan Status: <span id="scanStatus" class="text-yellow-400">Ready</span></p>
+              </div>
+            </div>
+
+            <!-- Manual Code Entry -->
+            <div class="glass p-6 rounded-2xl" data-aos="fade-up" data-aos-delay="100">
+              <h2 class="text-xl font-semibold mb-4">Manual Code Entry</h2>
+              
+              <div class="mb-6">
+                <label class="block text-sm text-slate-300 mb-2">Enter Attendance Code</label>
+                <input type="text" id="attendanceCode" class="input w-full text-center text-2xl font-mono" placeholder="Enter 8-digit code" maxlength="8">
+              </div>
+
+              <button class="btn-primary w-full mb-6" onclick="submitAttendanceCode()">Submit Attendance</button>
+
+              <!-- Recent Attendance -->
+              <div>
+                <h3 class="font-semibold mb-3">Today's Attendance</h3>
+                <div id="todayAttendance" class="space-y-3">
+                  <div class="text-center text-sm text-slate-400">No attendance marked today</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Attendance History -->
+          <div class="glass p-6 rounded-2xl mt-8" data-aos="fade-up" data-aos-delay="200">
+            <h2 class="text-xl font-semibold mb-4">Attendance History</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+              <div class="text-center">
+                <h3 class="text-2xl font-bold text-green-400" id="weekPresent">0</h3>
+                <p class="text-sm text-slate-400">This Week</p>
+              </div>
+              <div class="text-center">
+                <h3 class="text-2xl font-bold text-blue-400" id="monthPresent">0</h3>
+                <p class="text-sm text-slate-400">This Month</p>
+              </div>
+              <div class="text-center">
+                <h3 class="text-2xl font-bold text-yellow-400" id="semesterPresent">0</h3>
+                <p class="text-sm text-slate-400">This Semester</p>
+              </div>
+              <div class="text-center">
+                <h3 class="text-2xl font-bold text-purple-400" id="attendancePercentage">0%</h3>
+                <p class="text-sm text-slate-400">Overall</p>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Course</th>
+                    <th>Section</th>
+                    <th>Time</th>
+                    <th>Method</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="attendanceHistory">
+                  <tr>
+                    <td colspan="6" class="text-center text-slate-400">No attendance records found</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+    <script src="js/ui-components.js"></script>
+    <script src="js/theme-manager.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      AOS.init();
+
+      let html5QrCode;
+      let isScanning = false;
+
+      // Initialize QR Scanner
+      function startScanning() {
+        const qrReader = document.getElementById('qr-reader');
+        
+        html5QrCode = new Html5Qrcode("qr-reader");
+        
+        const config = { 
+          fps: 10, 
+          qrbox: { width: 250, height: 250 } 
+        };
+
+        html5QrCode.start(
+          { facingMode: "environment" },
+          config,
+          (decodedText, decodedResult) => {
+            onScanSuccess(decodedText);
+          },
+          (errorMessage) => {
+            // Handle scan error silently
+          }
+        ).then(() => {
+          isScanning = true;
+          document.getElementById('startScanBtn').disabled = true;
+          document.getElementById('stopScanBtn').disabled = false;
+          document.getElementById('scanStatus').textContent = 'Scanning...';
+          document.getElementById('scanStatus').className = 'text-green-400';
+        }).catch((err) => {
+          console.error(`Unable to start scanning: ${err}`);
+          if (window.toastManager) {
+            window.toastManager.error('Unable to access camera. Please check permissions.');
+          }
+        });
+      }
+
+      // Stop scanning
+      function stopScanning() {
+        if (html5QrCode && isScanning) {
+          html5QrCode.stop().then(() => {
+            isScanning = false;
+            document.getElementById('startScanBtn').disabled = false;
+            document.getElementById('stopScanBtn').disabled = true;
+            document.getElementById('scanStatus').textContent = 'Stopped';
+            document.getElementById('scanStatus').className = 'text-red-400';
+          }).catch((err) => {
+            console.error(`Unable to stop scanning: ${err}`);
+          });
+        }
+      }
+
+      // Handle successful scan
+      function onScanSuccess(decodedText) {
+        let code = decodedText;
+        
+        try {
+          // Attempt to parse as JSON in case it's from the faculty QR
+          const data = JSON.parse(decodedText);
+          if (data && data.code) {
+            code = data.code;
+          }
+        } catch (e) {
+          // Not JSON, assume it's a direct code
+        }
+
+        // Validate the code (now 8 characters)
+        if (code.length === 8 && /^[A-Z0-9]+$/.test(code)) {
+          markAttendance(code, 'QR Scan');
+          stopScanning();
+        } else {
+          if (window.toastManager) {
+            window.toastManager.error('Invalid QR code format. Please try again.');
+          }
+        }
+      }
+
+      // Submit manual attendance code
+      function submitAttendanceCode() {
+        const code = document.getElementById('attendanceCode').value;
+        
+        if (!code) {
+          if (window.toastManager) {
+            window.toastManager.error('Please enter attendance code');
+          }
+          return;
+        }
+
+        if (code.length !== 8) {
+          if (window.toastManager) {
+            window.toastManager.error('Code must be 8 characters long');
+          }
+          return;
+        }
+
+        markAttendance(code, 'Manual Entry');
+        document.getElementById('attendanceCode').value = '';
+      }
+
+      // Mark attendance
+      function markAttendance(code, method) {
+        const userInfo = JSON.parse(localStorage.getItem('user_info') || '{}');
+        const studentId = userInfo.erp_id || 'STU001';
+        
+        const attendanceData = {
+          studentId: studentId,
+          code: code,
+          method: method,
+          timestamp: new Date(),
+          course: 'CS201', // In real app, this would be determined by the code
+          section: 'A',
+          status: 'Present'
+        };
+
+        // Add to today's attendance
+        addToTodayAttendance(attendanceData);
+        
+        // Add to history
+        addToAttendanceHistory(attendanceData);
+        
+        // Update statistics
+        updateAttendanceStats();
+
+        if (window.toastManager) {
+          window.toastManager.success(`Attendance marked successfully via ${method}!`);
+        }
+      }
+
+      // Add to today's attendance
+      function addToTodayAttendance(data) {
+        const todayContainer = document.getElementById('todayAttendance');
+        
+        if (todayContainer.querySelector('.text-center')) {
+          todayContainer.innerHTML = '';
+        }
+
+        const attendanceItem = document.createElement('div');
+        attendanceItem.className = 'glass p-3 rounded-lg';
+        attendanceItem.innerHTML = `
+          <div class="flex justify-between items-center">
+            <div>
+              <p class="font-semibold">${data.course} - Section ${data.section}</p>
+              <p class="text-sm text-slate-400">${data.method} • ${new Date(data.timestamp).toLocaleTimeString()}</p>
+            </div>
+            <span class="text-sm bg-green-500/20 text-green-400 px-2 py-1 rounded">Present</span>
+          </div>
+        `;
+
+        todayContainer.insertBefore(attendanceItem, todayContainer.firstChild);
+        
+        // Keep only last 5 entries
+        while (todayContainer.children.length > 5) {
+          todayContainer.removeChild(todayContainer.lastChild);
+        }
+      }
+
+      // Add to attendance history
+      function addToAttendanceHistory(data) {
+        const historyTable = document.getElementById('attendanceHistory');
+        
+        // Remove empty row if exists
+        const emptyRow = historyTable.querySelector('td[colspan="6"]');
+        if (emptyRow) {
+          emptyRow.parentElement.remove();
+        }
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${new Date(data.timestamp).toLocaleDateString()}</td>
+          <td>${data.course}</td>
+          <td>${data.section}</td>
+          <td>${new Date(data.timestamp).toLocaleTimeString()}</td>
+          <td>${data.method}</td>
+          <td><span class="text-green-400">Present</span></td>
+        `;
+
+        historyTable.insertBefore(row, historyTable.firstChild);
+        
+        // Keep only last 10 entries
+        while (historyTable.children.length > 10) {
+          historyTable.removeChild(historyTable.lastChild);
+        }
+      }
+
+      // Update attendance statistics
+      function updateAttendanceStats() {
+        // Simulate stats (in real app, this would come from database)
+        document.getElementById('weekPresent').textContent = Math.floor(Math.random() * 5) + 3;
+        document.getElementById('monthPresent').textContent = Math.floor(Math.random() * 20) + 15;
+        document.getElementById('semesterPresent').textContent = Math.floor(Math.random() * 60) + 40;
+        document.getElementById('attendancePercentage').textContent = Math.floor(Math.random() * 20) + 75 + '%';
+      }
+
+      // Theme toggle
+      function toggleTheme() {
+        const doc = document.documentElement;
+        const currentTheme = doc.getAttribute('data-theme') || 'dark';
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        
+        doc.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        
+        const themeBtn = document.getElementById('themeToggle');
+        if (themeBtn) {
+          themeBtn.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+        }
+        
+        if (window.toastManager) {
+          window.toastManager.success(`Switched to ${newTheme} mode`);
+        }
+      }
+
+      // Show notifications
+      function showNotifications() {
+        if (window.toastManager) {
+          window.toastManager.info('You have 3 new notifications');
+        }
+      }
+
+      // Toggle profile menu
+      function toggleProfileMenu() {
+        const profileMenu = document.getElementById('profileMenu');
+        if (profileMenu) {
+          profileMenu.style.display = profileMenu.style.display === 'block' ? 'none' : 'block';
+        }
+      }
+
+      // Close profile menu on outside click
+      document.addEventListener('click', function(event) {
+        const profile = document.querySelector('.profile');
+        const profileMenu = document.getElementById('profileMenu');
+        
+        if (profile && profileMenu && !profile.contains(event.target)) {
+          profileMenu.style.display = 'none';
+        }
+      });
+
+      // Initialize on load
+      document.addEventListener('DOMContentLoaded', function() {
+        updateAttendanceStats();
+        
+        // Add some sample history
+        const sampleData = [
+          { course: 'CS201', section: 'A', method: 'QR Scan', timestamp: new Date(Date.now() - 86400000) },
+          { course: 'CS202', section: 'A', method: 'Manual Entry', timestamp: new Date(Date.now() - 172800000) },
+          { course: 'CS203', section: 'A', method: 'QR Scan', timestamp: new Date(Date.now() - 259200000) }
+        ];
+
+        sampleData.forEach(data => {
+          addToAttendanceHistory(data);
+        });
+      });
+
+      // Cleanup on page unload
+      window.addEventListener('beforeunload', () => {
+        if (isScanning) {
+          stopScanning();
+        }
+      });
+    </script>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.js"></script>
+    <script src="js/chat.js"></script>
+  <script>
+  function toggleSidebar() {
+    const sidebar = document.querySelector('.sidebar');
+    if (sidebar) {
+      sidebar.classList.toggle('collapsed');
+    }
+  }
+
+  function logout() {
+    localStorage.removeItem('user_info');
+    localStorage.removeItem('token');
+    localStorage.removeItem('refresh_token');
+    window.location.href = 'login.html';
+  }
+</script></body>
+</html>
+
+

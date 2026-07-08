@@ -1,0 +1,25 @@
+const express = require("express");
+const {
+  login,
+  register,
+  refresh,
+  logout,
+  setupMfa,
+  enableMfa,
+  verifyMfaLogin,
+  disableMfa
+} = require("../controllers/authController");
+const { authenticate, authorizeRoles } = require("../middleware/authMiddleware");
+
+const router = express.Router();
+
+router.post("/login", login);
+router.post("/refresh", refresh);
+router.post("/logout", logout);
+router.post("/mfa/verify", verifyMfaLogin);
+router.post("/mfa/setup", authenticate, setupMfa);
+router.post("/mfa/enable", authenticate, enableMfa);
+router.post("/mfa/disable", authenticate, disableMfa);
+router.post("/register", authenticate, authorizeRoles("admin"), register);
+
+module.exports = router;

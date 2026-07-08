@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feedback | Stanford ERP</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#dc2626" />
+    <link rel="apple-touch-icon" href="icons/icon.svg" />
+    <link rel="stylesheet" href="css/chat.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar glass">
+        <button class="collapse-btn" type="button" onclick="toggleSidebar()">Menu</button>
+        <!-- Stanford University Logo -->
+        <div class="flex flex-col items-center gap-3 mb-6">
+          <div class="w-14 h-14 rounded-full bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center shadow-lg">
+            <div class="text-white font-bold text-lg text-center">
+              <div class="text-xl leading-none">S</div>
+              <div class="text-xs leading-none mt-1">U</div>
+            </div>
+          </div>
+          <h2 class="text-xl font-semibold text-center">Stanford Student</h2>
+        </div>
+        <nav class="space-y-2">
+          <a href="student-dashboard-isolated.html"><span>Dashboard</span></a>
+          <a href="admit-card.html"><span>Admit Card</span></a>
+          <a href="attendance.html"><span>Attendance</span></a>
+          <a href="courses.html"><span>Courses</span></a>
+          <a href="timetable.html"><span>Time Table</span></a>
+          <a href="results.html"><span>Report Card</span></a>
+          <a href="fees.html"><span>Fees</span></a>
+          <a href="placements.html"><span>Placements</span></a>
+          <a href="feedback.html" class="active"><span>Feedback</span></a>
+          <a href="grievance.html"><span>Grievance</span></a>
+        </nav>
+        <button class="btn-primary" onclick="logout()"><span>Logout</span></button>
+      </aside>
+
+      <main>
+        <div class="topbar">
+          <div>
+            <h1 class="text-2xl font-semibold">Course Feedback</h1>
+            <p class="text-sm text-slate-300">Share your feedback about courses and faculty</p>
+          </div>
+          <div class="topbar-actions">
+            <button id="themeToggle" class="icon-btn" type="button" aria-label="Theme toggle" onclick="toggleTheme()">🌙</button>
+            <button class="icon-btn relative" type="button" aria-label="Notifications" onclick="showNotifications()">
+              🔔<span class="notification-dot"></span>
+            </button>
+            <div class="profile" onclick="toggleProfileMenu()">
+              <div class="avatar"></div>
+              <div class="hidden md:block">
+                <p class="text-sm font-semibold">Student</p>
+                <p class="text-xs text-slate-400">View profile</p>
+              </div>
+            </div>
+            <div id="profileMenu" class="dropdown glass-strong">
+              <a href="#">Profile</a>
+              <a href="#">Settings</a>
+              <a href="#" onclick="logout()">Logout</a>
+            </div>
+            <div class="badge">Semester <span id="studentSemester">-</span></div>
+          </div>
+        </div>
+
+        <section class="px-8 py-6">
+          <!-- Feedback Form -->
+          <div class="glass p-6 rounded-2xl max-w-4xl mx-auto" data-aos="fade-up">
+            <h2 class="text-xl font-semibold mb-6">Submit Course Feedback</h2>
+            <form onsubmit="submitFeedback(event)" class="space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Course *</label>
+                  <select class="input w-full" required>
+                    <option value="">Select Course</option>
+                    <option value="CS201">Data Structures (CS201)</option>
+                    <option value="CS202">Algorithms (CS202)</option>
+                    <option value="CS203">Database Systems (CS203)</option>
+                    <option value="CS204">Web Development (CS204)</option>
+                    <option value="CS205">Computer Networks (CS205)</option>
+                    <option value="CS206">Software Engineering (CS206)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Faculty *</label>
+                  <select class="input w-full" required>
+                    <option value="">Select Faculty</option>
+                    <option value="smith">Prof. John Smith</option>
+                    <option value="johnson">Prof. Sarah Johnson</option>
+                    <option value="davis">Prof. Michael Davis</option>
+                    <option value="wilson">Prof. Emily Wilson</option>
+                    <option value="brown">Prof. Robert Brown</option>
+                    <option value="anderson">Prof. Lisa Anderson</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Course Content *</label>
+                  <select class="input w-full" required>
+                    <option value="">Rate Course Content</option>
+                    <option value="5">Excellent - Very comprehensive</option>
+                    <option value="4">Good - Well structured</option>
+                    <option value="3">Average - Needs improvement</option>
+                    <option value="2">Poor - Lacks depth</option>
+                    <option value="1">Very Poor - Inadequate</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Teaching Method *</label>
+                  <select class="input w-full" required>
+                    <option value="">Rate Teaching Method</option>
+                    <option value="5">Excellent - Very engaging</option>
+                    <option value="4">Good - Clear explanations</option>
+                    <option value="3">Average - Could be better</option>
+                    <option value="2">Poor - Hard to follow</option>
+                    <option value="1">Very Poor - Ineffective</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Assessment Fairness *</label>
+                  <select class="input w-full" required>
+                    <option value="">Rate Assessment</option>
+                    <option value="5">Excellent - Very fair</option>
+                    <option value="4">Good - Reasonable</option>
+                    <option value="3">Average - Mixed</option>
+                    <option value="2">Poor - Unreasonable</option>
+                    <option value="1">Very Poor - Unfair</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Overall Rating *</label>
+                  <select class="input w-full" required>
+                    <option value="">Overall Rating</option>
+                    <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                    <option value="4">⭐⭐⭐⭐ Good</option>
+                    <option value="3">⭐⭐⭐ Average</option>
+                    <option value="2">⭐⭐ Poor</option>
+                    <option value="1">⭐ Very Poor</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm text-slate-300 mb-2">What did you like most about the course?</label>
+                <textarea class="input w-full" rows="3" placeholder="Share what you enjoyed..."></textarea>
+              </div>
+
+              <div>
+                <label class="block text-sm text-slate-300 mb-2">What could be improved?</label>
+                <textarea class="input w-full" rows="3" placeholder="Suggestions for improvement..."></textarea>
+              </div>
+
+              <div>
+                <label class="block text-sm text-slate-300 mb-2">Additional Comments</label>
+                <textarea class="input w-full" rows="4" placeholder="Any other feedback you'd like to share..."></textarea>
+              </div>
+
+              <div class="flex items-center gap-4">
+                <input type="checkbox" id="anonymous" class="accent-cyan-400">
+                <label for="anonymous" class="text-sm text-slate-300">Submit feedback anonymously</label>
+              </div>
+
+              <div class="flex gap-4">
+                <button type="submit" class="btn-primary">Submit Feedback</button>
+                <button type="button" class="btn-primary" onclick="resetForm()">Clear Form</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Previous Feedback -->
+          <div class="glass p-6 rounded-2xl max-w-4xl mx-auto mt-8" data-aos="fade-up" data-aos-delay="100">
+            <h2 class="text-xl font-semibold mb-4">Your Previous Feedback</h2>
+            <div class="space-y-4">
+              <div class="border border-slate-700 rounded-lg p-4">
+                <div class="flex justify-between items-start mb-2">
+                  <h4 class="font-semibold">Data Structures (CS201)</h4>
+                  <span class="text-sm text-slate-400">Submitted: March 15, 2024</span>
+                </div>
+                <div class="flex gap-2 mb-2">
+                  <span class="text-sm bg-green-500/20 text-green-400 px-2 py-1 rounded">Overall: ⭐⭐⭐⭐</span>
+                  <span class="text-sm bg-blue-500/20 text-blue-400 px-2 py-1 rounded">Content: Good</span>
+                </div>
+                <p class="text-sm text-slate-400">Great course with practical examples. Would like more advanced topics.</p>
+              </div>
+              <div class="border border-slate-700 rounded-lg p-4">
+                <div class="flex justify-between items-start mb-2">
+                  <h4 class="font-semibold">Algorithms (CS202)</h4>
+                  <span class="text-sm text-slate-400">Submitted: March 10, 2024</span>
+                </div>
+                <div class="flex gap-2 mb-2">
+                  <span class="text-sm bg-green-500/20 text-green-400 px-2 py-1 rounded">Overall: ⭐⭐⭐⭐⭐</span>
+                  <span class="text-sm bg-blue-500/20 text-blue-400 px-2 py-1 rounded">Content: Excellent</span>
+                </div>
+                <p class="text-sm text-slate-400">Excellent teaching method. Professor explains complex topics very well.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+    <script src="js/ui-components.js"></script>
+    <script src="js/theme-manager.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      AOS.init();
+
+      function submitFeedback(event) {
+        event.preventDefault();
+        if (window.toastManager) {
+          window.toastManager.success('Feedback submitted successfully! Thank you for your input.');
+        }
+        event.target.reset();
+      }
+
+      function resetForm() {
+        event.target.form.reset();
+        if (window.toastManager) {
+          window.toastManager.info('Form cleared');
+        }
+      }
+
+      function toggleTheme() {
+        const body = document.body;
+        const currentTheme = body.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        
+        body.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        
+        const themeBtn = document.getElementById('themeToggle');
+        if (themeBtn) {
+          themeBtn.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+        }
+        
+        if (window.toastManager) {
+          window.toastManager.success(`Switched to ${newTheme} mode`);
+        }
+      }
+
+      function showNotifications() {
+        if (window.toastManager) {
+          window.toastManager.info('You have 3 new notifications');
+        }
+      }
+
+      function toggleProfileMenu() {
+        const profileMenu = document.getElementById('profileMenu');
+        if (profileMenu) {
+          profileMenu.style.display = profileMenu.style.display === 'block' ? 'none' : 'block';
+        }
+      }
+
+      document.addEventListener('click', function(event) {
+        const profile = document.querySelector('.profile');
+        const profileMenu = document.getElementById('profileMenu');
+        
+        if (profile && profileMenu && !profile.contains(event.target)) {
+          profileMenu.style.display = 'none';
+        }
+      });
+    </script>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.js"></script>
+    <script src="js/chat.js"></script>
+  <script>
+  function toggleSidebar() {
+    const sidebar = document.querySelector('.sidebar');
+    if (sidebar) {
+      sidebar.classList.toggle('collapsed');
+    }
+  }
+
+  function logout() {
+    localStorage.removeItem('user_info');
+    localStorage.removeItem('token');
+    localStorage.removeItem('refresh_token');
+    window.location.href = 'login.html';
+  }
+</script></body>
+</html>
+
+

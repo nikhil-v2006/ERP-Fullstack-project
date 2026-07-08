@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Courses | Stanford ERP</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#dc2626" />
+    <link rel="apple-touch-icon" href="icons/icon.svg" />
+    <link rel="stylesheet" href="css/chat.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar glass">
+        <button class="collapse-btn" type="button" onclick="toggleSidebar()">Menu</button>
+        <!-- Stanford University Logo -->
+        <div class="flex flex-col items-center gap-3 mb-6">
+          <div class="w-14 h-14 rounded-full bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center shadow-lg">
+            <div class="text-white font-bold text-lg text-center">
+              <div class="text-xl leading-none">S</div>
+              <div class="text-xs leading-none mt-1">U</div>
+            </div>
+          </div>
+          <h2 class="text-xl font-semibold text-center">Stanford Student</h2>
+        </div>
+        <nav class="space-y-2">
+          <a href="student-dashboard-isolated.html"><span>Dashboard</span></a>
+          <a href="admit-card.html"><span>Admit Card</span></a>
+          <a href="attendance.html"><span>Attendance</span></a>
+          <a href="courses.html" class="active"><span>Courses</span></a>
+          <a href="timetable.html"><span>Time Table</span></a>
+          <a href="results.html"><span>Report Card</span></a>
+          <a href="fees.html"><span>Fees</span></a>
+          <a href="placements.html"><span>Placements</span></a>
+          <a href="feedback.html"><span>Feedback</span></a>
+          <a href="grievance.html"><span>Grievance</span></a>
+        </nav>
+        <button class="btn-primary" onclick="logout()"><span>Logout</span></button>
+      </aside>
+
+      <main>
+        <div class="topbar">
+          <div>
+            <h1 class="text-2xl font-semibold">My Courses</h1>
+            <p class="text-sm text-slate-300">View your enrolled courses and details</p>
+          </div>
+          <div class="topbar-actions">
+            <button id="themeToggle" class="icon-btn" type="button" aria-label="Theme toggle" onclick="toggleTheme()">🌙</button>
+            <button class="icon-btn relative" type="button" aria-label="Notifications" onclick="showNotifications()">
+              🔔<span class="notification-dot"></span>
+            </button>
+            <div class="profile" onclick="toggleProfileMenu()">
+              <div class="avatar"></div>
+              <div class="hidden md:block">
+                <p class="text-sm font-semibold">Student</p>
+                <p class="text-xs text-slate-400">View profile</p>
+              </div>
+            </div>
+            <div id="profileMenu" class="dropdown glass-strong">
+              <a href="#">Profile</a>
+              <a href="#">Settings</a>
+              <a href="#" onclick="logout()">Logout</a>
+            </div>
+            <div class="badge">Semester <span id="studentSemester">-</span></div>
+          </div>
+        </div>
+
+        <section class="px-8 py-6">
+          <!-- Current Semester Courses -->
+          <div class="mb-8">
+            <h2 class="text-xl font-semibold mb-4">Current Semester Courses</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div class="glass p-6 rounded-lg hover:transform hover:scale-105 transition-all duration-300" data-aos="fade-up">
+                <div class="flex items-center justify-between mb-4">
+                  <h3 class="font-semibold text-lg">Data Structures</h3>
+                  <span class="text-sm bg-blue-500/20 text-blue-400 px-2 py-1 rounded">CS201</span>
+                </div>
+                <p class="text-slate-400 mb-2">Prof. John Smith</p>
+                <p class="text-sm text-slate-400 mb-4">Mon, Wed, Fri - 9:00 AM</p>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-green-400">Credits: 3</span>
+                  <button class="text-sm text-cyan-400 hover:text-cyan-300" onclick="viewCourseDetails('CS201')">View Details</button>
+                </div>
+              </div>
+
+              <div class="glass p-6 rounded-lg hover:transform hover:scale-105 transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+                <div class="flex items-center justify-between mb-4">
+                  <h3 class="font-semibold text-lg">Algorithms</h3>
+                  <span class="text-sm bg-blue-500/20 text-blue-400 px-2 py-1 rounded">CS202</span>
+                </div>
+                <p class="text-slate-400 mb-2">Prof. Sarah Johnson</p>
+                <p class="text-sm text-slate-400 mb-4">Tue, Thu - 10:30 AM</p>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-green-400">Credits: 3</span>
+                  <button class="text-sm text-cyan-400 hover:text-cyan-300" onclick="viewCourseDetails('CS202')">View Details</button>
+                </div>
+              </div>
+
+              <div class="glass p-6 rounded-lg hover:transform hover:scale-105 transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+                <div class="flex items-center justify-between mb-4">
+                  <h3 class="font-semibold text-lg">Database Systems</h3>
+                  <span class="text-sm bg-blue-500/20 text-blue-400 px-2 py-1 rounded">CS203</span>
+                </div>
+                <p class="text-slate-400 mb-2">Prof. Michael Davis</p>
+                <p class="text-sm text-slate-400 mb-4">Mon, Wed - 2:00 PM</p>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-green-400">Credits: 3</span>
+                  <button class="text-sm text-cyan-400 hover:text-cyan-300" onclick="viewCourseDetails('CS203')">View Details</button>
+                </div>
+              </div>
+
+              <div class="glass p-6 rounded-lg hover:transform hover:scale-105 transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
+                <div class="flex items-center justify-between mb-4">
+                  <h3 class="font-semibold text-lg">Web Development</h3>
+                  <span class="text-sm bg-blue-500/20 text-blue-400 px-2 py-1 rounded">CS204</span>
+                </div>
+                <p class="text-slate-400 mb-2">Prof. Emily Wilson</p>
+                <p class="text-sm text-slate-400 mb-4">Tue, Thu - 3:30 PM</p>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-green-400">Credits: 3</span>
+                  <button class="text-sm text-cyan-400 hover:text-cyan-300" onclick="viewCourseDetails('CS204')">View Details</button>
+                </div>
+              </div>
+
+              <div class="glass p-6 rounded-lg hover:transform hover:scale-105 transition-all duration-300" data-aos="fade-up" data-aos-delay="400">
+                <div class="flex items-center justify-between mb-4">
+                  <h3 class="font-semibold text-lg">Computer Networks</h3>
+                  <span class="text-sm bg-blue-500/20 text-blue-400 px-2 py-1 rounded">CS205</span>
+                </div>
+                <p class="text-slate-400 mb-2">Prof. Robert Brown</p>
+                <p class="text-sm text-slate-400 mb-4">Fri - 11:00 AM</p>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-green-400">Credits: 3</span>
+                  <button class="text-sm text-cyan-400 hover:text-cyan-300" onclick="viewCourseDetails('CS205')">View Details</button>
+                </div>
+              </div>
+
+              <div class="glass p-6 rounded-lg hover:transform hover:scale-105 transition-all duration-300" data-aos="fade-up" data-aos-delay="500">
+                <div class="flex items-center justify-between mb-4">
+                  <h3 class="font-semibold text-lg">Software Engineering</h3>
+                  <span class="text-sm bg-blue-500/20 text-blue-400 px-2 py-1 rounded">CS206</span>
+                </div>
+                <p class="text-slate-400 mb-2">Prof. Lisa Anderson</p>
+                <p class="text-sm text-slate-400 mb-4">Wed, Fri - 1:00 PM</p>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-green-400">Credits: 3</span>
+                  <button class="text-sm text-cyan-400 hover:text-cyan-300" onclick="viewCourseDetails('CS206')">View Details</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Course Statistics -->
+          <div class="glass p-6 rounded-2xl" data-aos="fade-up">
+            <h2 class="text-xl font-semibold mb-4">Course Statistics</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="text-center">
+                <h3 class="text-3xl font-bold text-blue-400">6</h3>
+                <p class="text-slate-400 mt-2">Total Courses</p>
+              </div>
+              <div class="text-center">
+                <h3 class="text-3xl font-bold text-green-400">18</h3>
+                <p class="text-slate-400 mt-2">Total Credits</p>
+              </div>
+              <div class="text-center">
+                <h3 class="text-3xl font-bold text-yellow-400">3.5</h3>
+                <p class="text-slate-400 mt-2">Average GPA</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+    <script src="js/ui-components.js"></script>
+    <script src="js/theme-manager.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      AOS.init();
+
+      function viewCourseDetails(courseCode) {
+        if (window.toastManager) {
+          window.toastManager.info(`Loading details for ${courseCode}...`);
+        }
+        // In a real app, this would navigate to course details page
+      }
+
+      function toggleTheme() {
+        const body = document.body;
+        const currentTheme = body.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        
+        body.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        
+        const themeBtn = document.getElementById('themeToggle');
+        if (themeBtn) {
+          themeBtn.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+        }
+        
+        if (window.toastManager) {
+          window.toastManager.success(`Switched to ${newTheme} mode`);
+        }
+      }
+
+      function showNotifications() {
+        if (window.toastManager) {
+          window.toastManager.info('You have 3 new notifications');
+        }
+      }
+
+      function toggleProfileMenu() {
+        const profileMenu = document.getElementById('profileMenu');
+        if (profileMenu) {
+          profileMenu.style.display = profileMenu.style.display === 'block' ? 'none' : 'block';
+        }
+      }
+
+      document.addEventListener('click', function(event) {
+        const profile = document.querySelector('.profile');
+        const profileMenu = document.getElementById('profileMenu');
+        
+        if (profile && profileMenu && !profile.contains(event.target)) {
+          profileMenu.style.display = 'none';
+        }
+      });
+    </script>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.js"></script>
+    <script src="js/chat.js"></script>
+  <script>
+  function toggleSidebar() {
+    const sidebar = document.querySelector('.sidebar');
+    if (sidebar) {
+      sidebar.classList.toggle('collapsed');
+    }
+  }
+
+  function logout() {
+    localStorage.removeItem('user_info');
+    localStorage.removeItem('token');
+    localStorage.removeItem('refresh_token');
+    window.location.href = 'login.html';
+  }
+</script></body>
+</html>
+
+

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>500 - Server Error | Stanford University ERP</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#dc2626" />
+    <link rel="apple-touch-icon" href="icons/icon.svg" />
+    <link rel="stylesheet" href="css/chat.css" />
+  </head>
+  <body>
+    <div class="min-h-screen flex items-center justify-center px-4">
+      <div class="text-center max-w-2xl" data-aos="zoom-in">
+        <div class="glass p-12 rounded-3xl">
+          <div class="text-8xl font-bold mb-4 bg-gradient-to-r from-red-400 to-orange-500 bg-clip-text text-transparent">
+            500
+          </div>
+          <h1 class="text-3xl font-bold mb-4">Server Error</h1>
+          <p class="text-slate-300 mb-8 text-lg">
+            Something went wrong on our end. Our technical team has been notified 
+            and is working to resolve the issue. Please try again in a few moments.
+          </p>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+            <div class="glass p-4 rounded-xl">
+              <h3 class="font-semibold text-cyan-300 mb-2">Quick Actions</h3>
+              <div class="space-y-2 text-sm">
+                <button onclick="window.location.reload()" class="block w-full text-left hover:text-cyan-300 transition-colors">
+                  🔄 Refresh Page
+                </button>
+                <a href="index.html" class="block hover:text-cyan-300 transition-colors">
+                  🏠 Go to Homepage
+                </a>
+                <a href="login.html" class="block hover:text-cyan-300 transition-colors">
+                  🔐 Try Signing In Again
+                </a>
+              </div>
+            </div>
+            
+            <div class="glass p-4 rounded-xl">
+              <h3 class="font-semibold text-cyan-300 mb-2">System Status</h3>
+              <div class="space-y-2 text-sm">
+                <div class="flex justify-between">
+                  <span>Database:</span>
+                  <span class="text-yellow-400">Checking...</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>API Services:</span>
+                  <span class="text-yellow-400">Checking...</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Authentication:</span>
+                  <span class="text-green-400">Online</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <button onclick="window.location.reload()" class="btn-primary">
+              Try Again
+            </button>
+            <a href="index.html" class="btn-secondary">
+              Back to Home
+            </a>
+          </div>
+          
+          <div class="mt-8 text-slate-400 text-sm">
+            <p>Error ID: <span id="error-id"></span></p>
+            <p class="mt-2">Timestamp: <span id="timestamp"></span></p>
+            <p class="mt-2">If this problem persists, please contact IT Support with the Error ID above.</p>
+          </div>
+        </div>
+        
+        <div class="mt-8 text-slate-500 text-sm">
+          <p>Stanford University ERP System | Technical Services</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="js/ui-components.js"></script>
+    <script src="js/theme-manager.js"></script>
+    <script>
+      // Initialize AOS
+      AOS.init({
+        duration: 1000,
+        once: true
+      });
+      
+      // Generate error ID and timestamp
+      document.getElementById('error-id').textContent = 'ERR-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+      document.getElementById('timestamp').textContent = new Date().toLocaleString();
+      
+      // Simulate system status checks
+      setTimeout(() => {
+        const databaseStatus = document.querySelector('.grid .glass:nth-child(1) .flex:nth-child(1) span:last-child');
+        const apiStatus = document.querySelector('.grid .glass:nth-child(1) .flex:nth-child(2) span:last-child');
+        
+        if (databaseStatus) databaseStatus.textContent = 'Online';
+        if (databaseStatus) databaseStatus.className = 'text-green-400';
+        if (apiStatus) apiStatus.textContent = 'Degraded';
+        if (apiStatus) apiStatus.className = 'text-yellow-400';
+      }, 2000);
+    </script>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.js"></script>
+    <script src="js/chat.js"></script>
+  </body>
+</html>
+

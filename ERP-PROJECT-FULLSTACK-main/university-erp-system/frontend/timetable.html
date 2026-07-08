@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Time Table | Stanford ERP</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#dc2626" />
+    <link rel="apple-touch-icon" href="icons/icon.svg" />
+    <link rel="stylesheet" href="css/chat.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar glass">
+        <button class="collapse-btn" type="button" onclick="toggleSidebar()">Menu</button>
+        <!-- Stanford University Logo -->
+        <div class="flex flex-col items-center gap-3 mb-6">
+          <div class="w-14 h-14 rounded-full bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center shadow-lg">
+            <div class="text-white font-bold text-lg text-center">
+              <div class="text-xl leading-none">S</div>
+              <div class="text-xs leading-none mt-1">U</div>
+            </div>
+          </div>
+          <h2 class="text-xl font-semibold text-center">Stanford Student</h2>
+        </div>
+        <nav class="space-y-2">
+          <a href="student-dashboard-isolated.html"><span>Dashboard</span></a>
+          <a href="admit-card.html"><span>Admit Card</span></a>
+          <a href="attendance.html"><span>Attendance</span></a>
+          <a href="courses.html"><span>Courses</span></a>
+          <a href="timetable.html" class="active"><span>Time Table</span></a>
+          <a href="results.html"><span>Report Card</span></a>
+          <a href="fees.html"><span>Fees</span></a>
+          <a href="placements.html"><span>Placements</span></a>
+          <a href="feedback.html"><span>Feedback</span></a>
+          <a href="grievance.html"><span>Grievance</span></a>
+        </nav>
+        <button class="btn-primary" onclick="logout()"><span>Logout</span></button>
+      </aside>
+
+      <main>
+        <div class="topbar">
+          <div>
+            <h1 class="text-2xl font-semibold">Class Time Table</h1>
+            <p class="text-sm text-slate-300">Your weekly class schedule</p>
+          </div>
+          <div class="topbar-actions">
+            <button id="themeToggle" class="icon-btn" type="button" aria-label="Theme toggle" onclick="toggleTheme()">🌙</button>
+            <button class="icon-btn relative" type="button" aria-label="Notifications" onclick="showNotifications()">
+              🔔<span class="notification-dot"></span>
+            </button>
+            <div class="profile" onclick="toggleProfileMenu()">
+              <div class="avatar"></div>
+              <div class="hidden md:block">
+                <p class="text-sm font-semibold">Student</p>
+                <p class="text-xs text-slate-400">View profile</p>
+              </div>
+            </div>
+            <div id="profileMenu" class="dropdown glass-strong">
+              <a href="#">Profile</a>
+              <a href="#">Settings</a>
+              <a href="#" onclick="logout()">Logout</a>
+            </div>
+            <div class="badge">Semester <span id="studentSemester">-</span></div>
+          </div>
+        </div>
+
+        <section class="px-8 py-6">
+          <!-- Week View Toggle -->
+          <div class="glass p-4 rounded-2xl mb-6" data-aos="fade-up">
+            <div class="flex justify-between items-center">
+              <h2 class="text-xl font-semibold">Semester 4 - Time Table</h2>
+              <div class="flex gap-2">
+                <button class="btn-primary" onclick="viewWeek()">Week View</button>
+                <button class="btn-primary" onclick="downloadTimetable()">📥 Download</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Time Table Grid -->
+          <div class="glass p-6 rounded-2xl overflow-x-auto" data-aos="fade-up">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th class="w-24">Time</th>
+                  <th>Monday</th>
+                  <th>Tuesday</th>
+                  <th>Wednesday</th>
+                  <th>Thursday</th>
+                  <th>Friday</th>
+                  <th>Saturday</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-semibold">9:00-10:00</td>
+                  <td class="bg-blue-500/20 border border-blue-500/50">
+                    <div class="p-2">
+                      <p class="font-semibold text-blue-400">Data Structures</p>
+                      <p class="text-sm">CS201</p>
+                      <p class="text-xs">Prof. Smith</p>
+                      <p class="text-xs">Room: A101</p>
+                    </div>
+                  </td>
+                  <td>-</td>
+                  <td class="bg-blue-500/20 border border-blue-500/50">
+                    <div class="p-2">
+                      <p class="font-semibold text-blue-400">Data Structures</p>
+                      <p class="text-sm">CS201</p>
+                      <p class="text-xs">Prof. Smith</p>
+                      <p class="text-xs">Room: A101</p>
+                    </div>
+                  </td>
+                  <td>-</td>
+                  <td class="bg-blue-500/20 border border-blue-500/50">
+                    <div class="p-2">
+                      <p class="font-semibold text-blue-400">Data Structures</p>
+                      <p class="text-sm">CS201</p>
+                      <p class="text-xs">Prof. Smith</p>
+                      <p class="text-xs">Room: A101</p>
+                    </div>
+                  </td>
+                  <td>-</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold">10:30-11:30</td>
+                  <td>-</td>
+                  <td class="bg-green-500/20 border border-green-500/50">
+                    <div class="p-2">
+                      <p class="font-semibold text-green-400">Algorithms</p>
+                      <p class="text-sm">CS202</p>
+                      <p class="text-xs">Prof. Johnson</p>
+                      <p class="text-xs">Room: B205</p>
+                    </div>
+                  </td>
+                  <td>-</td>
+                  <td class="bg-green-500/20 border border-green-500/50">
+                    <div class="p-2">
+                      <p class="font-semibold text-green-400">Algorithms</p>
+                      <p class="text-sm">CS202</p>
+                      <p class="text-xs">Prof. Johnson</p>
+                      <p class="text-xs">Room: B205</p>
+                    </div>
+                  </td>
+                  <td>-</td>
+                  <td class="bg-green-500/20 border border-green-500/50">
+                    <div class="p-2">
+                      <p class="font-semibold text-green-400">Algorithms</p>
+                      <p class="text-sm">CS202</p>
+                      <p class="text-xs">Prof. Johnson</p>
+                      <p class="text-xs">Room: B205</p>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="font-semibold">11:30-12:30</td>
+                  <td class="bg-yellow-500/20 border border-yellow-500/50">
+                    <div class="p-2">
+                      <p class="font-semibold text-yellow-400">Database Lab</p>
+                      <p class="text-sm">CS203L</p>
+                      <p class="text-xs">Prof. Davis</p>
+                      <p class="text-xs">Lab: L301</p>
+                    </div>
+                  </td>
+                  <td>-</td>
+                  <td class="bg-yellow-500/20 border border-yellow-500/50">
+                    <div class="p-2">
+                      <p class="font-semibold text-yellow-400">Database Lab</p>
+                      <p class="text-sm">CS203L</p>
+                      <p class="text-xs">Prof. Davis</p>
+                      <p class="text-xs">Lab: L301</p>
+                    </div>
+                  </td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold">Lunch Break</td>
+                  <td colspan="6" class="bg-slate-700/30 text-center">
+                    <p class="font-semibold">12:30 - 1:30 PM</p>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="font-semibold">1:30-2:30</td>
+                  <td>-</td>
+                  <td class="bg-purple-500/20 border border-purple-500/50">
+                    <div class="p-2">
+                      <p class="font-semibold text-purple-400">Database Systems</p>
+                      <p class="text-sm">CS203</p>
+                      <p class="text-xs">Prof. Davis</p>
+                      <p class="text-xs">Room: C102</p>
+                    </div>
+                  </td>
+                  <td class="bg-purple-500/20 border border-purple-500/50">
+                    <div class="p-2">
+                      <p class="font-semibold text-purple-400">Database Systems</p>
+                      <p class="text-sm">CS203</p>
+                      <p class="text-xs">Prof. Davis</p>
+                      <p class="text-xs">Room: C102</p>
+                    </div>
+                  </td>
+                  <td>-</td>
+                  <td class="bg-purple-500/20 border border-purple-500/50">
+                    <div class="p-2">
+                      <p class="font-semibold text-purple-400">Database Systems</p>
+                      <p class="text-sm">CS203</p>
+                      <p class="text-xs">Prof. Davis</p>
+                      <p class="text-xs">Room: C102</p>
+                    </div>
+                  </td>
+                  <td>-</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold">2:30-3:30</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td class="bg-orange-500/20 border border-orange-500/50">
+                    <div class="p-2">
+                      <p class="font-semibold text-orange-400">Web Development</p>
+                      <p class="text-sm">CS204</p>
+                      <p class="text-xs">Prof. Wilson</p>
+                      <p class="text-xs">Room: D201</p>
+                    </div>
+                  </td>
+                  <td class="bg-orange-500/20 border border-orange-500/50">
+                    <div class="p-2">
+                      <p class="font-semibold text-orange-400">Web Development</p>
+                      <p class="text-sm">CS204</p>
+                      <p class="text-xs">Prof. Wilson</p>
+                      <p class="text-xs">Room: D201</p>
+                    </div>
+                  </td>
+                  <td>-</td>
+                  <td>-</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold">3:30-4:30</td>
+                  <td class="bg-red-500/20 border border-red-500/50">
+                    <div class="p-2">
+                      <p class="font-semibold text-red-400">Software Engineering</p>
+                      <p class="text-sm">CS206</p>
+                      <p class="text-xs">Prof. Anderson</p>
+                      <p class="text-xs">Room: E105</p>
+                    </div>
+                  </td>
+                  <td>-</td>
+                  <td class="bg-red-500/20 border border-red-500/50">
+                    <div class="p-2">
+                      <p class="font-semibold text-red-400">Software Engineering</p>
+                      <p class="text-sm">CS206</p>
+                      <p class="text-xs">Prof. Anderson</p>
+                      <p class="text-xs">Room: E105</p>
+                    </div>
+                  </td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold">4:30-5:30</td>
+                  <td>-</td>
+                  <td class="bg-cyan-500/20 border border-cyan-500/50">
+                    <div class="p-2">
+                      <p class="font-semibold text-cyan-400">Computer Networks</p>
+                      <p class="text-sm">CS205</p>
+                      <p class="text-xs">Prof. Brown</p>
+                      <p class="text-xs">Room: F203</p>
+                    </div>
+                  </td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td class="bg-cyan-500/20 border border-cyan-500/50">
+                    <div class="p-2">
+                      <p class="font-semibold text-cyan-400">Computer Networks</p>
+                      <p class="text-sm">CS205</p>
+                      <p class="text-xs">Prof. Brown</p>
+                      <p class="text-xs">Room: F203</p>
+                    </div>
+                  </td>
+                  <td>-</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Today's Schedule -->
+          <div class="glass p-6 rounded-2xl mt-8" data-aos="fade-up" data-aos-delay="100">
+            <h2 class="text-xl font-semibold mb-4">Today's Classes</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="border border-slate-700 rounded-lg p-4">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h4 class="font-semibold text-blue-400">Data Structures</h4>
+                    <p class="text-sm text-slate-400">9:00 AM - 10:00 AM</p>
+                    <p class="text-sm">Room: A101 • Prof. Smith</p>
+                  </div>
+                  <span class="text-sm bg-green-500/20 text-green-400 px-2 py-1 rounded">Upcoming</span>
+                </div>
+              </div>
+              <div class="border border-slate-700 rounded-lg p-4">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h4 class="font-semibold text-yellow-400">Database Lab</h4>
+                    <p class="text-sm text-slate-400">11:30 AM - 12:30 PM</p>
+                    <p class="text-sm">Lab: L301 • Prof. Davis</p>
+                  </div>
+                  <span class="text-sm bg-blue-500/20 text-blue-400 px-2 py-1 rounded">Lab</span>
+                </div>
+              </div>
+              <div class="border border-slate-700 rounded-lg p-4">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h4 class="font-semibold text-purple-400">Database Systems</h4>
+                    <p class="text-sm text-slate-400">1:30 PM - 2:30 PM</p>
+                    <p class="text-sm">Room: C102 • Prof. Davis</p>
+                  </div>
+                  <span class="text-sm bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded">Theory</span>
+                </div>
+              </div>
+              <div class="border border-slate-700 rounded-lg p-4">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h4 class="font-semibold text-red-400">Software Engineering</h4>
+                    <p class="text-sm text-slate-400">3:30 PM - 4:30 PM</p>
+                    <p class="text-sm">Room: E105 • Prof. Anderson</p>
+                  </div>
+                  <span class="text-sm bg-purple-500/20 text-purple-400 px-2 py-1 rounded">Core</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+    <script src="js/ui-components.js"></script>
+    <script src="js/theme-manager.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      AOS.init();
+
+      function viewWeek() {
+        if (window.toastManager) {
+          window.toastManager.info('Week view activated');
+        }
+      }
+
+      function downloadTimetable() {
+        if (window.toastManager) {
+          window.toastManager.success('Timetable downloaded successfully!');
+        }
+      }
+
+      function toggleTheme() {
+        const body = document.body;
+        const currentTheme = body.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        
+        body.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        
+        const themeBtn = document.getElementById('themeToggle');
+        if (themeBtn) {
+          themeBtn.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+        }
+        
+        if (window.toastManager) {
+          window.toastManager.success(`Switched to ${newTheme} mode`);
+        }
+      }
+
+      function showNotifications() {
+        if (window.toastManager) {
+          window.toastManager.info('You have 3 new notifications');
+        }
+      }
+
+      function toggleProfileMenu() {
+        const profileMenu = document.getElementById('profileMenu');
+        if (profileMenu) {
+          profileMenu.style.display = profileMenu.style.display === 'block' ? 'none' : 'block';
+        }
+      }
+
+      document.addEventListener('click', function(event) {
+        const profile = document.querySelector('.profile');
+        const profileMenu = document.getElementById('profileMenu');
+        
+        if (profile && profileMenu && !profile.contains(event.target)) {
+          profileMenu.style.display = 'none';
+        }
+      });
+    </script>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.js"></script>
+    <script src="js/chat.js"></script>
+  <script>
+  function toggleSidebar() {
+    const sidebar = document.querySelector('.sidebar');
+    if (sidebar) {
+      sidebar.classList.toggle('collapsed');
+    }
+  }
+
+  function logout() {
+    localStorage.removeItem('user_info');
+    localStorage.removeItem('token');
+    localStorage.removeItem('refresh_token');
+    window.location.href = 'login.html';
+  }
+</script></body>
+</html>
+
+

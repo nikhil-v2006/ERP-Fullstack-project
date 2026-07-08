@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ERP Login | Stanford University</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#dc2626" />
+    <link rel="apple-touch-icon" href="icons/icon.svg" />
+    <link rel="stylesheet" href="css/chat.css" />
+  </head>
+  <body>
+    <div class="login-card glass" data-aos="zoom-in">
+      <div class="flex flex-col items-center gap-4">
+        <!-- Stanford University Logo -->
+        <img src="img/logo.png" alt="University Logo" class="w-24 h-24 object-contain drop-shadow-xl mb-2" data-aos="zoom-in">
+        <div class="text-center">
+          <h2 class="text-2xl font-semibold">Stanford University</h2>
+          <p class="text-sm text-slate-300">Enterprise Resource Planning</p>
+          <p class="text-xs text-slate-400 mt-1">Secure Campus Management System</p>
+        </div>
+      </div>
+
+      <form id="loginForm" class="mt-8 space-y-4" onsubmit="login(event)">
+        <div>
+          <label class="text-sm text-slate-300">Login ID</label>
+          <input class="input mt-2" type="text" name="login_id" placeholder="your-id" required />
+        </div>
+        <div class="relative">
+          <label class="text-sm text-slate-300">Password</label>
+          <div class="relative mt-2">
+            <input id="passwordInput" class="input pr-12" type="password" name="password" placeholder="••••••••" required />
+            <button type="button" id="togglePassword" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-slate-200 transition-colors" aria-label="Toggle password visibility">
+              <svg id="eyeIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+              </svg>
+              <svg id="eyeSlashIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div>
+          <label class="text-sm text-slate-300">Role</label>
+          <select class="input mt-2" name="role" required>
+            <option value="student">Student</option>
+            <option value="faculty">Faculty</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-between text-sm text-slate-400">
+          <label class="flex items-center gap-2">
+            <input type="checkbox" class="accent-cyan-400" /> Remember me
+          </label>
+          <a href="#" class="text-cyan-300">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn-primary w-full">Login</button>
+        <p id="loginMessage" class="text-sm text-red-300 hidden"></p>
+      </form>
+    </div>
+
+    <script src="js/ui-components.js"></script>
+    <script src="js/theme-manager.js"></script>
+    <script src="js/performance.js"></script>
+    <script src="js/demo-auth.js"></script>
+    
+    <script>
+      // Password toggle functionality
+      document.addEventListener('DOMContentLoaded', function() {
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('passwordInput');
+        const eyeIcon = document.getElementById('eyeIcon');
+        const eyeSlashIcon = document.getElementById('eyeSlashIcon');
+        
+        if (togglePassword && passwordInput) {
+          togglePassword.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            
+            // Toggle icons
+            if (type === 'text') {
+              eyeIcon.classList.add('hidden');
+              eyeSlashIcon.classList.remove('hidden');
+            } else {
+              eyeIcon.classList.remove('hidden');
+              eyeSlashIcon.classList.add('hidden');
+            }
+          });
+        }
+      });
+
+      // Login function
+      async function login(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        
+        const form = event.target;
+        const formData = new FormData(form);
+        const login_id = formData.get('login_id');
+        const password = formData.get('password');
+        const role = formData.get('role');
+        
+        const messageEl = document.getElementById('loginMessage');
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn.textContent;
+        
+        // Show loading state
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Logging in...';
+        messageEl.classList.add('hidden');
+        
+        try {
+          console.log('Login attempt:', { login_id, role });
+          
+          // Try backend first, then fallback to demo auth
+          let response;
+          try {
+            response = await fetch('http://localhost:5000/api/auth/login', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({ login_id, password, role })
+            });
+            
+            if (!response.ok) {
+              throw new Error('Backend not available');
+            }
+            
+            const data = await response.json();
+            console.log('Backend login successful:', data);
+            
+            // Store tokens and user info
+            localStorage.setItem('token', data.token);
+            localStorage.setItem('refresh_token', data.refresh_token);
+            localStorage.setItem('user_info', JSON.stringify(data.user));
+            
+            // Show success message
+            if (window.toastManager) {
+              window.toastManager.success('Login successful!');
+            }
+            
+          } catch (backendError) {
+            console.log('Backend not available, using demo auth:', backendError.message);
+            
+            // Use demo authentication
+            const demoAuth = new DemoAuth();
+            console.log('Demo auth instance created');
+            console.log('Attempting demo login with:', { login_id, password, role });
+            
+            const data = await demoAuth.login(login_id, password, role);
+            console.log('Demo auth result:', data);
+            
+            // Store tokens and user info
+            localStorage.setItem('token', data.token);
+            localStorage.setItem('refresh_token', data.refresh_token);
+            localStorage.setItem('user_info', JSON.stringify(data.user));
+            
+            // Show success message
+            if (window.toastManager) {
+              window.toastManager.success('Login successful!');
+            }
+          }
+          
+          // Redirect to appropriate isolated dashboard
+          setTimeout(() => {
+            const dashboards = {
+              'student': 'student-dashboard-isolated.html',
+              'faculty': 'faculty-dashboard-isolated.html', 
+              'admin': 'admin-dashboard-isolated.html'
+            };
+            window.location.href = dashboards[role] || 'student-dashboard-isolated.html';
+          }, 1000);
+          
+        } catch (error) {
+          console.error('Login error:', error);
+          if (window.toastManager) {
+            window.toastManager.error(error.message || 'Login failed');
+          }
+          messageEl.textContent = error.message || 'Login failed';
+          messageEl.classList.remove('hidden');
+        } finally {
+          // Reset loading state
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+        
+        return false;
+      }
+    </script>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/pwa.js"></script>
+  </body>
+</html>
+

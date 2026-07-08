@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Faculty Dashboard | Stanford ERP</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#dc2626" />
+    <link rel="apple-touch-icon" href="icons/icon.svg" />
+    <link rel="stylesheet" href="css/chat.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar glass">
+        <button class="collapse-btn" type="button" onclick="facultyToggleSidebar()">Menu</button>
+        <!-- Stanford University Logo -->
+        <div class="flex flex-col items-center gap-3 mb-6">
+          <img src="img/logo.png" alt="University Logo" class="w-16 h-16 object-contain drop-shadow-md">
+          <h2 class="text-xl font-semibold text-center uppercase tracking-wider">Stanford University</h2>
+        </div>
+        <nav class="space-y-2">
+          <a href="#" class="active" onclick="facultyShowSection('dashboard')"><i>🏠</i><span>Dashboard</span></a>
+          <a href="#" onclick="facultyShowSection('courses')"><i>📚</i><span>Courses</span></a>
+          <a href="#" onclick="facultyShowSection('attendance')"><i>📊</i><span>Attendance</span></a>
+          <a href="#" onclick="facultyShowSection('grades')"><i>📝</i><span>Grades</span></a>
+          <a href="#" onclick="facultyShowSection('assignments')"><i>📖</i><span>Assignments</span></a>
+          <a href="#" onclick="facultyShowSection('announcements')"><i>📢</i><span>Announcements</span></a>
+          <a href="#" onclick="facultyShowSection('mentoring')"><i>🤝</i><span>Mentoring</span></a>
+          <a href="#" onclick="facultyShowSection('calendar')"><i>🗓️</i><span>Calendar</span></a>
+          <a href="#" onclick="facultyShowSection('files')"><i>📂</i><span>File Center</span></a>
+          <a href="#" onclick="facultyShowSection('research')"><i>🔬</i><span>Research</span></a>
+          <a href="#" onclick="facultyShowSection('reports')"><i>📈</i><span>Reports</span></a>
+        </nav>
+        <button class="btn-primary" onclick="facultyLogout()"><span>Logout</span></button>
+      </aside>
+
+      <main>
+        <!-- Session Switcher -->
+        <div id="facultySessionSwitcher"></div>
+        
+        <div class="topbar">
+          <div>
+            <h1 class="text-2xl font-semibold">Welcome, <span id="facultyName">Faculty</span></h1>
+            <p class="text-sm text-slate-300">Faculty academic management.</p>
+          </div>
+          <div class="topbar-actions">
+            <button id="facultyThemeToggle" class="icon-btn" type="button" aria-label="Theme toggle" onclick="facultyToggleTheme()">DK</button>
+            <button class="icon-btn relative" type="button" aria-label="Notifications" onclick="facultyShowNotifications()">
+              🔔<span class="notification-dot"></span>
+            </button>
+            <div class="profile" onclick="facultyToggleProfileMenu()">
+              <div class="avatar"></div>
+              <div class="hidden md:block">
+                <p class="text-sm font-semibold">Faculty</p>
+                <p class="text-xs text-slate-400">View profile</p>
+              </div>
+            </div>
+            <div id="facultyProfileMenu" class="dropdown glass-strong">
+              <a href="#">Profile</a>
+              <a href="#">Settings</a>
+              <a href="#" onclick="facultyLogout()">Logout</a>
+            </div>
+            <div class="badge">Department: <span id="facultyDepartment">CS</span></div>
+          </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="px-8 py-6">
+          <!-- Faculty Overview -->
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+            <div class="glass p-6 rounded-lg text-center" data-aos="fade-up">
+              <h3 class="text-3xl font-bold text-blue-400" id="courseCount">3</h3>
+              <p class="text-slate-400 mt-2">Active Courses</p>
+            </div>
+            <div class="glass p-6 rounded-lg text-center" data-aos="fade-up" data-aos-delay="100">
+              <h3 class="text-3xl font-bold text-green-400" id="totalStudents">144</h3>
+              <p class="text-slate-400 mt-2">Total Students</p>
+            </div>
+            <div class="glass p-6 rounded-lg text-center" data-aos="fade-up" data-aos-delay="200">
+              <h3 class="text-3xl font-bold text-yellow-400" id="pendingRequests">5</h3>
+              <p class="text-slate-400 mt-2">Pending Requests</p>
+            </div>
+            <div class="glass p-6 rounded-lg text-center" data-aos="fade-up" data-aos-delay="300">
+              <h3 class="text-3xl font-bold text-purple-400" id="avgGrade">B+</h3>
+              <p class="text-slate-400 mt-2">Average Grade</p>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="glass p-6 rounded-2xl mb-6" data-aos="fade-up">
+            <h2 class="text-xl font-semibold mb-4">Quick Actions</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <button class="btn-primary" onclick="facultyShowSection('attendance')">📊 Mark Attendance</button>
+              <button class="btn-primary" onclick="facultyShowSection('grades')">📝 Upload Grades</button>
+              <button class="btn-primary" onclick="facultyShowSection('assignments')">📚 Manage Assignments</button>
+              <button class="btn-primary" onclick="facultyShowSection('announcements')">📢 Send Announcement</button>
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="glass p-6 rounded-2xl" data-aos="fade-up" data-aos-delay="200">
+            <h2 class="text-xl font-semibold mb-4">📅 Recent Activity</h2>
+            <div class="space-y-3">
+              <div class="flex justify-between items-center p-3 border border-slate-700 rounded">
+                <div>
+                  <p class="font-semibold">Attendance Marked</p>
+                  <p class="text-sm text-slate-400">CS201 - Data Structures</p>
+                </div>
+                <span class="text-xs text-slate-400">2 hours ago</span>
+              </div>
+              <div class="flex justify-between items-center p-3 border border-slate-700 rounded">
+                <div>
+                  <p class="font-semibold">Assignment Posted</p>
+                  <p class="text-sm text-slate-400">CS202 - Algorithms Lab</p>
+                </div>
+                <span class="text-xs text-slate-400">1 day ago</span>
+              </div>
+              <div class="flex justify-between items-center p-3 border border-slate-700 rounded">
+                <div>
+                  <p class="font-semibold">Grades Submitted</p>
+                  <p class="text-sm text-slate-400">Mid-term Exams</p>
+                </div>
+                <span class="text-xs text-slate-400">3 days ago</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Other sections (hidden by default) -->
+        <section id="courses-section" class="px-8 py-6 hidden">
+          <div class="glass p-6 rounded-2xl">
+            <h2 class="text-xl font-semibold mb-4">📚 Course Management</h2>
+            
+            <!-- Courses List -->
+            <div class="space-y-4">
+              <div class="flex justify-between items-center">
+                <h3 class="text-lg font-semibold">My Courses</h3>
+                <button class="btn-primary" onclick="facultyAddCourse()">+ Add Course</button>
+              </div>
+              
+              <div class="overflow-x-auto">
+                <table class="w-full border-collapse border border-slate-700">
+                  <thead>
+                    <tr class="bg-slate-800">
+                      <th class="border border-slate-700 px-4 py-3 text-left">Course Code</th>
+                      <th class="border border-slate-700 px-4 py-3 text-left">Title</th>
+                      <th class="border border-slate-700 px-4 py-3 text-left">Semester</th>
+                      <th class="border border-slate-700 px-4 py-3 text-left">Credits</th>
+                      <th class="border border-slate-700 px-4 py-3 text-center">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="facultyCoursesTableBody">
+                    <!-- Courses will be loaded here -->
+                    <tr>
+                      <td class="border border-slate-700 px-4 py-3">CS201</td>
+                      <td class="border border-slate-700 px-4 py-3">Data Structures</td>
+                      <td class="border border-slate-700 px-4 py-3">5</td>
+                      <td class="border border-slate-700 px-4 py-3">4</td>
+                      <td class="border border-slate-700 px-4 py-3 text-center">
+                        <button class="px-2 py-1 bg-blue-500 text-white rounded text-sm mr-1" onclick="facultyViewCourse('CS201')">View</button>
+                        <button class="px-2 py-1 bg-red-500 text-white rounded text-sm" onclick="facultyDeleteCourse('CS201')">Delete</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="border border-slate-700 px-4 py-3">CS202</td>
+                      <td class="border border-slate-700 px-4 py-3">Algorithms</td>
+                      <td class="border border-slate-700 px-4 py-3">5</td>
+                      <td class="border border-slate-700 px-4 py-3">4</td>
+                      <td class="border border-slate-700 px-4 py-3 text-center">
+                        <button class="px-2 py-1 bg-blue-500 text-white rounded text-sm mr-1" onclick="facultyViewCourse('CS202')">View</button>
+                        <button class="px-2 py-1 bg-red-500 text-white rounded text-sm" onclick="facultyDeleteCourse('CS202')">Delete</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="border border-slate-700 px-4 py-3">CS203</td>
+                      <td class="border border-slate-700 px-4 py-3">Databases</td>
+                      <td class="border border-slate-700 px-4 py-3">6</td>
+                      <td class="border border-slate-700 px-4 py-3">3</td>
+                      <td class="border border-slate-700 px-4 py-3 text-center">
+                        <button class="px-2 py-1 bg-blue-500 text-white rounded text-sm mr-1" onclick="facultyViewCourse('CS203')">View</button>
+                        <button class="px-2 py-1 bg-red-500 text-white rounded text-sm" onclick="facultyDeleteCourse('CS203')">Delete</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="attendance-section" class="px-8 py-6 hidden">
+          <div class="glass p-6 rounded-2xl">
+            <h2 class="text-xl font-semibold mb-4">📊 Attendance Management</h2>
+            
+            <!-- Attendance Methods -->
+            <div class="mb-6">
+              <h3 class="text-lg font-semibold mb-4">Choose Attendance Method</h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <button class="method-card active" onclick="facultySetAttendanceMethod('manual')" id="manualMethod">
+                  <div class="text-2xl mb-2">📝</div>
+                  <h4 class="font-semibold">Manual Marking</h4>
+                  <p class="text-sm text-slate-400">Mark attendance manually for each student</p>
+                </button>
+                <button class="method-card" onclick="facultySetAttendanceMethod('qr')" id="qrMethod">
+                  <div class="text-2xl mb-2">📱</div>
+                  <h4 class="font-semibold">QR Code</h4>
+                  <p class="text-sm text-slate-400">Generate QR code for students to scan</p>
+                </button>
+                <button class="method-card" onclick="facultySetAttendanceMethod('code')" id="codeMethod">
+                  <div class="text-2xl mb-2">🔢</div>
+                  <h4 class="font-semibold">Attendance Code</h4>
+                  <p class="text-sm text-slate-400">Generate code for students to enter</p>
+                </button>
+              </div>
+            </div>
+            
+            <!-- Manual Attendance Form -->
+            <div id="manualAttendance" class="attendance-method">
+              <div class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm text-slate-300 mb-2">Select Course</label>
+                    <select id="attendanceCourseSelect" class="input w-full">
+                      <option value="">Select Course</option>
+                      <option value="CS201">CS201 - Data Structures</option>
+                      <option value="CS202">CS202 - Algorithms</option>
+                      <option value="CS203">CS203 - Databases</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-sm text-slate-300 mb-2">Date</label>
+                    <input type="date" id="attendanceDate" class="input w-full" value="2026-03-19">
+                  </div>
+                </div>
+                
+                <button class="btn-primary" onclick="facultyLoadAttendance()">Load Students</button>
+                
+                <div id="attendanceTableContainer" class="hidden">
+                  <h3 class="text-lg font-semibold mb-4">Mark Attendance</h3>
+                  <div class="overflow-x-auto">
+                    <table class="w-full border-collapse border border-slate-700">
+                      <thead>
+                        <tr class="bg-slate-800">
+                          <th class="border border-slate-700 px-4 py-3 text-left">Roll No</th>
+                          <th class="border border-slate-700 px-4 py-3 text-left">Name</th>
+                          <th class="border border-slate-700 px-4 py-3 text-center">Present</th>
+                          <th class="border border-slate-700 px-4 py-3 text-center">Absent</th>
+                        </tr>
+                      </thead>
+                      <tbody id="attendanceTableBody">
+                        <!-- Students will be loaded here -->
+                      </tbody>
+                    </table>
+                  </div>
+                  <button class="btn-primary mt-4" onclick="facultySubmitAttendance()">Submit Attendance</button>
+                </div>
+              </div>
+            </div>
+            
+            <!-- QR Code Attendance -->
+            <div id="qrAttendance" class="attendance-method hidden">
+              <div class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm text-slate-300 mb-2">Select Course</label>
+                    <select id="qrCourseSelect" class="input w-full">
+                      <option value="">Select Course</option>
+                      <option value="CS201">CS201 - Data Structures</option>
+                      <option value="CS202">CS202 - Algorithms</option>
+                      <option value="CS203">CS203 - Databases</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-sm text-slate-300 mb-2">Duration (minutes)</label>
+                    <input type="number" id="qrDuration" class="input w-full" value="60" min="5" max="480">
+                  </div>
+                </div>
+                
+                <button class="btn-primary" onclick="facultyGenerateQR()">Generate QR Code</button>
+                
+                <div id="qrCodeContainer" class="hidden text-center">
+                  <h3 class="text-lg font-semibold mb-4">QR Code for Attendance</h3>
+                  <div id="qrcode" class="inline-block p-4 bg-white rounded-lg"></div>
+                  <p class="text-sm text-slate-400 mt-4">Students can scan this QR code to mark their attendance</p>
+                  <div class="mt-4">
+                    <p class="text-sm"><strong>Expires:</strong> <span id="qrExpiry">2026-03-19 11:00 AM</span></p>
+                    <p class="text-sm"><strong>Course:</strong> <span id="qrCourse">CS201</span></p>
+                  </div>
+                  <button class="btn-secondary mt-4" onclick="facultyRefreshQR()">Refresh QR Code</button>
+                  <button class="btn-secondary mt-4 ml-2" onclick="facultyStopQRAutoRefresh()">Stop Auto-Refresh</button>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Code-based Attendance -->
+            <div id="codeAttendance" class="attendance-method hidden">
+              <div class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm text-slate-300 mb-2">Select Course</label>
+                    <select id="codeCourseSelect" class="input w-full">
+                      <option value="">Select Course</option>
+                      <option value="CS201">CS201 - Data Structures</option>
+                      <option value="CS202">CS202 - Algorithms</option>
+                      <option value="CS203">CS203 - Databases</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-sm text-slate-300 mb-2">Duration (minutes)</label>
+                    <input type="number" id="codeDuration" class="input w-full" value="60" min="5" max="480">
+                  </div>
+                </div>
+                
+                <button class="btn-primary" onclick="facultyGenerateCode()">Generate Attendance Code</button>
+                
+                <div id="codeContainer" class="hidden text-center">
+                  <h3 class="text-lg font-semibold mb-4">Attendance Code</h3>
+                  <div class="text-6xl font-bold text-blue-400 mb-4" id="attendanceCode">ABCD1234</div>
+                  <p class="text-sm text-slate-400">Students must enter this code to mark attendance</p>
+                  <div class="mt-4">
+                    <p class="text-sm"><strong>Expires:</strong> <span id="codeExpiry">2026-03-19 11:00 AM</span></p>
+                    <p class="text-sm"><strong>Course:</strong> <span id="codeCourse">CS201</span></p>
+                  </div>
+                  <button class="btn-secondary mt-4" onclick="facultyRefreshCode()">Generate New Code</button>
+                  <button class="btn-secondary mt-4 ml-2" onclick="facultyStopCodeAutoRefresh()">Stop Auto-Refresh</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="grades-section" class="px-8 py-6 hidden">
+          <div class="glass p-6 rounded-2xl">
+            <h2 class="text-xl font-semibold mb-4">📝 Grade Management</h2>
+            
+            <!-- Grade Upload Form -->
+            <div class="space-y-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Select Course</label>
+                  <select id="gradesCourseSelect" class="input w-full">
+                    <option value="">Select Course</option>
+                    <option value="CS201">CS201 - Data Structures</option>
+                    <option value="CS202">CS202 - Algorithms</option>
+                    <option value="CS203">CS203 - Databases</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Exam Type</label>
+                  <select id="gradesExamType" class="input w-full">
+                    <option value="">Select Exam Type</option>
+                    <option value="midterm">Mid-term</option>
+                    <option value="final">Final</option>
+                    <option value="quiz">Quiz</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div>
+                <label class="block text-sm text-slate-300 mb-2">Grades File (CSV/Excel)</label>
+                <input type="file" id="gradesFile" class="input w-full" accept=".csv,.xlsx,.xls">
+              </div>
+              
+              <button class="btn-primary" onclick="facultyUploadGrades()">Upload Grades</button>
+              
+              <div class="mt-6">
+                <h3 class="text-lg font-semibold mb-4">Recent Grade Submissions</h3>
+                <div class="space-y-2">
+                  <div class="flex justify-between items-center p-3 border border-slate-700 rounded">
+                    <div>
+                      <p class="font-semibold">CS201 Mid-term Grades</p>
+                      <p class="text-sm text-slate-400">Submitted on 2026-03-15</p>
+                    </div>
+                    <span class="px-2 py-1 bg-green-500/20 text-green-400 rounded text-sm">Published</span>
+                  </div>
+                  <div class="flex justify-between items-center p-3 border border-slate-700 rounded">
+                    <div>
+                      <p class="font-semibold">CS202 Quiz Grades</p>
+                      <p class="text-sm text-slate-400">Submitted on 2026-03-10</p>
+                    </div>
+                    <span class="px-2 py-1 bg-yellow-500/20 text-yellow-400 rounded text-sm">Pending</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="assignments-section" class="px-8 py-6 hidden">
+          <div class="glass p-6 rounded-2xl">
+            <h2 class="text-xl font-semibold mb-4">📚 Assignment Management</h2>
+            
+            <!-- Assignment Management -->
+            <div class="space-y-4">
+              <div class="flex justify-between items-center">
+                <h3 class="text-lg font-semibold">Assignments</h3>
+                <button class="btn-primary" onclick="facultyCreateAssignment()">+ Create Assignment</button>
+              </div>
+              
+              <div class="space-y-4">
+                <div class="border border-slate-700 rounded p-4">
+                  <div class="flex justify-between items-start">
+                    <div>
+                      <h4 class="font-semibold">Data Structures Lab 1</h4>
+                      <p class="text-sm text-slate-400">CS201 - Due: 2026-03-25</p>
+                      <p class="text-sm mt-2">Implement binary search tree operations.</p>
+                    </div>
+                    <div class="flex gap-2">
+                      <button class="px-3 py-1 bg-blue-500 text-white rounded text-sm" onclick="facultyViewSubmissions('1')">View Submissions</button>
+                      <button class="px-3 py-1 bg-yellow-500 text-white rounded text-sm" onclick="facultyEditAssignment('1')">Edit</button>
+                      <button class="px-3 py-1 bg-red-500 text-white rounded text-sm" onclick="facultyDeleteAssignment('1')">Delete</button>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="border border-slate-700 rounded p-4">
+                  <div class="flex justify-between items-start">
+                    <div>
+                      <h4 class="font-semibold">Algorithm Analysis Report</h4>
+                      <p class="text-sm text-slate-400">CS202 - Due: 2026-03-30</p>
+                      <p class="text-sm mt-2">Analyze time complexity of sorting algorithms.</p>
+                    </div>
+                    <div class="flex gap-2">
+                      <button class="px-3 py-1 bg-blue-500 text-white rounded text-sm" onclick="facultyViewSubmissions('2')">View Submissions</button>
+                      <button class="px-3 py-1 bg-yellow-500 text-white rounded text-sm" onclick="facultyEditAssignment('2')">Edit</button>
+                      <button class="px-3 py-1 bg-red-500 text-white rounded text-sm" onclick="facultyDeleteAssignment('2')">Delete</button>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="border border-slate-700 rounded p-4">
+                  <div class="flex justify-between items-start">
+                    <div>
+                      <h4 class="font-semibold">Database Design Project</h4>
+                      <p class="text-sm text-slate-400">CS203 - Due: 2026-04-05</p>
+                      <p class="text-sm mt-2">Design and implement a database schema.</p>
+                    </div>
+                    <div class="flex gap-2">
+                      <button class="px-3 py-1 bg-blue-500 text-white rounded text-sm" onclick="facultyViewSubmissions('3')">View Submissions</button>
+                      <button class="px-3 py-1 bg-yellow-500 text-white rounded text-sm" onclick="facultyEditAssignment('3')">Edit</button>
+                      <button class="px-3 py-1 bg-red-500 text-white rounded text-sm" onclick="facultyDeleteAssignment('3')">Delete</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="announcements-section" class="px-8 py-6 hidden">
+          <div class="glass p-6 rounded-2xl">
+            <h2 class="text-xl font-semibold mb-4">📢 Announcements</h2>
+            
+            <!-- Announcement Form -->
+            <div class="space-y-4">
+              <div class="flex justify-between items-center">
+                <h3 class="text-lg font-semibold">Create Announcement</h3>
+              </div>
+              
+              <form onsubmit="facultySubmitAnnouncement(event)">
+                <div class="space-y-4">
+                  <div>
+                    <label class="block text-sm text-slate-300 mb-2">Title</label>
+                    <input type="text" class="input w-full" placeholder="Announcement title" required>
+                  </div>
+                  
+                  <div>
+                    <label class="block text-sm text-slate-300 mb-2">Message</label>
+                    <textarea class="input w-full h-32" placeholder="Announcement content" required></textarea>
+                  </div>
+                  
+                  <div>
+                    <label class="block text-sm text-slate-300 mb-2">Audience</label>
+                    <select class="input w-full" required>
+                      <option value="all">All Students</option>
+                      <option value="course">Specific Course</option>
+                      <option value="department">Department</option>
+                    </select>
+                  </div>
+                  
+                  <button type="submit" class="btn-primary">Send Announcement</button>
+                </div>
+              </form>
+              
+              <div class="mt-6">
+                <h3 class="text-lg font-semibold mb-4">Recent Announcements</h3>
+                <div class="space-y-3">
+                  <div class="border border-slate-700 rounded p-4">
+                    <h4 class="font-semibold">Mid-term Exam Schedule</h4>
+                    <p class="text-sm text-slate-400">Posted on 2026-03-15</p>
+                    <p class="text-sm mt-2">Mid-term examinations will begin from March 20th. Check the timetable for details.</p>
+                  </div>
+                  
+                  <div class="border border-slate-700 rounded p-4">
+                    <h4 class="font-semibold">Assignment Deadline Extended</h4>
+                    <p class="text-sm text-slate-400">Posted on 2026-03-12</p>
+                    <p class="text-sm mt-2">The deadline for Data Structures assignment has been extended to March 28th.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="mentoring-section" class="px-8 py-6 hidden">
+          <div class="glass p-6 rounded-2xl">
+            <h2 class="text-xl font-semibold mb-4">👥 Student Mentoring</h2>
+            
+            <!-- Mentoring Students -->
+            <div class="space-y-4">
+              <div class="flex justify-between items-center">
+                <h3 class="text-lg font-semibold">My Mentees</h3>
+                <div class="flex gap-2">
+                  <input type="text" id="menteeSearch" placeholder="Search students..." class="input" onkeyup="facultySearchMentees()">
+                  <button class="btn-primary" onclick="facultyScheduleMeeting()">Schedule Meeting</button>
+                </div>
+              </div>
+              
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="border border-slate-700 rounded p-4">
+                  <div class="flex items-center gap-3 mb-3">
+                    <img src="https://ui-avatars.com/api/?name=Isha+Verma&background=3b82f6&color=fff" alt="Isha Verma" class="w-10 h-10 rounded-full">
+                    <div>
+                      <h4 class="font-semibold">Isha Verma</h4>
+                      <p class="text-sm text-slate-400">CSE-2026-001</p>
+                    </div>
+                  </div>
+                  <div class="space-y-2">
+                    <p class="text-sm"><strong>Semester:</strong> 5</p>
+                    <p class="text-sm"><strong>GPA:</strong> 8.5</p>
+                    <p class="text-sm"><strong>Status:</strong> <span class="text-green-400">Active</span></p>
+                  </div>
+                  <div class="flex gap-2 mt-3">
+                    <button class="px-3 py-1 bg-blue-500 text-white rounded text-sm" onclick="facultyViewMenteeProfile('CSE-2026-001')">View Profile</button>
+                    <button class="px-3 py-1 bg-green-500 text-white rounded text-sm" onclick="facultyContactMentee('CSE-2026-001')">Contact</button>
+                  </div>
+                </div>
+                
+                <div class="border border-slate-700 rounded p-4">
+                  <div class="flex items-center gap-3 mb-3">
+                    <img src="https://ui-avatars.com/api/?name=Karan+Singh&background=10b981&color=fff" alt="Karan Singh" class="w-10 h-10 rounded-full">
+                    <div>
+                      <h4 class="font-semibold">Karan Singh</h4>
+                      <p class="text-sm text-slate-400">ECE-2026-002</p>
+                    </div>
+                  </div>
+                  <div class="space-y-2">
+                    <p class="text-sm"><strong>Semester:</strong> 5</p>
+                    <p class="text-sm"><strong>GPA:</strong> 7.8</p>
+                    <p class="text-sm"><strong>Status:</strong> <span class="text-green-400">Active</span></p>
+                  </div>
+                  <div class="flex gap-2 mt-3">
+                    <button class="px-3 py-1 bg-blue-500 text-white rounded text-sm" onclick="facultyViewMenteeProfile('ECE-2026-002')">View Profile</button>
+                    <button class="px-3 py-1 bg-green-500 text-white rounded text-sm" onclick="facultyContactMentee('ECE-2026-002')">Contact</button>
+                  </div>
+                </div>
+                
+                <div class="border border-slate-700 rounded p-4">
+                  <div class="flex items-center gap-3 mb-3">
+                    <img src="https://ui-avatars.com/api/?name=Neha+Kapoor&background=f59e0b&color=fff" alt="Neha Kapoor" class="w-10 h-10 rounded-full">
+                    <div>
+                      <h4 class="font-semibold">Neha Kapoor</h4>
+                      <p class="text-sm text-slate-400">MBA-2026-003</p>
+                    </div>
+                  </div>
+                  <div class="space-y-2">
+                    <p class="text-sm"><strong>Semester:</strong> 3</p>
+                    <p class="text-sm"><strong>GPA:</strong> 9.1</p>
+                    <p class="text-sm"><strong>Status:</strong> <span class="text-green-400">Active</span></p>
+                  </div>
+                  <div class="flex gap-2 mt-3">
+                    <button class="px-3 py-1 bg-blue-500 text-white rounded text-sm" onclick="facultyViewMenteeProfile('MBA-2026-003')">View Profile</button>
+                    <button class="px-3 py-1 bg-green-500 text-white rounded text-sm" onclick="facultyContactMentee('MBA-2026-003')">Contact</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="calendar-section" class="px-8 py-6 hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="glass p-6 rounded-2xl lg:col-span-2">
+              <div class="calendar-toolbar">
+                <div>
+                  <h2 class="text-xl font-semibold mb-1">Faculty Calendar</h2>
+                  <p class="text-sm text-slate-400" id="facultyCalendarSubtitle">Month</p>
+                </div>
+                <div class="calendar-controls">
+                  <button class="btn-secondary" type="button" onclick="facultyShiftCalendar(-1)">Previous</button>
+                  <button class="btn-secondary" type="button" onclick="facultyResetCalendar()">Today</button>
+                  <button class="btn-secondary" type="button" onclick="facultyShiftCalendar(1)">Next</button>
+                </div>
+              </div>
+              <div id="facultyCalendarGrid" class="calendar-grid mt-4"></div>
+              <div class="calendar-legend">
+                <span><span class="calendar-dot today"></span>Today</span>
+                <span><span class="calendar-dot event"></span>Scheduled</span>
+              </div>
+            </div>
+            <div class="glass p-6 rounded-2xl">
+              <h3 class="text-lg font-semibold mb-4">Upcoming Events</h3>
+              <div id="facultyCalendarEvents" class="space-y-3"></div>
+              <div class="mt-6">
+                <h4 class="text-sm font-semibold mb-2">Add Event</h4>
+                <form onsubmit="facultyAddCalendarEvent(event)" class="space-y-3">
+                  <input id="facultyEventTitle" class="input w-full" type="text" placeholder="Event title" required>
+                  <div class="grid grid-cols-2 gap-3">
+                    <input id="facultyEventDate" class="input w-full" type="date" required>
+                    <input id="facultyEventTime" class="input w-full" type="time">
+                  </div>
+                  <input id="facultyEventLocation" class="input w-full" type="text" placeholder="Location">
+                  <select id="facultyEventType" class="input w-full">
+                    <option value="Class">Class</option>
+                    <option value="Meeting">Meeting</option>
+                    <option value="Office Hours">Office Hours</option>
+                  </select>
+                  <button class="btn-primary w-full" type="submit">Add Event</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="files-section" class="px-8 py-6 hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="glass p-6 rounded-2xl lg:col-span-2">
+              <div class="flex items-center justify-between gap-4 flex-wrap mb-4">
+                <div>
+                  <h2 class="text-xl font-semibold">File Center</h2>
+                  <p class="text-sm text-slate-400">Assignments, rubrics, and shared teaching resources.</p>
+                </div>
+                <div class="flex gap-2 flex-wrap">
+                  <input id="facultyFileSearch" class="input" type="search" placeholder="Search files" oninput="facultyApplyFileFilters()">
+                  <select id="facultyFileCategoryFilter" class="input" onchange="facultyApplyFileFilters()">
+                    <option value="all">All categories</option>
+                    <option value="Assignments">Assignments</option>
+                    <option value="Assessments">Assessments</option>
+                    <option value="Research">Research</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+              <div id="facultyFileList" class="file-grid"></div>
+            </div>
+            <div class="glass p-6 rounded-2xl">
+              <h3 class="text-lg font-semibold mb-3">Upload File</h3>
+              <form onsubmit="facultyUploadFile(event)" class="space-y-3">
+                <input id="facultyFileInput" class="input w-full" type="file" required>
+                <input id="facultyFileTitle" class="input w-full" type="text" placeholder="Display name (optional)">
+                <select id="facultyFileCategory" class="input w-full">
+                  <option value="Assignments">Assignments</option>
+                  <option value="Assessments">Assessments</option>
+                  <option value="Research">Research</option>
+                  <option value="Other">Other</option>
+                </select>
+                <select id="facultyFileAccess" class="input w-full">
+                  <option value="Class Only">Class Only</option>
+                  <option value="Faculty">Faculty</option>
+                  <option value="Private">Private</option>
+                </select>
+                <button class="btn-primary w-full" type="submit">Upload File</button>
+              </form>
+              <p class="text-xs text-slate-400 mt-3">Uploads are stored locally for the demo view.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="research-section" class="px-8 py-6 hidden">
+          <div class="glass p-6 rounded-2xl">
+            <h2 class="text-xl font-semibold mb-4">🔬 Research</h2>
+            
+            <!-- Research Projects -->
+            <div class="space-y-4">
+              <div class="flex justify-between items-center">
+                <h3 class="text-lg font-semibold">Research Projects</h3>
+                <button class="btn-primary" onclick="facultyAddResearchProject()">+ Add Project</button>
+              </div>
+              
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="border border-slate-700 rounded p-4">
+                  <h4 class="font-semibold">AI in Education</h4>
+                  <p class="text-sm text-slate-400">Ongoing - Started 2025</p>
+                  <p class="text-sm mt-2">Research on adaptive learning systems using machine learning.</p>
+                  <div class="flex gap-2 mt-3">
+                    <span class="px-2 py-1 bg-blue-500/20 text-blue-400 rounded text-sm">Active</span>
+                    <button class="px-3 py-1 bg-yellow-500 text-white rounded text-sm" onclick="facultyUpdateResearch('1')">Update</button>
+                  </div>
+                </div>
+                
+                <div class="border border-slate-700 rounded p-4">
+                  <h4 class="font-semibold">Blockchain Security</h4>
+                  <p class="text-sm text-slate-400">Completed - 2024-2025</p>
+                  <p class="text-sm mt-2">Analysis of security vulnerabilities in blockchain networks.</p>
+                  <div class="flex gap-2 mt-3">
+                    <span class="px-2 py-1 bg-green-500/20 text-green-400 rounded text-sm">Completed</span>
+                    <button class="px-3 py-1 bg-blue-500 text-white rounded text-sm" onclick="facultyViewResearch('2')">View</button>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="mt-6">
+                <h3 class="text-lg font-semibold mb-4">Publications</h3>
+                <div class="space-y-2">
+                  <div class="border border-slate-700 rounded p-4">
+                    <h4 class="font-semibold">"Machine Learning Applications in Higher Education"</h4>
+                    <p class="text-sm text-slate-400">Published in IEEE Transactions - 2026</p>
+                    <p class="text-sm mt-2">Co-authored with Dr. Anika Rao and Prof. Aarav Mehta.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="reports-section" class="px-8 py-6 hidden">
+          <div class="glass p-6 rounded-2xl">
+            <h2 class="text-xl font-semibold mb-4">📊 Reports</h2>
+            
+            <!-- Reports Dashboard -->
+            <div class="space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="glass p-4 rounded-lg text-center">
+                  <h3 class="text-2xl font-bold text-blue-400">85%</h3>
+                  <p class="text-slate-400 mt-2">Average Attendance</p>
+                </div>
+                <div class="glass p-4 rounded-lg text-center">
+                  <h3 class="text-2xl font-bold text-green-400">92%</h3>
+                  <p class="text-slate-400 mt-2">Assignment Submission Rate</p>
+                </div>
+                <div class="glass p-4 rounded-lg text-center">
+                  <h3 class="text-2xl font-bold text-yellow-400">B+</h3>
+                  <p class="text-slate-400 mt-2">Class Average Grade</p>
+                </div>
+              </div>
+              
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="glass p-6 rounded-2xl">
+                  <h3 class="text-lg font-semibold mb-4">Course Performance</h3>
+                  <div class="space-y-3">
+                    <div class="flex justify-between">
+                      <span>CS201 - Data Structures</span>
+                      <span class="text-green-400">A-</span>
+                    </div>
+                    <div class="flex justify-between">
+                      <span>CS202 - Algorithms</span>
+                      <span class="text-blue-400">B+</span>
+                    </div>
+                    <div class="flex justify-between">
+                      <span>CS203 - Databases</span>
+                      <span class="text-yellow-400">B</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="glass p-6 rounded-2xl">
+                  <h3 class="text-lg font-semibold mb-4">Quick Reports</h3>
+                  <div class="space-y-2">
+                    <button class="w-full text-left p-3 border border-slate-700 rounded hover:bg-slate-700" onclick="facultyGenerateReport('attendance')">
+                      📊 Attendance Report
+                    </button>
+                    <button class="w-full text-left p-3 border border-slate-700 rounded hover:bg-slate-700" onclick="facultyGenerateReport('grades')">
+                      📝 Grade Report
+                    </button>
+                    <button class="w-full text-left p-3 border border-slate-700 rounded hover:bg-slate-700" onclick="facultyGenerateReport('performance')">
+                      📈 Student Performance Report
+                    </button>
+                    <button class="w-full text-left p-3 border border-slate-700 rounded hover:bg-slate-700" onclick="facultyGenerateReport('course')">
+                      📚 Course Analytics
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="facultyToastContainer" class="toast-container"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="js/notification-system.js"></script>
+    <script src="js/ui-components.js"></script>
+    <script src="js/multi-session.js"></script>
+    <script src="js/demo-auth.js"></script>
+    <script src="js/data-fetch.js"></script>
+    <script>
+      // Faculty-specific isolated functions
+      AOS.init();
+
+      // Authentication check
+      function facultyCheckAuth() {
+        const userInfo = localStorage.getItem('user_info');
+        if (!userInfo) {
+          window.location.href = 'login.html';
+          return false;
+        }
+        const user = JSON.parse(userInfo);
+        if (user.role !== 'faculty') {
+          window.location.href = 'login.html';
+          return false;
+        }
+        return true;
+      }
+
+      // Initialize faculty dashboard
+      document.addEventListener('DOMContentLoaded', function() {
+        if (!facultyCheckAuth()) return;
+        
+        // Load faculty data
+        facultyLoadDashboardData();
+        facultyInitPhase2Features();
+
+        // Initialize session switcher
+        if (window.multiSessionManager) {
+          window.multiSessionManager.initSessionSwitcher('facultySessionSwitcher');
+        }
+      });
+
+      // Load dashboard data from database
+      async function facultyLoadDashboardData() {
+        try {
+          console.log('Starting faculty data loading...');
+          if (window.toastManager) {
+            window.toastManager.info('Loading your data...');
+          }
+
+          // Check if dataFetcher is available
+          if (!window.dataFetcher) {
+            console.error('dataFetcher not available!');
+            return;
+          }
+
+          // Check if demoData is available
+          if (!window.demoData) {
+            console.error('demoData not available!');
+            return;
+          }
+
+          console.log('Available demoData:', window.demoData);
+
+          // Load faculty profile
+          console.log('Loading faculty profile...');
+          const profileData = await window.dataFetcher.fetchWithFallback('/faculty/profile', window.demoData.faculty.profile);
+          console.log('Profile data loaded:', profileData);
+          facultyUpdateProfile(profileData);
+
+          // Load faculty dashboard stats
+          console.log('Loading dashboard stats...');
+          const dashboardData = await window.dataFetcher.fetchWithFallback('/faculty/dashboard', window.demoData.faculty.dashboard);
+          console.log('Dashboard data loaded:', dashboardData);
+          facultyUpdateDashboardStats(dashboardData);
+
+          // Load announcements
+          console.log('Loading announcements...');
+          const announcementsData = await window.dataFetcher.fetchWithFallback('/faculty/announcements', window.demoData.faculty.announcements);
+          console.log('Announcements data loaded:', announcementsData);
+          facultyUpdateAnnouncements(announcementsData);
+
+          if (window.toastManager) {
+            window.toastManager.success('Dashboard loaded successfully!');
+          }
+
+        } catch (error) {
+          console.error('Error loading faculty data:', error);
+          if (window.toastManager) {
+            window.toastManager.error('Failed to load some data. Using demo data.');
+          }
+        }
+      }
+
+      // Update profile information
+      function facultyUpdateProfile(profile) {
+        document.getElementById('facultyName').textContent = profile.name || 'Faculty';
+        document.getElementById('facultyDepartment').textContent = profile.department ? profile.department.substring(0, 2).toUpperCase() : 'CS';
+      }
+
+      // Update dashboard statistics
+      function facultyUpdateDashboardStats(dashboard) {
+        const courseCount = document.getElementById('courseCount');
+        if (courseCount && dashboard.courses) {
+          courseCount.textContent = dashboard.courses;
+        }
+
+        const totalStudents = document.getElementById('totalStudents');
+        if (totalStudents && dashboard.students) {
+          totalStudents.textContent = dashboard.students;
+        }
+
+        const pendingRequests = document.getElementById('pendingRequests');
+        if (pendingRequests && dashboard.pending_requests) {
+          pendingRequests.textContent = dashboard.pending_requests;
+        }
+
+        const avgGrade = document.getElementById('avgGrade');
+        if (avgGrade && dashboard.average_grade) {
+          avgGrade.textContent = dashboard.average_grade;
+        }
+      }
+
+      // Update announcements
+      function facultyUpdateAnnouncements(announcements) {
+        const recentActivitySection = document.querySelector('.space-y-3');
+        if (recentActivitySection && announcements && announcements.length > 0) {
+          // Clear existing content
+          recentActivitySection.innerHTML = '';
+          
+          // Add announcements
+          announcements.slice(0, 3).forEach(announcement => {
+            const activityHtml = `
+              <div class="flex justify-between items-center p-3 border border-slate-700 rounded">
+                <div>
+                  <p class="font-semibold">${announcement.title}</p>
+                  <p class="text-sm text-slate-400">${announcement.message}</p>
+                </div>
+                <span class="text-xs text-slate-400">${new Date(announcement.date).toLocaleDateString()}</span>
+              </div>
+            `;
+            recentActivitySection.innerHTML += activityHtml;
+          });
+        }
+      }
+
+      const facultyCalendarState = { monthOffset: 0, events: [] };
+      const facultyFileState = { files: [] };
+
+      function facultyInitPhase2Features() {
+        facultyApplyTheme();
+        facultyInitCalendar();
+        facultyInitFileCenter();
+      }
+
+      function facultyApplyTheme() {
+        const savedTheme = localStorage.getItem('theme');
+        const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        const theme = savedTheme || (prefersLight ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+        facultyUpdateThemeToggle(theme);
+      }
+
+      function facultyUpdateThemeToggle(theme) {
+        const toggle = document.getElementById('facultyThemeToggle');
+        if (toggle) {
+          toggle.textContent = theme === 'dark' ? 'DK' : 'LT';
+        }
+      }
+
+      function facultyToggleTheme() {
+        const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+        const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', nextTheme);
+        localStorage.setItem('theme', nextTheme);
+        facultyUpdateThemeToggle(nextTheme);
+        if (window.toastManager) {
+          window.toastManager.info('Theme set to ' + nextTheme);
+        }
+      }
+
+      function facultyInitCalendar() {
+        const stored = localStorage.getItem('faculty_calendar_events');
+        const fallbackEvents = (window.demoData && window.demoData.faculty && window.demoData.faculty.calendar) ? window.demoData.faculty.calendar : [];
+        if (stored) {
+          facultyCalendarState.events = JSON.parse(stored) || [];
+        } else {
+          facultyCalendarState.events = fallbackEvents.slice();
+          localStorage.setItem('faculty_calendar_events', JSON.stringify(facultyCalendarState.events));
+        }
+
+        if (window.dataFetcher) {
+          window.dataFetcher.fetchWithFallback('/faculty/calendar', fallbackEvents)
+            .then((events) => {
+              if (!stored && Array.isArray(events)) {
+                facultyCalendarState.events = events;
+                localStorage.setItem('faculty_calendar_events', JSON.stringify(events));
+              }
+              facultyRenderCalendar();
+              facultyRenderCalendarEvents();
+            })
+            .catch(() => {
+              facultyRenderCalendar();
+              facultyRenderCalendarEvents();
+            });
+        } else {
+          facultyRenderCalendar();
+          facultyRenderCalendarEvents();
+        }
+      }
+
+      function facultyShiftCalendar(delta) {
+        facultyCalendarState.monthOffset += delta;
+        facultyRenderCalendar();
+      }
+
+      function facultyResetCalendar() {
+        facultyCalendarState.monthOffset = 0;
+        facultyRenderCalendar();
+      }
+
+      function facultyRenderCalendar() {
+        const grid = document.getElementById('facultyCalendarGrid');
+        const subtitle = document.getElementById('facultyCalendarSubtitle');
+        if (!grid || !subtitle) return;
+
+        const today = new Date();
+        const viewDate = new Date(today.getFullYear(), today.getMonth() + facultyCalendarState.monthOffset, 1);
+        const year = viewDate.getFullYear();
+        const month = viewDate.getMonth();
+        subtitle.textContent = viewDate.toLocaleString('default', { month: 'long', year: 'numeric' });
+
+        const eventMap = facultyBuildEventMap(facultyCalendarState.events);
+        const dayLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        const firstDay = new Date(year, month, 1).getDay();
+        const leading = (firstDay + 6) % 7;
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        grid.innerHTML = '';
+        dayLabels.forEach((label) => {
+          const cell = document.createElement('div');
+          cell.className = 'calendar-cell header';
+          cell.textContent = label;
+          grid.appendChild(cell);
+        });
+
+        for (let i = 0; i < leading; i += 1) {
+          const cell = document.createElement('div');
+          cell.className = 'calendar-cell';
+          cell.textContent = '';
+          grid.appendChild(cell);
+        }
+
+        for (let day = 1; day <= daysInMonth; day += 1) {
+          const cell = document.createElement('div');
+          cell.className = 'calendar-cell';
+          const dateKey = facultyFormatDateKey(year, month + 1, day);
+          if (eventMap[dateKey]) {
+            cell.classList.add('has-class');
+            cell.title = eventMap[dateKey].map(item => item.title).join(', ');
+          }
+          if (dateKey === facultyFormatDateKey(today.getFullYear(), today.getMonth() + 1, today.getDate())) {
+            cell.classList.add('today');
+          }
+          cell.textContent = day.toString();
+          grid.appendChild(cell);
+        }
+      }
+
+      function facultyRenderCalendarEvents() {
+        const list = document.getElementById('facultyCalendarEvents');
+        if (!list) return;
+        const events = facultyCalendarState.events.slice().sort(facultySortEvents);
+        if (events.length === 0) {
+          list.innerHTML = '<div class="empty-state"><div class="empty-icon">C</div><div><p class="font-semibold">No events yet</p><p class="text-sm text-slate-400">Add your first event on the right.</p></div></div>';
+          return;
+        }
+        list.innerHTML = '';
+        events.slice(0, 8).forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3 border border-slate-700 rounded';
+          row.innerHTML = `
+            <p class="font-semibold">${item.title}</p>
+            <p class="text-sm text-slate-400">${facultyFormatEventLine(item)}</p>
+            <p class="text-xs text-slate-400">${item.type || 'Event'}</p>
+          `;
+          list.appendChild(row);
+        });
+      }
+
+      function facultyAddCalendarEvent(event) {
+        event.preventDefault();
+        const title = document.getElementById('facultyEventTitle').value.trim();
+        const date = document.getElementById('facultyEventDate').value;
+        const time = document.getElementById('facultyEventTime').value;
+        const location = document.getElementById('facultyEventLocation').value.trim();
+        const type = document.getElementById('facultyEventType').value;
+
+        if (!title || !date) return;
+
+        const newEvent = {
+          id: 'fac-cal-' + Date.now(),
+          title,
+          date,
+          time,
+          location,
+          type
+        };
+
+        facultyCalendarState.events.unshift(newEvent);
+        localStorage.setItem('faculty_calendar_events', JSON.stringify(facultyCalendarState.events));
+        facultyRenderCalendar();
+        facultyRenderCalendarEvents();
+        event.target.reset();
+        if (window.toastManager) {
+          window.toastManager.success('Event added to calendar.');
+        }
+      }
+
+      function facultyBuildEventMap(events) {
+        return events.reduce((map, item) => {
+          if (!item.date) return map;
+          if (!map[item.date]) {
+            map[item.date] = [];
+          }
+          map[item.date].push(item);
+          return map;
+        }, {});
+      }
+
+      function facultyFormatDateKey(year, month, day) {
+        const mm = month < 10 ? '0' + month : '' + month;
+        const dd = day < 10 ? '0' + day : '' + day;
+        return year + '-' + mm + '-' + dd;
+      }
+
+      function facultySortEvents(a, b) {
+        const dateA = new Date(a.date + 'T' + (a.time || '00:00'));
+        const dateB = new Date(b.date + 'T' + (b.time || '00:00'));
+        return dateA - dateB;
+      }
+
+      function facultyFormatEventLine(item) {
+        const pieces = [];
+        if (item.date) pieces.push(item.date);
+        if (item.time) pieces.push(item.time);
+        if (item.location) pieces.push(item.location);
+        return pieces.join(' | ');
+      }
+
+      function facultyInitFileCenter() {
+        const stored = localStorage.getItem('faculty_files');
+        const fallbackFiles = (window.demoData && window.demoData.faculty && window.demoData.faculty.files) ? window.demoData.faculty.files : [];
+        if (stored) {
+          facultyFileState.files = JSON.parse(stored) || [];
+        } else {
+          facultyFileState.files = fallbackFiles.slice();
+          localStorage.setItem('faculty_files', JSON.stringify(facultyFileState.files));
+        }
+
+        if (window.dataFetcher) {
+          window.dataFetcher.fetchWithFallback('/faculty/files', fallbackFiles)
+            .then((files) => {
+              if (!stored && Array.isArray(files)) {
+                facultyFileState.files = files;
+                localStorage.setItem('faculty_files', JSON.stringify(files));
+              }
+              facultyApplyFileFilters();
+            })
+            .catch(() => facultyApplyFileFilters());
+        } else {
+          facultyApplyFileFilters();
+        }
+      }
+
+      function facultyApplyFileFilters() {
+        const query = (document.getElementById('facultyFileSearch') || {}).value || '';
+        const category = (document.getElementById('facultyFileCategoryFilter') || {}).value || 'all';
+        const filtered = facultyFileState.files.filter((file) => {
+          const matchesQuery = !query || (file.name || '').toLowerCase().includes(query.toLowerCase());
+          const matchesCategory = category === 'all' || file.category === category;
+          return matchesQuery && matchesCategory;
+        });
+        facultyRenderFiles(filtered);
+      }
+
+      function facultyRenderFiles(files) {
+        const list = document.getElementById('facultyFileList');
+        if (!list) return;
+        if (!files || files.length === 0) {
+          list.innerHTML = '<div class="empty-state"><div class="empty-icon">F</div><div><p class="font-semibold">No files found</p><p class="text-sm text-slate-400">Upload a file or change filters.</p></div></div>';
+          return;
+        }
+
+        list.innerHTML = '';
+        files.forEach((file) => {
+          const card = document.createElement('div');
+          card.className = 'file-card';
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-3 flex-wrap">
+              <div>
+                <p class="font-semibold">${file.name}</p>
+                <div class="file-tags">
+                  <span class="file-tag">${file.category || 'File'}</span>
+                  <span class="file-tag">${file.access || 'Private'}</span>
+                </div>
+              </div>
+              <span class="text-xs text-slate-400">${file.date || ''}</span>
+            </div>
+            <div class="file-meta">
+              <span>Size: ${facultyFormatFileSize(file.size || 0)}</span>
+              <span>Uploaded by: ${file.uploaded_by || 'System'}</span>
+            </div>
+            <div class="file-actions">
+              <button class="btn-secondary" type="button" onclick="facultyDownloadFile('${file.id}')">Download</button>
+              <button class="btn-secondary" type="button" onclick="facultyShareFile('${file.id}')">Share</button>
+            </div>
+          `;
+          list.appendChild(card);
+        });
+      }
+
+      function facultyUploadFile(event) {
+        event.preventDefault();
+        const fileInput = document.getElementById('facultyFileInput');
+        const fileTitle = document.getElementById('facultyFileTitle').value.trim();
+        const category = document.getElementById('facultyFileCategory').value;
+        const access = document.getElementById('facultyFileAccess').value;
+        if (!fileInput || !fileInput.files || fileInput.files.length === 0) {
+          if (window.toastManager) {
+            window.toastManager.error('Please choose a file to upload.');
+          }
+          return;
+        }
+        const file = fileInput.files[0];
+        const newFile = {
+          id: 'fac-file-' + Date.now(),
+          name: fileTitle || file.name,
+          category,
+          size: file.size,
+          uploaded_by: 'You',
+          date: new Date().toISOString().slice(0, 10),
+          access
+        };
+        facultyFileState.files.unshift(newFile);
+        localStorage.setItem('faculty_files', JSON.stringify(facultyFileState.files));
+        event.target.reset();
+        facultyApplyFileFilters();
+        if (window.toastManager) {
+          window.toastManager.success('File uploaded to File Center.');
+        }
+      }
+
+      function facultyDownloadFile(fileId) {
+        const file = facultyFileState.files.find(item => item.id === fileId);
+        if (window.toastManager && file) {
+          window.toastManager.info('Preparing download for ' + file.name);
+        }
+      }
+
+      function facultyShareFile(fileId) {
+        const file = facultyFileState.files.find(item => item.id === fileId);
+        if (window.toastManager && file) {
+          window.toastManager.info('Share link generated for ' + file.name);
+        }
+      }
+
+      function facultyFormatFileSize(bytes) {
+        if (!bytes) return '0 KB';
+        const sizeUnits = ['B', 'KB', 'MB', 'GB'];
+        const index = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), sizeUnits.length - 1);
+        const value = (bytes / Math.pow(1024, index)).toFixed(index === 0 ? 0 : 1);
+        return value + ' ' + sizeUnits[index];
+      }
+
+      // Faculty navigation functions
+      function facultyShowSection(sectionName) {
+        console.log('Faculty navigating to:', sectionName);
+        
+        // Hide all sections
+        const sections = document.querySelectorAll('section[id$="-section"]');
+        sections.forEach(section => {
+          section.classList.add('hidden');
+        });
+        
+        // Show selected section
+        const targetSection = document.getElementById(`${sectionName}-section`);
+        if (targetSection) {
+          targetSection.classList.remove('hidden');
+        }
+        
+        // Update active nav
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+        });
+
+        const activeLink = document.querySelector(`nav a[onclick="facultyShowSection('${sectionName}')"]`);
+        if (activeLink) {
+          activeLink.classList.add('active');
+        }
+        
+        if (window.toastManager) {
+          window.toastManager.info(`Navigated to ${sectionName}`);
+        }
+      }
+
+      // Faculty action functions
+      function facultyMarkAttendance() {
+        const modal = document.createElement('div');
+        modal.className = 'modal fixed inset-0 bg-black/50 flex items-center justify-center z-50';
+        modal.innerHTML = `
+          <div class="modal-content glass-strong p-6 max-w-md w-full mx-4">
+            <h3 class="text-xl font-semibold mb-4">Mark Attendance</h3>
+            <form onsubmit="facultySubmitAttendance(event)">
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Select Course</label>
+                  <select class="input w-full" required>
+                    <option value="">Select Course</option>
+                    <option value="CS201">CS201 - Data Structures</option>
+                    <option value="CS202">CS202 - Algorithms</option>
+                    <option value="CS203L">CS203L - Database Lab</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Date</label>
+                  <input type="date" class="input w-full" required>
+                </div>
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Upload Attendance File (Optional)</label>
+                  <input type="file" class="input w-full" accept=".xlsx,.csv">
+                </div>
+                <div class="flex gap-3">
+                  <button type="submit" class="btn-primary flex-1">Mark Attendance</button>
+                  <button type="button" class="btn-secondary flex-1" onclick="facultyCloseModal()">Cancel</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        `;
+        document.body.appendChild(modal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) facultyCloseModal();
+        });
+      }
+
+      function facultyUploadGrades() {
+        const modal = document.createElement('div');
+        modal.className = 'modal fixed inset-0 bg-black/50 flex items-center justify-center z-50';
+        modal.innerHTML = `
+          <div class="modal-content glass-strong p-6 max-w-md w-full mx-4">
+            <h3 class="text-xl font-semibold mb-4">Upload Grades</h3>
+            <form onsubmit="facultySubmitGrades(event)">
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Select Course</label>
+                  <select class="input w-full" required>
+                    <option value="">Select Course</option>
+                    <option value="CS201">CS201 - Data Structures</option>
+                    <option value="CS202">CS202 - Algorithms</option>
+                    <option value="CS203L">CS203L - Database Lab</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Assessment Type</label>
+                  <select class="input w-full" required>
+                    <option value="">Select Type</option>
+                    <option value="quiz">Quiz</option>
+                    <option value="assignment">Assignment</option>
+                    <option value="midterm">Mid-term</option>
+                    <option value="final">Final</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Grades File</label>
+                  <input type="file" class="input w-full" accept=".xlsx,.csv" required>
+                </div>
+                <div class="flex gap-3">
+                  <button type="submit" class="btn-primary flex-1">Upload Grades</button>
+                  <button type="button" class="btn-secondary flex-1" onclick="facultyCloseModal()">Cancel</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        `;
+        document.body.appendChild(modal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) facultyCloseModal();
+        });
+      }
+
+      function facultyManageAssignments() {
+        const modal = document.createElement('div');
+        modal.className = 'modal fixed inset-0 bg-black/50 flex items-center justify-center z-50';
+        modal.innerHTML = `
+          <div class="modal-content glass-strong p-6 max-w-md w-full mx-4">
+            <h3 class="text-xl font-semibold mb-4">Post Assignment</h3>
+            <form onsubmit="facultyPostAssignment(event)">
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Select Course</label>
+                  <select class="input w-full" required>
+                    <option value="">Select Course</option>
+                    <option value="CS201">CS201 - Data Structures</option>
+                    <option value="CS202">CS202 - Algorithms</option>
+                    <option value="CS203L">CS203L - Database Lab</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Assignment Title</label>
+                  <input type="text" class="input w-full" placeholder="Enter assignment title" required>
+                </div>
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Description</label>
+                  <textarea class="input w-full" rows="3" placeholder="Assignment description" required></textarea>
+                </div>
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Due Date</label>
+                  <input type="datetime-local" class="input w-full" required>
+                </div>
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Attachment (Optional)</label>
+                  <input type="file" class="input w-full">
+                </div>
+                <div class="flex gap-3">
+                  <button type="submit" class="btn-primary flex-1">Post Assignment</button>
+                  <button type="button" class="btn-secondary flex-1" onclick="facultyCloseModal()">Cancel</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        `;
+        document.body.appendChild(modal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) facultyCloseModal();
+        });
+      }
+
+      function facultySendAnnouncement() {
+        const modal = document.createElement('div');
+        modal.className = 'modal fixed inset-0 bg-black/50 flex items-center justify-center z-50';
+        modal.innerHTML = `
+          <div class="modal-content glass-strong p-6 max-w-md w-full mx-4">
+            <h3 class="text-xl font-semibold mb-4">Send Announcement</h3>
+            <form onsubmit="facultySendAnnouncementSubmit(event)">
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Target Audience</label>
+                  <select class="input w-full" required>
+                    <option value="">Select Audience</option>
+                    <option value="all">All Students</option>
+                    <option value="CS201">CS201 Students</option>
+                    <option value="CS202">CS202 Students</option>
+                    <option value="CS203L">CS203L Students</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Subject</label>
+                  <input type="text" class="input w-full" placeholder="Announcement subject" required>
+                </div>
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Message</label>
+                  <textarea class="input w-full" rows="4" placeholder="Type your announcement here..." required></textarea>
+                </div>
+                <div class="flex gap-3">
+                  <button type="submit" class="btn-primary flex-1">Send Announcement</button>
+                  <button type="button" class="btn-secondary flex-1" onclick="facultyCloseModal()">Cancel</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        `;
+        document.body.appendChild(modal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) facultyCloseModal();
+        });
+      }
+
+      // Form submission functions
+      function facultySubmitAttendance(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        console.log('Faculty attendance submitted');
+        if (window.toastManager) {
+          window.toastManager.success('Attendance marked successfully!');
+        }
+        facultyCloseModal();
+        return false;
+      }
+
+      function facultySubmitGrades(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        console.log('Faculty grades submitted');
+        if (window.toastManager) {
+          window.toastManager.success('Grades uploaded successfully!');
+        }
+        facultyCloseModal();
+        return false;
+      }
+
+      function facultyPostAssignment(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        console.log('Faculty assignment posted');
+        if (window.toastManager) {
+          window.toastManager.success('Assignment posted successfully!');
+        }
+        facultyCloseModal();
+        return false;
+      }
+
+      function facultySendAnnouncementSubmit(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        console.log('Faculty announcement sent');
+        if (window.toastManager) {
+          window.toastManager.success('Announcement sent successfully!');
+        }
+        facultyCloseModal();
+        return false;
+      }
+
+      function facultyCloseModal() {
+        const modal = document.querySelector('.modal');
+        if (modal) modal.remove();
+      }
+
+      // Faculty UI functions
+      function facultyToggleSidebar() {
+        const sidebar = document.querySelector('.sidebar');
+        sidebar.classList.toggle('collapsed');
+      }
+
+      function facultyShowNotifications() {
+        if (window.toastManager) {
+          window.toastManager.info('You have 5 new notifications');
+        }
+      }
+
+      function facultyToggleProfileMenu() {
+        const menu = document.getElementById('facultyProfileMenu');
+        menu.classList.toggle('show');
+      }
+
+      function facultyLogout() {
+        localStorage.removeItem('user_info');
+        localStorage.removeItem('token');
+        localStorage.removeItem('refresh_token');
+        window.location.href = 'login.html';
+      }
+
+      // Attendance method switching functions
+      let qrAutoRefreshInterval = null;
+      let codeAutoRefreshInterval = null;
+
+      function facultySetAttendanceMethod(method) {
+        // Clear all auto-refresh intervals when switching methods
+        if (qrAutoRefreshInterval) {
+          clearInterval(qrAutoRefreshInterval);
+          qrAutoRefreshInterval = null;
+        }
+        if (codeAutoRefreshInterval) {
+          clearInterval(codeAutoRefreshInterval);
+          codeAutoRefreshInterval = null;
+        }
+        
+        // Remove active class from all method cards
+        document.querySelectorAll('.method-card').forEach(card => {
+          card.classList.remove('active');
+        });
+        
+        // Hide all attendance methods
+        document.querySelectorAll('.attendance-method').forEach(methodDiv => {
+          methodDiv.classList.add('hidden');
+        });
+        
+        // Show selected method and activate its card
+        document.getElementById(`${method}Method`).classList.add('active');
+        document.getElementById(`${method}Attendance`).classList.remove('hidden');
+        
+        if (window.toastManager) {
+          const methodNames = {
+            'manual': 'Manual Marking',
+            'qr': 'QR Code',
+            'code': 'Attendance Code'
+          };
+          window.toastManager.info(`Switched to ${methodNames[method]} mode`);
+        }
+      }
+
+      // Manual attendance functions
+      function facultyLoadAttendance() {
+        const courseSelect = document.getElementById('attendanceCourseSelect');
+        const course = courseSelect.value;
+        const date = document.getElementById('attendanceDate').value;
+        
+        if (!course || !date) {
+          if (window.toastManager) {
+            window.toastManager.error('Please select both course and date');
+          }
+          return;
+        }
+        
+        // Load students for the selected course
+        const students = [
+          { rollNo: 'CS001', name: 'Isha Verma' },
+          { rollNo: 'CS002', name: 'Karan Singh' },
+          { rollNo: 'CS003', name: 'Neha Kapoor' }
+        ];
+        
+        const tableBody = document.getElementById('attendanceTableBody');
+        tableBody.innerHTML = '';
+        
+        students.forEach(student => {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td class="border border-slate-700 px-4 py-3">${student.rollNo}</td>
+            <td class="border border-slate-700 px-4 py-3">${student.name}</td>
+            <td class="border border-slate-700 px-4 py-3 text-center">
+              <input type="radio" name="attendance_${student.rollNo}" value="present" checked>
+            </td>
+            <td class="border border-slate-700 px-4 py-3 text-center">
+              <input type="radio" name="attendance_${student.rollNo}" value="absent">
+            </td>
+          `;
+          tableBody.appendChild(row);
+        });
+        
+        document.getElementById('attendanceTableContainer').classList.remove('hidden');
+        
+        if (window.toastManager) {
+          window.toastManager.success('Students loaded for attendance marking');
+        }
+      }
+
+      function facultySubmitAttendance() {
+        const course = document.getElementById('attendanceCourseSelect').value;
+        const date = document.getElementById('attendanceDate').value;
+        
+        // Collect attendance data
+        const attendanceData = [];
+        const radios = document.querySelectorAll('input[type="radio"]:checked');
+        
+        radios.forEach(radio => {
+          const rollNo = radio.name.replace('attendance_', '');
+          attendanceData.push({
+            rollNo,
+            status: radio.value
+          });
+        });
+        
+        console.log('Attendance submitted:', { course, date, attendanceData });
+        
+        if (window.toastManager) {
+          window.toastManager.success(`Attendance marked for ${attendanceData.length} students`);
+        }
+      }
+
+      // QR Code attendance functions
+      function facultyGenerateQR() {
+        const course = document.getElementById('qrCourseSelect').value;
+        const duration = document.getElementById('qrDuration').value;
+        
+        if (!course) {
+          if (window.toastManager) {
+            window.toastManager.error('Please select a course');
+          }
+          return;
+        }
+        
+        // Clear any existing auto-refresh
+        if (qrAutoRefreshInterval) {
+          clearInterval(qrAutoRefreshInterval);
+        }
+        
+        // Generate unique 8-character code
+        const code = Math.random().toString(36).substring(2, 10).toUpperCase();
+        
+        // Generate QR code data
+        const qrData = {
+          type: 'attendance',
+          code: code,
+          course: course,
+          faculty: 'Dr. Jane Smith',
+          timestamp: new Date().toISOString(),
+          duration: parseInt(duration)
+        };
+        
+        // Create QR code using qrcode.js library
+        const qrText = JSON.stringify(qrData);
+        
+        // Clear any existing QR code
+        document.getElementById('qrcode').innerHTML = '';
+        
+        // Generate actual QR code using qrcodejs
+        new QRCode(document.getElementById('qrcode'), {
+          text: qrText,
+          width: 200,
+          height: 200,
+          colorDark: "#000000",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+        
+        // Set expiry time
+        const expiryTime = new Date();
+        expiryTime.setMinutes(expiryTime.getMinutes() + parseInt(duration));
+        document.getElementById('qrExpiry').textContent = expiryTime.toLocaleString();
+        document.getElementById('qrCourse').textContent = course;
+        
+        document.getElementById('qrCodeContainer').classList.remove('hidden');
+        
+        // Start auto-refresh every 10 seconds (5s was too fast for focus)
+        qrAutoRefreshInterval = setInterval(() => {
+          facultyRefreshQR();
+        }, 10000);
+        
+        if (window.toastManager) {
+          window.toastManager.success('QR Code generated for attendance (auto-refreshes every 5 seconds)');
+        }
+      }
+
+      function facultyRefreshQR() {
+        const course = document.getElementById('qrCourseSelect').value;
+        const duration = document.getElementById('qrDuration').value;
+        
+        if (!course) {
+          return; // Don't show error on auto-refresh
+        }
+        
+        // Generate unique 8-character code
+        const code = Math.random().toString(36).substring(2, 10).toUpperCase();
+        
+        // Generate QR code data
+        const qrData = {
+          type: 'attendance',
+          code: code,
+          course: course,
+          faculty: 'Dr. Jane Smith',
+          timestamp: new Date().toISOString(),
+          duration: parseInt(duration)
+        };
+        
+        // Update QR code display
+        const qrText = JSON.stringify(qrData);
+        
+        // Clear any existing QR code
+        document.getElementById('qrcode').innerHTML = '';
+        
+        // Generate actual QR code (refresh)
+        new QRCode(document.getElementById('qrcode'), {
+          text: qrText,
+          width: 200,
+          height: 200,
+          colorDark: "#000000",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+        
+        // Update expiry time
+        const expiryTime = new Date();
+        expiryTime.setMinutes(expiryTime.getMinutes() + parseInt(duration));
+        document.getElementById('qrExpiry').textContent = expiryTime.toLocaleString();
+      }
+
+      function facultyStopQRAutoRefresh() {
+        if (qrAutoRefreshInterval) {
+          clearInterval(qrAutoRefreshInterval);
+          qrAutoRefreshInterval = null;
+          if (window.toastManager) {
+            window.toastManager.info('QR Code auto-refresh stopped');
+          }
+        }
+      }
+
+      // Code-based attendance functions
+      function facultyGenerateCode() {
+        const course = document.getElementById('codeCourseSelect').value;
+        const duration = document.getElementById('codeDuration').value;
+        
+        if (!course) {
+          if (window.toastManager) {
+            window.toastManager.error('Please select a course');
+          }
+          return;
+        }
+        
+        // Clear any existing auto-refresh
+        if (codeAutoRefreshInterval) {
+          clearInterval(codeAutoRefreshInterval);
+        }
+        
+        // Generate a random 8-character attendance code
+        const code = Math.random().toString(36).substring(2, 10).toUpperCase();
+        
+        document.getElementById('attendanceCode').textContent = code;
+        
+        // Set expiry time
+        const expiryTime = new Date();
+        expiryTime.setMinutes(expiryTime.getMinutes() + parseInt(duration));
+        document.getElementById('codeExpiry').textContent = expiryTime.toLocaleString();
+        document.getElementById('codeCourse').textContent = course;
+        
+        document.getElementById('codeContainer').classList.remove('hidden');
+        
+        // Start auto-refresh every 10 seconds
+        codeAutoRefreshInterval = setInterval(() => {
+          facultyRefreshCode();
+        }, 10000);
+        
+        if (window.toastManager) {
+          window.toastManager.success(`Attendance code generated: ${code} (auto-refreshes every 5 seconds)`);
+        }
+      }
+
+      function facultyRefreshCode() {
+        const course = document.getElementById('codeCourseSelect').value;
+        const duration = document.getElementById('codeDuration').value;
+        
+        if (!course) {
+          return; // Don't show error on auto-refresh
+        }
+        
+        // Generate a new random 8-character attendance code
+        const code = Math.random().toString(36).substring(2, 10).toUpperCase();
+        
+        document.getElementById('attendanceCode').textContent = code;
+        
+        // Update expiry time
+        const expiryTime = new Date();
+        expiryTime.setMinutes(expiryTime.getMinutes() + parseInt(duration));
+        document.getElementById('codeExpiry').textContent = expiryTime.toLocaleString();
+      }
+
+      function facultyStopCodeAutoRefresh() {
+        if (codeAutoRefreshInterval) {
+          clearInterval(codeAutoRefreshInterval);
+          codeAutoRefreshInterval = null;
+          if (window.toastManager) {
+            window.toastManager.info('Attendance code auto-refresh stopped');
+          }
+        }
+      }
+
+      // Close dropdowns when clicking outside
+      document.addEventListener('click', function(event) {
+        const profileMenu = document.getElementById('facultyProfileMenu');
+        const profile = document.querySelector('.profile');
+        
+        if (!profile.contains(event.target)) {
+          profileMenu.classList.remove('show');
+        }
+      });
+
+      // Cleanup on page unload
+      window.addEventListener('beforeunload', function() {
+        if (qrAutoRefreshInterval) {
+          clearInterval(qrAutoRefreshInterval);
+        }
+        if (codeAutoRefreshInterval) {
+          clearInterval(codeAutoRefreshInterval);
+        }
+      });
+    </script>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/theme-manager.js"></script>
+    <script src="js/calendar-system.js"></script>
+    <script src="js/file-system.js"></script>
+    <script src="js/pwa.js"></script>
+  </body>
+</html>
+

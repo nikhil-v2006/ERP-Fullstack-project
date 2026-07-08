@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Placements | Stanford ERP</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#dc2626" />
+    <link rel="apple-touch-icon" href="icons/icon.svg" />
+    <link rel="stylesheet" href="css/chat.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar glass">
+        <button class="collapse-btn" type="button" onclick="toggleSidebar()">Menu</button>
+        <!-- Stanford University Logo -->
+        <div class="flex flex-col items-center gap-3 mb-6">
+          <div class="w-14 h-14 rounded-full bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center shadow-lg">
+            <div class="text-white font-bold text-lg text-center">
+              <div class="text-xl leading-none">S</div>
+              <div class="text-xs leading-none mt-1">U</div>
+            </div>
+          </div>
+          <h2 class="text-xl font-semibold text-center">Stanford Student</h2>
+        </div>
+        <nav class="space-y-2">
+          <a href="student-dashboard-isolated.html"><span>Dashboard</span></a>
+          <a href="admit-card.html"><span>Admit Card</span></a>
+          <a href="attendance.html"><span>Attendance</span></a>
+          <a href="courses.html"><span>Courses</span></a>
+          <a href="timetable.html"><span>Time Table</span></a>
+          <a href="results.html"><span>Report Card</span></a>
+          <a href="fees.html"><span>Fees</span></a>
+          <a href="placements.html" class="active"><span>Placements</span></a>
+          <a href="feedback.html"><span>Feedback</span></a>
+          <a href="grievance.html"><span>Grievance</span></a>
+        </nav>
+        <button class="btn-primary" onclick="logout()"><span>Logout</span></button>
+      </aside>
+
+      <main>
+        <div class="topbar">
+          <div>
+            <h1 class="text-2xl font-semibold">Placement Opportunities</h1>
+            <p class="text-sm text-slate-300">Explore job opportunities and career development</p>
+          </div>
+          <div class="topbar-actions">
+            <button id="themeToggle" class="icon-btn" type="button" aria-label="Theme toggle" onclick="toggleTheme()">🌙</button>
+            <button class="icon-btn relative" type="button" aria-label="Notifications" onclick="showNotifications()">
+              🔔<span class="notification-dot"></span>
+            </button>
+            <div class="profile" onclick="toggleProfileMenu()">
+              <div class="avatar"></div>
+              <div class="hidden md:block">
+                <p class="text-sm font-semibold">Student</p>
+                <p class="text-xs text-slate-400">View profile</p>
+              </div>
+            </div>
+            <div id="profileMenu" class="dropdown glass-strong">
+              <a href="#">Profile</a>
+              <a href="#">Settings</a>
+              <a href="#" onclick="logout()">Logout</a>
+            </div>
+            <div class="badge">Semester <span id="studentSemester">-</span></div>
+          </div>
+        </div>
+
+        <section class="px-8 py-6">
+          <!-- Placement Statistics -->
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+            <div class="glass p-6 rounded-lg text-center" data-aos="fade-up">
+              <h3 class="text-3xl font-bold text-green-400">85%</h3>
+              <p class="text-slate-400 mt-2">Placement Rate</p>
+            </div>
+            <div class="glass p-6 rounded-lg text-center" data-aos="fade-up" data-aos-delay="100">
+              <h3 class="text-3xl font-bold text-blue-400">$120K</h3>
+              <p class="text-slate-400 mt-2">Avg Package</p>
+            </div>
+            <div class="glass p-6 rounded-lg text-center" data-aos="fade-up" data-aos-delay="200">
+              <h3 class="text-3xl font-bold text-yellow-400">150+</h3>
+              <p class="text-slate-400 mt-2">Companies</p>
+            </div>
+            <div class="glass p-6 rounded-lg text-center" data-aos="fade-up" data-aos-delay="300">
+              <h3 class="text-3xl font-bold text-purple-400">12</h3>
+              <p class="text-slate-400 mt-2">Applied</p>
+            </div>
+          </div>
+
+          <!-- Active Job Postings -->
+          <div class="glass p-6 rounded-2xl mb-8" data-aos="fade-up">
+            <h2 class="text-xl font-semibold mb-4">Active Job Postings</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="border border-slate-700 rounded-lg p-4 hover:transform hover:scale-105 transition-all duration-300">
+                <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center">
+                      <span class="text-blue-400 font-bold">G</span>
+                    </div>
+                    <div>
+                      <h4 class="font-semibold">Google</h4>
+                      <p class="text-sm text-slate-400">Software Engineer</p>
+                    </div>
+                  </div>
+                  <span class="text-sm bg-green-500/20 text-green-400 px-2 py-1 rounded">Open</span>
+                </div>
+                <div class="space-y-2 mb-4">
+                  <p class="text-sm"><strong>Location:</strong> Mountain View, CA</p>
+                  <p class="text-sm"><strong>Package:</strong> $150K - $200K</p>
+                  <p class="text-sm"><strong>Requirements:</strong> CS Degree, 3.5+ GPA</p>
+                </div>
+                <div class="flex gap-2">
+                  <button class="btn-primary text-sm" onclick="applyJob('Google')">Apply Now</button>
+                  <button class="btn-primary text-sm" onclick="viewJobDetails('Google')">Details</button>
+                </div>
+              </div>
+
+              <div class="border border-slate-700 rounded-lg p-4 hover:transform hover:scale-105 transition-all duration-300">
+                <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                      <span class="text-purple-400 font-bold">M</span>
+                    </div>
+                    <div>
+                      <h4 class="font-semibold">Microsoft</h4>
+                      <p class="text-sm text-slate-400">Product Manager</p>
+                    </div>
+                  </div>
+                  <span class="text-sm bg-green-500/20 text-green-400 px-2 py-1 rounded">Open</span>
+                </div>
+                <div class="space-y-2 mb-4">
+                  <p class="text-sm"><strong>Location:</strong> Redmond, WA</p>
+                  <p class="text-sm"><strong>Package:</strong> $140K - $180K</p>
+                  <p class="text-sm"><strong>Requirements:</strong> CS Degree, Leadership exp</p>
+                </div>
+                <div class="flex gap-2">
+                  <button class="btn-primary text-sm" onclick="applyJob('Microsoft')">Apply Now</button>
+                  <button class="btn-primary text-sm" onclick="viewJobDetails('Microsoft')">Details</button>
+                </div>
+              </div>
+
+              <div class="border border-slate-700 rounded-lg p-4 hover:transform hover:scale-105 transition-all duration-300">
+                <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center">
+                      <span class="text-green-400 font-bold">A</span>
+                    </div>
+                    <div>
+                      <h4 class="font-semibold">Amazon</h4>
+                      <p class="text-sm text-slate-400">Full Stack Developer</p>
+                    </div>
+                  </div>
+                  <span class="text-sm bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded">Applied</span>
+                </div>
+                <div class="space-y-2 mb-4">
+                  <p class="text-sm"><strong>Location:</strong> Seattle, WA</p>
+                  <p class="text-sm"><strong>Package:</strong> $130K - $170K</p>
+                  <p class="text-sm"><strong>Requirements:</strong> Web Dev exp, Cloud knowledge</p>
+                </div>
+                <div class="flex gap-2">
+                  <button class="btn-primary text-sm" disabled>Applied</button>
+                  <button class="btn-primary text-sm" onclick="viewJobDetails('Amazon')">Details</button>
+                </div>
+              </div>
+
+              <div class="border border-slate-700 rounded-lg p-4 hover:transform hover:scale-105 transition-all duration-300">
+                <div class="flex justify-between items-start mb-3">
+                  <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-red-500/20 rounded-lg flex items-center justify-center">
+                      <span class="text-red-400 font-bold">N</span>
+                    </div>
+                    <div>
+                      <h4 class="font-semibold">Netflix</h4>
+                      <p class="text-sm text-slate-400">Data Scientist</p>
+                    </div>
+                  </div>
+                  <span class="text-sm bg-green-500/20 text-green-400 px-2 py-1 rounded">Open</span>
+                </div>
+                <div class="space-y-2 mb-4">
+                  <p class="text-sm"><strong>Location:</strong> Los Gatos, CA</p>
+                  <p class="text-sm"><strong>Package:</strong> $160K - $220K</p>
+                  <p class="text-sm"><strong>Requirements:</strong> ML/AI exp, Statistics</p>
+                </div>
+                <div class="flex gap-2">
+                  <button class="btn-primary text-sm" onclick="applyJob('Netflix')">Apply Now</button>
+                  <button class="btn-primary text-sm" onclick="viewJobDetails('Netflix')">Details</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Application Status -->
+          <div class="glass p-6 rounded-2xl mb-8" data-aos="fade-up" data-aos-delay="100">
+            <h2 class="text-xl font-semibold mb-4">Your Applications</h2>
+            <div class="space-y-4">
+              <div class="flex justify-between items-center p-4 border border-slate-700 rounded-lg">
+                <div>
+                  <h4 class="font-semibold">Google - Software Engineer</h4>
+                  <p class="text-sm text-slate-400">Applied: March 15, 2024</p>
+                </div>
+                <div class="text-right">
+                  <span class="text-sm bg-blue-500/20 text-blue-400 px-2 py-1 rounded">Under Review</span>
+                  <p class="text-xs text-slate-400 mt-1">Next: Technical Interview</p>
+                </div>
+              </div>
+              
+              <div class="flex justify-between items-center p-4 border border-slate-700 rounded-lg">
+                <div>
+                  <h4 class="font-semibold">Amazon - Full Stack Developer</h4>
+                  <p class="text-sm text-slate-400">Applied: March 10, 2024</p>
+                </div>
+                <div class="text-right">
+                  <span class="text-sm bg-green-500/20 text-green-400 px-2 py-1 rounded">Interview Scheduled</span>
+                  <p class="text-xs text-slate-400 mt-1">Date: March 25, 2024</p>
+                </div>
+              </div>
+              
+              <div class="flex justify-between items-center p-4 border border-slate-700 rounded-lg">
+                <div>
+                  <h4 class="font-semibold">Meta - Frontend Developer</h4>
+                  <p class="text-sm text-slate-400">Applied: March 5, 2024</p>
+                </div>
+                <div class="text-right">
+                  <span class="text-sm bg-red-500/20 text-red-400 px-2 py-1 rounded">Rejected</span>
+                  <p class="text-xs text-slate-400 mt-1">Not selected</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Career Resources -->
+          <div class="glass p-6 rounded-2xl" data-aos="fade-up" data-aos-delay="200">
+            <h2 class="text-xl font-semibold mb-4">Career Resources</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <button class="btn-primary" onclick="resumeBuilder()">
+                📝 Resume Builder
+              </button>
+              <button class="btn-primary" onclick="mockInterviews()">
+                🎭 Mock Interviews
+              </button>
+              <button class="btn-primary" onclick="skillAssessment()">
+                📊 Skill Assessment
+              </button>
+              <button class="btn-primary" onclick="careerGuidance()">
+                🧭 Career Guidance
+              </button>
+              <button class="btn-primary" onclick="workshops()">
+                🎓 Workshops
+              </button>
+              <button class="btn-primary" onclick="alumniNetwork()">
+                👥 Alumni Network
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+    <script src="js/ui-components.js"></script>
+    <script src="js/theme-manager.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      AOS.init();
+
+      function applyJob(company) {
+        if (window.toastManager) {
+          window.toastManager.success(`Application submitted to ${company}!`);
+        }
+      }
+
+      function viewJobDetails(company) {
+        if (window.toastManager) {
+          window.toastManager.info(`Loading ${company} job details...`);
+        }
+      }
+
+      function resumeBuilder() {
+        if (window.toastManager) {
+          window.toastManager.success('Opening resume builder...');
+        }
+      }
+
+      function mockInterviews() {
+        if (window.toastManager) {
+          window.toastManager.success('Schedule a mock interview');
+        }
+      }
+
+      function skillAssessment() {
+        if (window.toastManager) {
+          window.toastManager.info('Take skill assessment test');
+        }
+      }
+
+      function careerGuidance() {
+        if (window.toastManager) {
+          window.toastManager.info('Book career guidance session');
+        }
+      }
+
+      function workshops() {
+        if (window.toastManager) {
+          window.toastManager.info('View upcoming workshops');
+        }
+      }
+
+      function alumniNetwork() {
+        if (window.toastManager) {
+          window.toastManager.success('Connect with alumni');
+        }
+      }
+
+      function toggleTheme() {
+        const body = document.body;
+        const currentTheme = body.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        
+        body.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        
+        const themeBtn = document.getElementById('themeToggle');
+        if (themeBtn) {
+          themeBtn.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+        }
+        
+        if (window.toastManager) {
+          window.toastManager.success(`Switched to ${newTheme} mode`);
+        }
+      }
+
+      function showNotifications() {
+        if (window.toastManager) {
+          window.toastManager.info('You have 3 new notifications');
+        }
+      }
+
+      function toggleProfileMenu() {
+        const profileMenu = document.getElementById('profileMenu');
+        if (profileMenu) {
+          profileMenu.style.display = profileMenu.style.display === 'block' ? 'none' : 'block';
+        }
+      }
+
+      document.addEventListener('click', function(event) {
+        const profile = document.querySelector('.profile');
+        const profileMenu = document.getElementById('profileMenu');
+        
+        if (profile && profileMenu && !profile.contains(event.target)) {
+          profileMenu.style.display = 'none';
+        }
+      });
+    </script>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.js"></script>
+    <script src="js/chat.js"></script>
+  <script>
+  function toggleSidebar() {
+    const sidebar = document.querySelector('.sidebar');
+    if (sidebar) {
+      sidebar.classList.toggle('collapsed');
+    }
+  }
+
+  function logout() {
+    localStorage.removeItem('user_info');
+    localStorage.removeItem('token');
+    localStorage.removeItem('refresh_token');
+    window.location.href = 'login.html';
+  }
+</script></body>
+</html>
+
+

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grievance | Stanford ERP</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#dc2626" />
+    <link rel="apple-touch-icon" href="icons/icon.svg" />
+    <link rel="stylesheet" href="css/chat.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar glass">
+        <button class="collapse-btn" type="button" onclick="toggleSidebar()">Menu</button>
+        <!-- Stanford University Logo -->
+        <div class="flex flex-col items-center gap-3 mb-6">
+          <div class="w-14 h-14 rounded-full bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center shadow-lg">
+            <div class="text-white font-bold text-lg text-center">
+              <div class="text-xl leading-none">S</div>
+              <div class="text-xs leading-none mt-1">U</div>
+            </div>
+          </div>
+          <h2 class="text-xl font-semibold text-center">Stanford Student</h2>
+        </div>
+        <nav class="space-y-2">
+          <a href="student-dashboard-isolated.html"><span>Dashboard</span></a>
+          <a href="admit-card.html"><span>Admit Card</span></a>
+          <a href="attendance.html"><span>Attendance</span></a>
+          <a href="courses.html"><span>Courses</span></a>
+          <a href="timetable.html"><span>Time Table</span></a>
+          <a href="results.html"><span>Report Card</span></a>
+          <a href="fees.html"><span>Fees</span></a>
+          <a href="placements.html"><span>Placements</span></a>
+          <a href="feedback.html"><span>Feedback</span></a>
+          <a href="grievance.html" class="active"><span>Grievance</span></a>
+        </nav>
+        <button class="btn-primary" onclick="logout()"><span>Logout</span></button>
+      </aside>
+
+      <main>
+        <div class="topbar">
+          <div>
+            <h1 class="text-2xl font-semibold">Grievance Cell</h1>
+            <p class="text-sm text-slate-300">Submit and track your grievances</p>
+          </div>
+          <div class="topbar-actions">
+            <button id="themeToggle" class="icon-btn" type="button" aria-label="Theme toggle" onclick="toggleTheme()">🌙</button>
+            <button class="icon-btn relative" type="button" aria-label="Notifications" onclick="showNotifications()">
+              🔔<span class="notification-dot"></span>
+            </button>
+            <div class="profile" onclick="toggleProfileMenu()">
+              <div class="avatar"></div>
+              <div class="hidden md:block">
+                <p class="text-sm font-semibold">Student</p>
+                <p class="text-xs text-slate-400">View profile</p>
+              </div>
+            </div>
+            <div id="profileMenu" class="dropdown glass-strong">
+              <a href="#">Profile</a>
+              <a href="#">Settings</a>
+              <a href="#" onclick="logout()">Logout</a>
+            </div>
+            <div class="badge">Semester <span id="studentSemester">-</span></div>
+          </div>
+        </div>
+
+        <section class="px-8 py-6">
+          <!-- Grievance Statistics -->
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+            <div class="glass p-6 rounded-lg text-center" data-aos="fade-up">
+              <h3 class="text-3xl font-bold text-green-400">3</h3>
+              <p class="text-slate-400 mt-2">Resolved</p>
+            </div>
+            <div class="glass p-6 rounded-lg text-center" data-aos="fade-up" data-aos-delay="100">
+              <h3 class="text-3xl font-bold text-yellow-400">2</h3>
+              <p class="text-slate-400 mt-2">In Progress</p>
+            </div>
+            <div class="glass p-6 rounded-lg text-center" data-aos="fade-up" data-aos-delay="200">
+              <h3 class="text-3xl font-bold text-blue-400">1</h3>
+              <p class="text-slate-400 mt-2">Pending</p>
+            </div>
+            <div class="glass p-6 rounded-lg text-center" data-aos="fade-up" data-aos-delay="300">
+              <h3 class="text-3xl font-bold text-purple-400">24h</h3>
+              <p class="text-slate-400 mt-2">Avg Response</p>
+            </div>
+          </div>
+
+          <!-- Submit New Grievance -->
+          <div class="glass p-6 rounded-2xl mb-8" data-aos="fade-up">
+            <h2 class="text-xl font-semibold mb-4">Submit New Grievance</h2>
+            <form onsubmit="submitGrievance(event)" class="space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Grievance Type *</label>
+                  <select class="input w-full" required>
+                    <option value="">Select Type</option>
+                    <option value="academic">Academic Issues</option>
+                    <option value="administrative">Administrative Issues</option>
+                    <option value="infrastructure">Infrastructure</option>
+                    <option value="hostel">Hostel Issues</option>
+                    <option value="library">Library Issues</option>
+                    <option value="examination">Examination Issues</option>
+                    <option value="financial">Financial Issues</option>
+                    <option value="discrimination">Discrimination</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Priority Level *</label>
+                  <select class="input w-full" required>
+                    <option value="">Select Priority</option>
+                    <option value="low">Low - Can wait</option>
+                    <option value="medium">Medium - Needs attention</option>
+                    <option value="high">High - Urgent</option>
+                    <option value="critical">Critical - Immediate</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm text-slate-300 mb-2">Subject *</label>
+                <input type="text" class="input w-full" placeholder="Brief subject of your grievance..." required>
+              </div>
+
+              <div>
+                <label class="block text-sm text-slate-300 mb-2">Detailed Description *</label>
+                <textarea class="input w-full" rows="6" placeholder="Please describe your grievance in detail. Include relevant dates, locations, and people involved..." required></textarea>
+              </div>
+
+              <div>
+                <label class="block text-sm text-slate-300 mb-2">Expected Resolution</label>
+                <textarea class="input w-full" rows="3" placeholder="What resolution do you expect for this grievance?"></textarea>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Related Department (if any)</label>
+                  <select class="input w-full">
+                    <option value="">Select Department</option>
+                    <option value="cs">Computer Science</option>
+                    <option value="ee">Electrical Engineering</option>
+                    <option value="me">Mechanical Engineering</option>
+                    <option value="ce">Civil Engineering</option>
+                    <option value="admin">Administration</option>
+                    <option value="accounts">Accounts</option>
+                    <option value="library">Library</option>
+                    <option value="hostel">Hostel</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Contact Number</label>
+                  <input type="tel" class="input w-full" placeholder="Your contact number for follow-up">
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm text-slate-300 mb-2">Attach Supporting Documents (Optional)</label>
+                <input type="file" class="input w-full" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                <p class="text-xs text-slate-400 mt-1">Max file size: 5MB. Supported formats: PDF, JPG, PNG, DOC</p>
+              </div>
+
+              <div class="flex items-center gap-4">
+                <input type="checkbox" id="anonymous" class="accent-cyan-400">
+                <label for="anonymous" class="text-sm text-slate-300">Submit grievance anonymously</label>
+              </div>
+
+              <div class="flex gap-4">
+                <button type="submit" class="btn-primary">Submit Grievance</button>
+                <button type="button" class="btn-primary" onclick="saveAsDraft()">Save as Draft</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Previous Grievances -->
+          <div class="glass p-6 rounded-2xl" data-aos="fade-up" data-aos-delay="100">
+            <h2 class="text-xl font-semibold mb-4">Your Previous Grievances</h2>
+            <div class="space-y-4">
+              <div class="border border-slate-700 rounded-lg p-4">
+                <div class="flex justify-between items-start mb-2">
+                  <div>
+                    <h4 class="font-semibold">Library Book Availability Issue</h4>
+                    <p class="text-sm text-slate-400">Grievance ID: GRV2024001</p>
+                  </div>
+                  <div class="text-right">
+                    <span class="text-sm bg-green-500/20 text-green-400 px-2 py-1 rounded">Resolved</span>
+                    <p class="text-xs text-slate-400 mt-1">March 18, 2024</p>
+                  </div>
+                </div>
+                <p class="text-sm text-slate-300 mb-2">Required books not available in library for CS201 course</p>
+                <div class="flex justify-between items-center">
+                  <p class="text-xs text-slate-400">Submitted: March 10, 2024</p>
+                  <button class="text-sm text-cyan-400 hover:text-cyan-300" onclick="viewGrievance('GRV2024001')">View Details</button>
+                </div>
+              </div>
+
+              <div class="border border-slate-700 rounded-lg p-4">
+                <div class="flex justify-between items-start mb-2">
+                  <div>
+                    <h4 class="font-semibold">Lab Equipment Malfunction</h4>
+                    <p class="text-sm text-slate-400">Grievance ID: GRV2024002</p>
+                  </div>
+                  <div class="text-right">
+                    <span class="text-sm bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded">In Progress</span>
+                    <p class="text-xs text-slate-400 mt-1">Expected: March 25, 2024</p>
+                  </div>
+                </div>
+                <p class="text-sm text-slate-300 mb-2">Computers in Lab L301 not working properly</p>
+                <div class="flex justify-between items-center">
+                  <p class="text-xs text-slate-400">Submitted: March 15, 2024</p>
+                  <button class="text-sm text-cyan-400 hover:text-cyan-300" onclick="viewGrievance('GRV2024002')">View Details</button>
+                </div>
+              </div>
+
+              <div class="border border-slate-700 rounded-lg p-4">
+                <div class="flex justify-between items-start mb-2">
+                  <div>
+                    <h4 class="font-semibold">Hostel Water Supply Issue</h4>
+                    <p class="text-sm text-slate-400">Grievance ID: GRV2024003</p>
+                  </div>
+                  <div class="text-right">
+                    <span class="text-sm bg-blue-500/20 text-blue-400 px-2 py-1 rounded">Pending</span>
+                    <p class="text-xs text-slate-400 mt-1">Under Review</p>
+                  </div>
+                </div>
+                <p class="text-sm text-slate-300 mb-2">Irregular water supply in Block A, Room 205</p>
+                <div class="flex justify-between items-center">
+                  <p class="text-xs text-slate-400">Submitted: March 18, 2024</p>
+                  <button class="text-sm text-cyan-400 hover:text-cyan-300" onclick="viewGrievance('GRV2024003')">View Details</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Information -->
+          <div class="glass p-6 rounded-2xl mt-8" data-aos="fade-up" data-aos-delay="200">
+            <h2 class="text-xl font-semibold mb-4">Grievance Cell Contact</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="font-semibold mb-2">Office Location</h4>
+                <p class="text-sm text-slate-400">Admin Building, Room 201</p>
+                <p class="text-sm text-slate-400">Stanford University Campus</p>
+              </div>
+              <div>
+                <h4 class="font-semibold mb-2">Contact Details</h4>
+                <p class="text-sm text-slate-400">Phone: (650) 725-1234</p>
+                <p class="text-sm text-slate-400">Email: grievance@stanford.edu</p>
+              </div>
+              <div>
+                <h4 class="font-semibold mb-2">Office Hours</h4>
+                <p class="text-sm text-slate-400">Monday - Friday: 9:00 AM - 5:00 PM</p>
+                <p class="text-sm text-slate-400">Saturday: 9:00 AM - 1:00 PM</p>
+              </div>
+              <div>
+                <h4 class="font-semibold mb-2">Emergency Contact</h4>
+                <p class="text-sm text-slate-400">24/7 Helpline: (650) 725-HELP</p>
+                <p class="text-sm text-slate-400">For urgent grievances only</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+    <script src="js/ui-components.js"></script>
+    <script src="js/theme-manager.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      AOS.init();
+
+      function submitGrievance(event) {
+        event.preventDefault();
+        if (window.toastManager) {
+          window.toastManager.success('Grievance submitted successfully! Reference ID: GRV2024004');
+        }
+        event.target.reset();
+      }
+
+      function saveAsDraft() {
+        if (window.toastManager) {
+          window.toastManager.info('Grievance saved as draft');
+        }
+      }
+
+      function viewGrievance(id) {
+        if (window.toastManager) {
+          window.toastManager.info(`Loading details for ${id}...`);
+        }
+      }
+
+      function toggleTheme() {
+        const body = document.body;
+        const currentTheme = body.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        
+        body.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        
+        const themeBtn = document.getElementById('themeToggle');
+        if (themeBtn) {
+          themeBtn.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+        }
+        
+        if (window.toastManager) {
+          window.toastManager.success(`Switched to ${newTheme} mode`);
+        }
+      }
+
+      function showNotifications() {
+        if (window.toastManager) {
+          window.toastManager.info('You have 3 new notifications');
+        }
+      }
+
+      function toggleProfileMenu() {
+        const profileMenu = document.getElementById('profileMenu');
+        if (profileMenu) {
+          profileMenu.style.display = profileMenu.style.display === 'block' ? 'none' : 'block';
+        }
+      }
+
+      document.addEventListener('click', function(event) {
+        const profile = document.querySelector('.profile');
+        const profileMenu = document.getElementById('profileMenu');
+        
+        if (profile && profileMenu && !profile.contains(event.target)) {
+          profileMenu.style.display = 'none';
+        }
+      });
+    </script>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.js"></script>
+    <script src="js/chat.js"></script>
+  <script>
+  function toggleSidebar() {
+    const sidebar = document.querySelector('.sidebar');
+    if (sidebar) {
+      sidebar.classList.toggle('collapsed');
+    }
+  }
+
+  function logout() {
+    localStorage.removeItem('user_info');
+    localStorage.removeItem('token');
+    localStorage.removeItem('refresh_token');
+    window.location.href = 'login.html';
+  }
+</script></body>
+</html>
+
+

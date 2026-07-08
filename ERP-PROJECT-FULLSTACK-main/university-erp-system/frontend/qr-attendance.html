@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QR Attendance | Stanford ERP</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#dc2626" />
+    <link rel="apple-touch-icon" href="icons/icon.svg" />
+    <link rel="stylesheet" href="css/chat.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar glass">
+        <button class="collapse-btn" type="button" onclick="toggleSidebar()">Menu</button>
+        <!-- Stanford University Logo -->
+        <div class="flex flex-col items-center gap-3 mb-6">
+          <div class="w-14 h-14 rounded-full bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center shadow-lg">
+            <div class="text-white font-bold text-lg text-center">
+              <div class="text-xl leading-none">S</div>
+              <div class="text-xs leading-none mt-1">U</div>
+            </div>
+          </div>
+          <h2 class="text-xl font-semibold text-center">Stanford Faculty</h2>
+        </div>
+        <nav class="space-y-2">
+          <a href="faculty-dashboard-isolated.html"><span>Dashboard</span></a>
+          <a href="qr-attendance.html" class="active"><span>QR Attendance</span></a>
+          <a href="courses.html"><span>Courses</span></a>
+          <a href="results.html"><span>Results</span></a>
+          <a href="admin-dashboard-isolated.html"><span>Admin Panel</span></a>
+        </nav>
+        <button class="btn-primary" onclick="logout()"><span>Logout</span></button>
+      </aside>
+
+      <main>
+        <div class="topbar">
+          <div>
+            <h1 class="text-2xl font-semibold">QR Code Attendance System</h1>
+            <p class="text-sm text-slate-300">Generate QR codes for automatic attendance marking</p>
+          </div>
+          <div class="topbar-actions">
+            <button id="themeToggle" class="icon-btn" type="button" aria-label="Theme toggle" onclick="toggleTheme()">🌙</button>
+            <button class="icon-btn relative" type="button" aria-label="Notifications" onclick="showNotifications()">
+              🔔<span class="notification-dot"></span>
+            </button>
+            <div class="profile" onclick="toggleProfileMenu()">
+              <div class="avatar"></div>
+              <div class="hidden md:block">
+                <p class="text-sm font-semibold">Faculty</p>
+                <p class="text-xs text-slate-400">View profile</p>
+              </div>
+            </div>
+            <div id="profileMenu" class="dropdown glass-strong">
+              <a href="#">Profile</a>
+              <a href="#">Settings</a>
+              <a href="#" onclick="logout()">Logout</a>
+            </div>
+          </div>
+        </div>
+
+        <section class="px-8 py-6">
+          <!-- QR Code Generation Section -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            <!-- QR Code Display -->
+            <div class="glass p-6 rounded-2xl" data-aos="fade-up">
+              <h2 class="text-xl font-semibold mb-4">Live QR Code</h2>
+              
+              <div class="mb-6">
+                <label class="block text-sm text-slate-300 mb-2">Select Course *</label>
+                <select id="courseSelect" class="input w-full" required>
+                  <option value="">Select Course</option>
+                  <option value="CS201">Data Structures (CS201)</option>
+                  <option value="CS202">Algorithms (CS202)</option>
+                  <option value="CS203">Database Systems (CS203)</option>
+                  <option value="CS204">Web Development (CS204)</option>
+                </select>
+              </div>
+
+              <div class="mb-6">
+                <label class="block text-sm text-slate-300 mb-2">Select Section *</label>
+                <select id="sectionSelect" class="input w-full" required>
+                  <option value="">Select Section</option>
+                  <option value="A">Section A</option>
+                  <option value="B">Section B</option>
+                  <option value="C">Section C</option>
+                  <option value="D">Section D</option>
+                </select>
+              </div>
+
+              <div class="text-center mb-4">
+                <div id="qrcode" class="inline-block p-4 bg-white rounded-lg"></div>
+              </div>
+
+              <div class="text-center mb-4">
+                <p class="text-sm text-slate-400 mb-2">Current Attendance Code:</p>
+                <p class="text-2xl font-mono font-bold text-cyan-400" id="currentCode">--------</p>
+                <p class="text-xs text-slate-400 mt-2">Code refreshes every 5 seconds</p>
+              </div>
+
+              <div class="flex gap-4 justify-center">
+                <button id="startBtn" class="btn-primary" onclick="startAttendance()">Start Session</button>
+                <button id="stopBtn" class="btn-primary" onclick="stopAttendance()" disabled>Stop Session</button>
+              </div>
+
+              <div class="mt-4 text-center">
+                <p class="text-sm text-slate-400">Session Status: <span id="sessionStatus" class="text-red-400">Inactive</span></p>
+                <p class="text-sm text-slate-400">Students Marked: <span id="markedCount" class="text-green-400">0</span></p>
+              </div>
+            </div>
+
+            <!-- Manual Code Entry -->
+            <div class="glass p-6 rounded-2xl" data-aos="fade-up" data-aos-delay="100">
+              <h2 class="text-xl font-semibold mb-4">Manual Code Entry</h2>
+              
+              <div class="mb-6">
+                <label class="block text-sm text-slate-300 mb-2">Enter Attendance Code</label>
+                <input type="text" id="manualCode" class="input w-full text-center text-xl font-mono" placeholder="Enter 8-digit code" maxlength="8">
+              </div>
+
+              <div class="mb-6">
+                <label class="block text-sm text-slate-300 mb-2">Student ID</label>
+                <input type="text" id="studentId" class="input w-full" placeholder="Enter Student ID">
+              </div>
+
+              <button class="btn-primary w-full mb-6" onclick="markAttendanceManual()">Mark Attendance</button>
+
+              <!-- Recent Attendance -->
+              <div>
+                <h3 class="font-semibold mb-3">Recent Attendance Marked</h3>
+                <div id="recentAttendance" class="space-y-2 max-h-64 overflow-y-auto">
+                  <p class="text-sm text-slate-400 text-center">No attendance marked yet</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Attendance Statistics -->
+          <div class="glass p-6 rounded-2xl" data-aos="fade-up" data-aos-delay="200">
+            <h2 class="text-xl font-semibold mb-4">Today's Attendance Summary</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+              <div class="text-center">
+                <h3 class="text-2xl font-bold text-green-400" id="totalPresent">0</h3>
+                <p class="text-sm text-slate-400">Present</p>
+              </div>
+              <div class="text-center">
+                <h3 class="text-2xl font-bold text-red-400" id="totalAbsent">0</h3>
+                <p class="text-sm text-slate-400">Absent</p>
+              </div>
+              <div class="text-center">
+                <h3 class="text-2xl font-bold text-blue-400" id="totalStudents">0</h3>
+                <p class="text-sm text-slate-400">Total Students</p>
+              </div>
+              <div class="text-center">
+                <h3 class="text-2xl font-bold text-yellow-400" id="attendanceRate">0%</h3>
+                <p class="text-sm text-slate-400">Attendance Rate</p>
+              </div>
+            </div>
+
+            <!-- Section-wise Attendance -->
+            <div>
+              <h3 class="font-semibold mb-3">Section-wise Details</h3>
+              <div class="overflow-x-auto">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Section</th>
+                      <th>Present</th>
+                      <th>Absent</th>
+                      <th>Total</th>
+                      <th>Percentage</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sectionTable">
+                    <tr>
+                      <td>Section A</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td>0%</td>
+                      <td>
+                        <button class="text-sm btn-primary" onclick="viewSectionDetails('A')">View</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Section B</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td>0%</td>
+                      <td>
+                        <button class="text-sm btn-primary" onclick="viewSectionDetails('B')">View</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+    <script src="js/ui-components.js"></script>
+    <script src="js/theme-manager.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      AOS.init();
+
+      let qrCodeInterval;
+      let currentSessionCode = '';
+      let attendanceSession = {
+        active: false,
+        course: '',
+        section: '',
+        startTime: null,
+        markedStudents: []
+      };
+
+      // Generate random 8-digit code
+      function generateAttendanceCode() {
+        return Math.random().toString(36).substring(2, 10).toUpperCase();
+      }
+
+      // Generate QR Code
+      function generateQRCode(code) {
+        const qrcodeContainer = document.getElementById('qrcode');
+        qrcodeContainer.innerHTML = ''; // Clear previous QR code
+        
+        new QRCode(qrcodeContainer, {
+          text: code,
+          width: 200,
+          height: 200,
+          colorDark: "#000000",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      }
+
+      // Start attendance session
+      function startAttendance() {
+        const course = document.getElementById('courseSelect').value;
+        const section = document.getElementById('sectionSelect').value;
+        
+        if (!course || !section) {
+          if (window.toastManager) {
+            window.toastManager.error('Please select course and section');
+          }
+          return;
+        }
+
+        attendanceSession.active = true;
+        attendanceSession.course = course;
+        attendanceSession.section = section;
+        attendanceSession.startTime = new Date();
+        attendanceSession.markedStudents = [];
+
+        document.getElementById('startBtn').disabled = true;
+        document.getElementById('stopBtn').disabled = false;
+        document.getElementById('courseSelect').disabled = true;
+        document.getElementById('sectionSelect').disabled = true;
+        document.getElementById('sessionStatus').textContent = 'Active';
+        document.getElementById('sessionStatus').className = 'text-green-400';
+
+        // Start QR code generation
+        updateQRCode();
+        qrCodeInterval = setInterval(updateQRCode, 5000);
+
+        if (window.toastManager) {
+          window.toastManager.success(`Attendance session started for ${course} - Section ${section}`);
+        }
+      }
+
+      // Update QR Code
+      function updateQRCode() {
+        currentSessionCode = generateAttendanceCode();
+        
+        // Generate QR code data as JSON for consistency with other dashboards
+        const qrData = {
+          type: 'attendance',
+          code: currentSessionCode,
+          course: document.getElementById('courseSelect').value,
+          section: document.getElementById('sectionSelect').value,
+          faculty: 'Faculty Member',
+          timestamp: new Date().toISOString()
+        };
+        
+        generateQRCode(JSON.stringify(qrData));
+        document.getElementById('currentCode').textContent = currentSessionCode;
+      }
+
+      // Stop attendance session
+      function stopAttendance() {
+        attendanceSession.active = false;
+        
+        clearInterval(qrCodeInterval);
+        
+        document.getElementById('startBtn').disabled = false;
+        document.getElementById('stopBtn').disabled = true;
+        document.getElementById('courseSelect').disabled = false;
+        document.getElementById('sectionSelect').disabled = false;
+        document.getElementById('sessionStatus').textContent = 'Inactive';
+        document.getElementById('sessionStatus').className = 'text-red-400';
+        document.getElementById('currentCode').textContent = '--------';
+        document.getElementById('qrcode').innerHTML = '';
+
+        if (window.toastManager) {
+          window.toastManager.success('Attendance session stopped');
+        }
+      }
+
+      // Manual attendance marking
+      function markAttendanceManual() {
+        const code = document.getElementById('manualCode').value;
+        const studentId = document.getElementById('studentId').value;
+        
+        if (!code || !studentId) {
+          if (window.toastManager) {
+            window.toastManager.error('Please enter both code and student ID');
+          }
+          return;
+        }
+
+        // Validate code (in real app, this would be validated against current session)
+        if (code.length !== 8) {
+          if (window.toastManager) {
+            window.toastManager.error('Invalid attendance code');
+          }
+          return;
+        }
+
+        // Mark attendance
+        const attendanceData = {
+          studentId: studentId,
+          code: code,
+          timestamp: new Date(),
+          course: attendanceSession.course || 'Manual',
+          section: attendanceSession.section || 'Manual'
+        };
+
+        addToRecentAttendance(attendanceData);
+        updateAttendanceStats();
+
+        // Clear form
+        document.getElementById('manualCode').value = '';
+        document.getElementById('studentId').value = '';
+
+        if (window.toastManager) {
+          window.toastManager.success(`Attendance marked for ${studentId}`);
+        }
+      }
+
+      // Add to recent attendance
+      function addToRecentAttendance(data) {
+        const recentContainer = document.getElementById('recentAttendance');
+        
+        if (recentContainer.querySelector('.text-center')) {
+          recentContainer.innerHTML = '';
+        }
+
+        const attendanceItem = document.createElement('div');
+        attendanceItem.className = 'flex justify-between items-center p-2 border border-slate-700 rounded';
+        attendanceItem.innerHTML = `
+          <div>
+            <p class="text-sm font-semibold">${data.studentId}</p>
+            <p class="text-xs text-slate-400">${data.course} - ${data.section}</p>
+          </div>
+          <div class="text-right">
+            <p class="text-xs text-green-400">Marked</p>
+            <p class="text-xs text-slate-400">${new Date(data.timestamp).toLocaleTimeString()}</p>
+          </div>
+        `;
+
+        recentContainer.insertBefore(attendanceItem, recentContainer.firstChild);
+        
+        // Keep only last 10 entries
+        while (recentContainer.children.length > 10) {
+          recentContainer.removeChild(recentContainer.lastChild);
+        }
+
+        // Update marked count
+        document.getElementById('markedCount').textContent = 
+          recentContainer.children.length;
+      }
+
+      // Update attendance statistics
+      function updateAttendanceStats() {
+        // Simulate stats (in real app, this would come from database)
+        const totalStudents = 45;
+        const presentCount = Math.floor(Math.random() * totalStudents);
+        const absentCount = totalStudents - presentCount;
+        const attendanceRate = Math.round((presentCount / totalStudents) * 100);
+
+        document.getElementById('totalPresent').textContent = presentCount;
+        document.getElementById('totalAbsent').textContent = absentCount;
+        document.getElementById('totalStudents').textContent = totalStudents;
+        document.getElementById('attendanceRate').textContent = attendanceRate + '%';
+
+        // Update section table
+        updateSectionTable();
+      }
+
+      // Update section table
+      function updateSectionTable() {
+        const sections = ['A', 'B'];
+        const tbody = document.getElementById('sectionTable');
+        tbody.innerHTML = '';
+
+        sections.forEach(section => {
+          const total = Math.floor(Math.random() * 25) + 15;
+          const present = Math.floor(Math.random() * total);
+          const absent = total - present;
+          const percentage = Math.round((present / total) * 100);
+
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td>Section ${section}</td>
+            <td>${present}</td>
+            <td>${absent}</td>
+            <td>${total}</td>
+            <td>${percentage}%</td>
+            <td>
+              <button class="text-sm btn-primary" onclick="viewSectionDetails('${section}')">View</button>
+            </td>
+          `;
+          tbody.appendChild(row);
+        });
+      }
+
+      // View section details
+      function viewSectionDetails(section) {
+        if (window.toastManager) {
+          window.toastManager.info(`Loading details for Section ${section}...`);
+        }
+      }
+
+      // Theme toggle
+      function toggleTheme() {
+        const body = document.body;
+        const currentTheme = body.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        
+        body.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        
+        const themeBtn = document.getElementById('themeToggle');
+        if (themeBtn) {
+          themeBtn.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+        }
+        
+        if (window.toastManager) {
+          window.toastManager.success(`Switched to ${newTheme} mode`);
+        }
+      }
+
+      // Show notifications
+      function showNotifications() {
+        if (window.toastManager) {
+          window.toastManager.info('You have 3 new notifications');
+        }
+      }
+
+      // Toggle profile menu
+      function toggleProfileMenu() {
+        const profileMenu = document.getElementById('profileMenu');
+        if (profileMenu) {
+          profileMenu.style.display = profileMenu.style.display === 'block' ? 'none' : 'block';
+        }
+      }
+
+      // Close profile menu on outside click
+      document.addEventListener('click', function(event) {
+        const profile = document.querySelector('.profile');
+        const profileMenu = document.getElementById('profileMenu');
+        
+        if (profile && profileMenu && !profile.contains(event.target)) {
+          profileMenu.style.display = 'none';
+        }
+      });
+
+      // Initialize stats on load
+      document.addEventListener('DOMContentLoaded', function() {
+        updateAttendanceStats();
+      });
+    </script>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.js"></script>
+    <script src="js/chat.js"></script>
+  <script>
+  function toggleSidebar() {
+    const sidebar = document.querySelector('.sidebar');
+    if (sidebar) {
+      sidebar.classList.toggle('collapsed');
+    }
+  }
+
+  function logout() {
+    localStorage.removeItem('user_info');
+    localStorage.removeItem('token');
+    localStorage.removeItem('refresh_token');
+    window.location.href = 'login.html';
+  }
+</script></body>
+</html>
+
+

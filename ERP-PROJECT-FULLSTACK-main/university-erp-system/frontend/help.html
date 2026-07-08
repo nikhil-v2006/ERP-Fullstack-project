@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stanford ERP - Help & Documentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .help-section {
+            scroll-margin-top: 80px;
+        }
+    </style>
+  <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#dc2626" />
+    <link rel="apple-touch-icon" href="icons/icon.svg" />
+    <link rel="stylesheet" href="css/chat.css" />
+  </head>
+<body class="bg-slate-900 text-white min-h-screen">
+    <!-- Header -->
+    <header class="glass sticky top-0 z-40 border-b border-slate-700">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-4">
+                    <button onclick="window.close()" class="text-slate-400 hover:text-white">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg>
+                    </button>
+                    <h1 class="text-xl font-bold">Stanford ERP - Help Center</h1>
+                </div>
+                <div class="flex items-center gap-4">
+                    <input type="text" id="helpSearch" placeholder="Search help topics..." 
+                           class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-white w-64">
+                    <button onclick="searchHelp()" class="px-4 py-2 bg-blue-500 rounded-lg hover:bg-blue-600">Search</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            <!-- Sidebar Navigation -->
+            <aside class="lg:col-span-1">
+                <div class="glass p-6 rounded-2xl sticky top-24">
+                    <h3 class="text-lg font-semibold mb-4">Quick Navigation</h3>
+                    <nav class="space-y-2">
+                        <a href="#getting-started" class="block px-4 py-2 rounded-lg hover:bg-slate-700 transition-colors">Getting Started</a>
+                        <a href="#student-guide" class="block px-4 py-2 rounded-lg hover:bg-slate-700 transition-colors">Student Guide</a>
+                        <a href="#faculty-guide" class="block px-4 py-2 rounded-lg hover:bg-slate-700 transition-colors">Faculty Guide</a>
+                        <a href="#admin-guide" class="block px-4 py-2 rounded-lg hover:bg-slate-700 transition-colors">Admin Guide</a>
+                        <a href="#troubleshooting" class="block px-4 py-2 rounded-lg hover:bg-slate-700 transition-colors">Troubleshooting</a>
+                        <a href="#faqs" class="block px-4 py-2 rounded-lg hover:bg-slate-700 transition-colors">FAQs</a>
+                        <a href="#contact" class="block px-4 py-2 rounded-lg hover:bg-slate-700 transition-colors">Contact Support</a>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- Help Content -->
+            <div class="lg:col-span-3 space-y-8">
+                <!-- Getting Started -->
+                <section id="getting-started" class="help-section glass p-6 rounded-2xl" data-aos="fade-up">
+                    <h2 class="text-2xl font-bold mb-4">🚀 Getting Started</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="text-lg font-semibold mb-2">System Requirements</h3>
+                            <ul class="list-disc list-inside space-y-1 text-slate-300">
+                                <li>Modern web browser (Chrome, Firefox, Safari, Edge)</li>
+                                <li>Stable internet connection</li>
+                                <li>JavaScript enabled</li>
+                                <li>Minimum screen resolution: 1024x768</li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-lg font-semibold mb-2">First Login</h3>
+                            <ol class="list-decimal list-inside space-y-2 text-slate-300">
+                                <li>Open your browser and navigate to the ERP URL</li>
+                                <li>Select your role (Student, Faculty, or Admin)</li>
+                                <li>Enter your credentials:
+                                    <ul class="list-disc list-inside ml-6 mt-1">
+                                        <li><strong>Student:</strong> student@stanford.edu / student123</li>
+                                        <li><strong>Faculty:</strong> faculty@stanford.edu / faculty123</li>
+                                        <li><strong>Admin:</strong> admin@stanford.edu / admin123</li>
+                                    </ul>
+                                </li>
+                                <li>Click "Login" to access your dashboard</li>
+                            </ol>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold mb-2">Dashboard Overview</h3>
+                            <p class="text-slate-300">Each role has a customized dashboard with relevant features:</p>
+                            <ul class="list-disc list-inside space-y-1 text-slate-300 ml-4">
+                                <li><strong>Students:</strong> View attendance, courses, grades, fees, and more</li>
+                                <li><strong>Faculty:</strong> Manage courses, mark attendance, upload grades</li>
+                                <li><strong>Admin:</strong> Complete system management and analytics</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Student Guide -->
+                <section id="student-guide" class="help-section glass p-6 rounded-2xl" data-aos="fade-up">
+                    <h2 class="text-2xl font-bold mb-4">👨‍🎓 Student Guide</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="text-lg font-semibold mb-2">Attendance Tracking</h3>
+                            <p class="text-slate-300">View your attendance statistics and monthly breakdown:</p>
+                            <ol class="list-decimal list-inside space-y-1 text-slate-300 ml-4">
+                                <li>Navigate to "Attendance" in the sidebar</li>
+                                <li>View overall attendance percentage</li>
+                                <li>Check monthly attendance details</li>
+                                <li>Monitor course-wise attendance</li>
+                            </ol>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold mb-2">Course Management</h3>
+                            <p class="text-slate-300">Access your registered courses and academic information:</p>
+                            <ul class="list-disc list-inside space-y-1 text-slate-300 ml-4">
+                                <li>View current semester courses</li>
+                                <li>Check course schedules and faculty</li>
+                                <li>Monitor grades and GPA</li>
+                                <li>Access course materials</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold mb-2">Fee Payments</h3>
+                            <p class="text-slate-300">Manage your fee payments online:</p>
+                            <ol class="list-decimal list-inside space-y-1 text-slate-300 ml-4">
+                                <li>Go to "Fees" section</li>
+                                <li>View fee structure and due dates</li>
+                                <li>Make online payments</li>
+                                <li>Download payment receipts</li>
+                            </ol>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold mb-2">Placement Opportunities</h3>
+                            <p class="text-slate-300">Explore career opportunities and apply for placements:</p>
+                            <ul class="list-disc list-inside space-y-1 text-slate-300 ml-4">
+                                <li>Browse available job opportunities</li>
+                                <li>Filter by company and role</li>
+                                <li>Submit applications directly</li>
+                                <li>Track application status</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Faculty Guide -->
+                <section id="faculty-guide" class="help-section glass p-6 rounded-2xl" data-aos="fade-up">
+                    <h2 class="text-2xl font-bold mb-4">👨‍🏫 Faculty Guide</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="text-lg font-semibold mb-2">Course Management</h3>
+                            <p class="text-slate-300">Manage your courses and academic activities:</p>
+                            <ul class="list-disc list-inside space-y-1 text-slate-300 ml-4">
+                                <li>View assigned courses</li>
+                                <li>Manage course materials</li>
+                                <li>Update syllabus and schedules</li>
+                                <li>Track student enrollment</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold mb-2">Attendance Management</h3>
+                            <p class="text-slate-300">Mark and monitor student attendance:</p>
+                            <ol class="list-decimal list-inside space-y-1 text-slate-300 ml-4">
+                                <li>Select course and date</li>
+                                <li>Mark student attendance</li>
+                                <li>Add remarks if needed</li>
+                                <li>Generate attendance reports</li>
+                            </ol>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold mb-2">Grade Management</h3>
+                            <p class="text-slate-300">Upload and manage student grades:</p>
+                            <ul class="list-disc list-inside space-y-1 text-slate-300 ml-4">
+                                <li>Upload assignment grades</li>
+                                <li>Enter exam scores</li>
+                                <li>Calculate final grades</li>
+                                <li>Generate grade reports</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Admin Guide -->
+                <section id="admin-guide" class="help-section glass p-6 rounded-2xl" data-aos="fade-up">
+                    <h2 class="text-2xl font-bold mb-4">👨‍💼 Admin Guide</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="text-lg font-semibold mb-2">Student Management</h3>
+                            <p class="text-slate-300">Complete student lifecycle management:</p>
+                            <ul class="list-disc list-inside space-y-1 text-slate-300 ml-4">
+                                <li>Add new students</li>
+                                <li>Update student information</li>
+                                <li>Manage course registrations</li>
+                                <li>Track academic progress</li>
+                                <li>Handle student records</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold mb-2">Faculty Management</h3>
+                            <p class="text-slate-300">Manage faculty and academic staff:</p>
+                            <ul class="list-disc list-inside space-y-1 text-slate-300 ml-4">
+                                <li>Recruit and onboard faculty</li>
+                                <li>Assign courses and workload</li>
+                                <li>Track performance metrics</li>
+                                <li>Manage faculty development</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold mb-2">Reports & Analytics</h3>
+                            <p class="text-slate-300">Generate comprehensive reports:</p>
+                            <ul class="list-disc list-inside space-y-1 text-slate-300 ml-4">
+                                <li>System overview reports</li>
+                                <li>Student performance analytics</li>
+                                <li>Faculty workload reports</li>
+                                <li>Financial reports</li>
+                                <li>Export data in multiple formats</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold mb-2">System Configuration</h3>
+                            <p class="text-slate-300">Configure system settings:</p>
+                            <ul class="list-disc list-inside space-y-1 text-slate-300 ml-4">
+                                <li>Academic settings</li>
+                                <li>Grading policies</li>
+                                <li>Notification preferences</li>
+                                <li>Security configurations</li>
+                                <li>Backup and recovery</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Troubleshooting -->
+                <section id="troubleshooting" class="help-section glass p-6 rounded-2xl" data-aos="fade-up">
+                    <h2 class="text-2xl font-bold mb-4">🔧 Troubleshooting</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="text-lg font-semibold mb-2">Common Issues</h3>
+                            <div class="space-y-3">
+                                <div>
+                                    <h4 class="font-semibold text-blue-400">Login Issues</h4>
+                                    <p class="text-slate-300">If you can't log in:</p>
+                                    <ul class="list-disc list-inside space-y-1 text-slate-300 ml-4">
+                                        <li>Check your credentials</li>
+                                        <li>Ensure you selected the correct role</li>
+                                        <li>Clear browser cache and cookies</li>
+                                        <li>Try a different browser</li>
+                                        <li>Contact IT support if issues persist</li>
+                                    </ul>
+                                </div>
+
+                                <div>
+                                    <h4 class="font-semibold text-blue-400">Page Loading Issues</h4>
+                                    <p class="text-slate-300">If pages load slowly or not at all:</p>
+                                    <ul class="list-disc list-inside space-y-1 text-slate-300 ml-4">
+                                        <li>Check your internet connection</li>
+                                        <li>Disable browser extensions</li>
+                                        <li>Enable JavaScript</li>
+                                        <li>Try refreshing the page</li>
+                                    </ul>
+                                </div>
+
+                                <div>
+                                    <h4 class="font-semibold text-blue-400">Data Not Displaying</h4>
+                                    <p class="text-slate-300">If data is not showing:</p>
+                                    <ul class="list-disc list-inside space-y-1 text-slate-300 ml-4">
+                                        <li>Wait for the system to load</li>
+                                        <li>Check if you have the required permissions</li>
+                                        <li>Refresh the page</li>
+                                        <li>Try logging out and back in</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FAQs -->
+                <section id="faqs" class="help-section glass p-6 rounded-2xl" data-aos="fade-up">
+                    <h2 class="text-2xl font-bold mb-4">❓ Frequently Asked Questions</h2>
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-blue-500 pl-4">
+                            <h3 class="font-semibold mb-2">How do I reset my password?</h3>
+                            <p class="text-slate-300">Click on "Forgot Password" on the login page and follow the instructions sent to your registered email.</p>
+                        </div>
+
+                        <div class="border-l-4 border-blue-500 pl-4">
+                            <h3 class="font-semibold mb-2">Can I access the ERP on mobile devices?</h3>
+                            <p class="text-slate-300">Yes, the ERP is fully responsive and works on all mobile devices with a modern browser.</p>
+                        </div>
+
+                        <div class="border-l-4 border-blue-500 pl-4">
+                            <h3 class="font-semibold mb-2">How often is data updated?</h3>
+                            <p class="text-slate-300">Data is updated in real-time. Most changes are reflected immediately across all dashboards.</p>
+                        </div>
+
+                        <div class="border-l-4 border-blue-500 pl-4">
+                            <h3 class="font-semibold mb-2">Is my data secure?</h3>
+                            <p class="text-slate-300">Yes, all data is encrypted and transmitted securely. We follow industry best practices for data security.</p>
+                        </div>
+
+                        <div class="border-l-4 border-blue-500 pl-4">
+                            <h3 class="font-semibold mb-2">Who do I contact for technical support?</h3>
+                            <p class="text-slate-300">You can contact the IT support team using the information in the Contact Support section below.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Contact Support -->
+                <section id="contact" class="help-section glass p-6 rounded-2xl" data-aos="fade-up">
+                    <h2 class="text-2xl font-bold mb-4">📞 Contact Support</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="text-lg font-semibold mb-3">Primary Support Contact</h3>
+                            <div class="space-y-2 text-slate-300">
+                                <p><strong>Email:</strong> karrisrichaitanya@gmail.com</p>
+                                <p><strong>Phone:</strong> 8106057288</p>
+                                <p><strong>Role:</strong> ERP System Administrator</p>
+                                <p><strong>Available:</strong> Monday-Saturday, 9:00 AM - 8:00 PM</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold mb-3">Emergency Support</h3>
+                            <div class="space-y-2 text-slate-300">
+                                <p><strong>Hotline:</strong> 8106057288</p>
+                                <p><strong>Available:</strong> 24/7 for critical issues</p>
+                                <p><strong>Response Time:</strong> Within 30 minutes</p>
+                                <p><strong>Email for urgent issues:</strong> karrisrichaitanya@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6">
+                        <h3 class="text-lg font-semibold mb-3">Submit a Support Ticket</h3>
+                        <form onsubmit="submitSupportTicket(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Issue Type</label>
+                                <select class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white" required>
+                                    <option value="">Select issue type</option>
+                                    <option value="login">Login Issue</option>
+                                    <option value="technical">Technical Problem</option>
+                                    <option value="data">Data Issue</option>
+                                    <option value="feature">Feature Request</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Subject</label>
+                                <input type="text" class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white" placeholder="Brief description of your issue" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Description</label>
+                                <textarea class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white" rows="4" placeholder="Detailed description of your issue..." required></textarea>
+                            </div>
+                            <button type="submit" class="px-6 py-3 bg-blue-500 rounded-lg hover:bg-blue-600">Submit Ticket</button>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        AOS.init();
+
+        function searchHelp() {
+            const searchTerm = document.getElementById('helpSearch').value.toLowerCase();
+            const sections = document.querySelectorAll('.help-section');
+            
+            sections.forEach(section => {
+                const text = section.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    section.style.display = 'block';
+                    // Highlight the section
+                    section.classList.add('ring-2', 'ring-blue-500');
+                    setTimeout(() => {
+                        section.classList.remove('ring-2', 'ring-blue-500');
+                    }, 2000);
+                } else {
+                    section.style.display = searchTerm ? 'none' : 'block';
+                }
+            });
+
+            if (searchTerm) {
+                // Scroll to first matching section
+                const firstVisible = document.querySelector('.help-section:not([style*="display: none"])');
+                if (firstVisible) {
+                    firstVisible.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        }
+
+        function submitSupportTicket(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(event.target);
+            const ticketData = {
+                type: formData.get('type') || document.querySelector('select').value,
+                subject: document.querySelector('input[type="text"]').value,
+                description: document.querySelector('textarea').value,
+                timestamp: new Date().toISOString()
+            };
+            
+            // Create mailto link with your email
+            const subject = encodeURIComponent(`Support Ticket: ${ticketData.type} - ${ticketData.subject}`);
+            const body = encodeURIComponent(
+                `Support Ticket Submission\n\n` +
+                `Type: ${ticketData.type}\n` +
+                `Subject: ${ticketData.subject}\n` +
+                `Description: ${ticketData.description}\n` +
+                `Submitted: ${new Date().toLocaleString()}\n\n` +
+                `Please respond to this support request.`
+            );
+            
+            // Open email client
+            window.location.href = `mailto:karrisrichaitanya@gmail.com?subject=${subject}&body=${body}`;
+            
+            // Show success message
+            alert('Support ticket submitted! Your email client has been opened with the ticket details. Please send the email to submit your ticket.');
+            
+            // Reset form
+            event.target.reset();
+        }
+
+        // Add search on Enter key
+        document.getElementById('helpSearch').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchHelp();
+            }
+        });
+    </script>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.js"></script>
+    <script src="js/chat.js"></script>
+  </body>
+</html>
+

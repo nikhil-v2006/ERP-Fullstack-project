@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard | Stanford ERP</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#dc2626" />
+    <link rel="apple-touch-icon" href="icons/icon.svg" />
+    <link rel="stylesheet" href="css/chat.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar glass">
+        <button class="collapse-btn" type="button" onclick="studentToggleSidebar()">Menu</button>
+        <!-- Stanford University Logo -->
+        <div class="flex flex-col items-center gap-3 mb-6">
+          <img src="img/logo.png" alt="University Logo" class="w-16 h-16 object-contain drop-shadow-md">
+          <h2 class="text-xl font-semibold text-center uppercase tracking-wider">Stanford University</h2>
+        </div>
+        <nav class="space-y-2">
+          <a href="#" class="active" onclick="studentShowSection('dashboard')"><i>🏠</i><span>Dashboard</span></a>
+          <a href="#" onclick="studentShowQRScanner()"><i>📱</i><span>QR Attendance</span></a>
+          <a href="#" onclick="studentShowSection('admit-card')"><i>📜</i><span>Admit Card</span></a>
+          <a href="#" onclick="studentShowSection('attendance')"><i>📅</i><span>Attendance</span></a>
+          <a href="#" onclick="studentShowSection('courses')"><i>📚</i><span>Courses</span></a>
+          <a href="#" onclick="studentShowSection('timetable')"><i>🗓️</i><span>Time Table</span></a>
+          <a href="#" onclick="studentShowSection('calendar')"><i>📅</i><span>Calendar</span></a>
+          <a href="#" onclick="studentShowSection('files')"><i>📂</i><span>File Center</span></a>
+          <a href="#" onclick="studentShowSection('results')"><i>📊</i><span>Report Card</span></a>
+          <a href="#" onclick="studentShowSection('fees')"><i>💳</i><span>Fees</span></a>
+          <a href="#" onclick="studentShowSection('placements')"><i>💼</i><span>Placements</span></a>
+          <a href="#" onclick="studentShowSection('feedback')"><i>💬</i><span>Feedback</span></a>
+          <a href="#" onclick="studentShowSection('grievance')"><i>⚠️</i><span>Grievance</span></a>
+        </nav>
+        <button class="btn-primary" onclick="studentLogout()"><span>Logout</span></button>
+      </aside>
+
+      <main>
+        <!-- Session Switcher -->
+        <div id="studentSessionSwitcher"></div>
+        
+        <div class="topbar">
+          <div>
+            <h1 class="text-2xl font-semibold">Welcome, <span id="studentName">Student</span></h1>
+            <p class="text-sm text-slate-300">Stanford academic snapshot.</p>
+          </div>
+          <div class="topbar-actions">
+            <button id="studentThemeToggle" class="icon-btn" type="button" aria-label="Theme toggle" onclick="studentToggleTheme()">DK</button>
+            <button class="icon-btn relative" type="button" aria-label="Notifications" onclick="studentShowNotifications()">
+              🔔<span class="notification-dot"></span>
+            </button>
+            <div class="profile" onclick="studentToggleProfileMenu()">
+              <div class="avatar"></div>
+              <div class="hidden md:block">
+                <p class="text-sm font-semibold">Student</p>
+                <p class="text-xs text-slate-400">View profile</p>
+              </div>
+            </div>
+            <div id="studentProfileMenu" class="dropdown glass-strong">
+              <a href="#">Profile</a>
+              <a href="#">Settings</a>
+              <a href="#" onclick="studentLogout()">Logout</a>
+            </div>
+            <div class="badge">Semester <span id="studentSemester">-</span></div>
+          </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="px-8 py-6">
+          <!-- Student Overview -->
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+            <div class="glass p-6 rounded-lg text-center" data-aos="fade-up">
+              <h3 class="text-3xl font-bold text-blue-400">8.5</h3>
+              <p class="text-slate-400 mt-2">Current CGPA</p>
+            </div>
+            <div class="glass p-6 rounded-lg text-center" data-aos="fade-up" data-aos-delay="100">
+              <h3 class="text-3xl font-bold text-green-400">76%</h3>
+              <p class="text-slate-400 mt-2">Attendance</p>
+            </div>
+            <div class="glass p-6 rounded-lg text-center" data-aos="fade-up" data-aos-delay="200">
+              <h3 class="text-3xl font-bold text-yellow-400">₹45,000</h3>
+              <p class="text-slate-400 mt-2">Pending Fees</p>
+            </div>
+            <div class="glass p-6 rounded-lg text-center" data-aos="fade-up" data-aos-delay="300">
+              <h3 class="text-3xl font-bold text-purple-400">12</h3>
+              <p class="text-slate-400 mt-2">Active Courses</p>
+            </div>
+          </div>
+          
+          <!-- Quick Attendance Entry -->
+          <div class="glass p-6 rounded-2xl mb-8" data-aos="fade-up" data-aos-delay="400">
+            <h2 class="text-xl font-semibold mb-4 text-cyan-400 flex items-center gap-2">
+              <span>📱 Quick Attendance</span>
+              <span class="text-xs bg-cyan-500/20 text-cyan-400 px-2 py-0.5 rounded-full font-normal">New</span>
+            </h2>
+            <div class="flex flex-col md:flex-row gap-4">
+              <div class="flex-1">
+                <input type="text" id="quickAttendanceCode" class="input w-full text-center text-xl font-mono" placeholder="Enter 8-digit attendance code" maxlength="8">
+              </div>
+              <button class="btn-primary px-10" onclick="studentSubmitAttendanceCode()">Mark Attendance</button>
+              <button class="btn-secondary px-6" onclick="studentShowQRScanner()">Open QR Scanner</button>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+            <div class="glass p-6 rounded-2xl" data-aos="fade-up">
+              <h2 class="text-xl font-semibold mb-4">📚 Academics</h2>
+              <div class="space-y-3">
+                <button class="btn-primary w-full" onclick="studentDownloadAdmitCard()">📥 Download Admit Card</button>
+                <button class="btn-secondary w-full" onclick="studentShowSection('courses')">📖 View Courses</button>
+                <button class="btn-secondary w-full" onclick="studentShowSection('results')">📊 View Grades</button>
+              </div>
+            </div>
+            
+            <div class="glass p-6 rounded-2xl" data-aos="fade-up" data-aos-delay="100">
+              <h2 class="text-xl font-semibold mb-4">💳 Fees & Payments</h2>
+              <div class="space-y-3">
+                <button class="btn-primary w-full" onclick="studentDownloadFeeReceipt()">📥 Download Fee Receipt</button>
+                <button class="btn-secondary w-full" onclick="studentShowSection('fees')">💰 Pay Fees</button>
+                <button class="btn-secondary w-full" onclick="studentShowSection('placements')">🚀 View Placements</button>
+              </div>
+            </div>
+            
+            <div class="glass p-6 rounded-2xl" data-aos="fade-up" data-aos-delay="200">
+              <h2 class="text-xl font-semibold mb-4">📝 Services</h2>
+              <div class="space-y-3">
+                <button class="btn-primary w-full" onclick="studentDownloadGradeReport()">📥 Download Grade Report</button>
+                <button class="btn-secondary w-full" onclick="studentShowSection('feedback')">💬 Give Feedback</button>
+                <button class="btn-secondary w-full" onclick="studentShowSection('grievance')">📋 Submit Grievance</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="glass p-6 rounded-2xl" data-aos="fade-up" data-aos-delay="300">
+            <h2 class="text-xl font-semibold mb-4">📅 Recent Activity</h2>
+            <div class="space-y-3">
+              <div class="flex justify-between items-center p-3 border border-slate-700 rounded">
+                <div>
+                  <p class="font-semibold">Assignment Submitted</p>
+                  <p class="text-sm text-slate-400">CS201 - Data Structures</p>
+                </div>
+                <span class="text-xs text-slate-400">2 hours ago</span>
+              </div>
+              <div class="flex justify-between items-center p-3 border border-slate-700 rounded">
+                <div>
+                  <p class="font-semibold">Fee Payment Received</p>
+                  <p class="text-sm text-slate-400">Semester 6 Tuition Fees</p>
+                </div>
+                <span class="text-xs text-slate-400">1 day ago</span>
+              </div>
+              <div class="flex justify-between items-center p-3 border border-slate-700 rounded">
+                <div>
+                  <p class="font-semibold">Grade Published</p>
+                  <p class="text-sm text-slate-400">CS202 - Algorithms: A+</p>
+                </div>
+                <span class="text-xs text-slate-400">3 days ago</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Other sections (hidden by default) -->
+        <section id="admit-card-section" class="px-8 py-6 hidden">
+          <div class="glass p-6 rounded-2xl">
+            <h2 class="text-xl font-semibold mb-4">📋 Examination Admit Card</h2>
+            <div class="bg-white rounded-lg p-6 text-black">
+              <div class="text-center mb-6">
+                <h3 class="text-2xl font-bold text-red-600">STANFORD UNIVERSITY</h3>
+                <p class="text-lg">EXAMINATION ADMIT CARD</p>
+                <p class="text-sm text-gray-600">Semester 6 Examination - 2024</p>
+              </div>
+              
+              <!-- Student Information -->
+              <div class="grid grid-cols-2 gap-4 mb-6 border-b pb-4">
+                <div><strong>Name:</strong> <span id="admitStudentName">John Doe</span></div>
+                <div><strong>ERP ID:</strong> <span id="admitErpId">STU2023001</span></div>
+                <div><strong>Department:</strong> <span id="admitDepartment">Computer Science</span></div>
+                <div><strong>Semester:</strong> <span id="admitSemester">6</span></div>
+                <div><strong>Section:</strong> <span id="admitSection">A</span></div>
+                <div><strong>Academic Year:</strong> 2023-24</div>
+              </div>
+
+              <!-- Examination Timetable -->
+              <div class="mb-6">
+                <h4 class="text-lg font-semibold mb-3 text-center">Examination Timetable</h4>
+                <div class="overflow-x-auto">
+                  <table class="w-full border-collapse border border-gray-300">
+                    <thead>
+                      <tr class="bg-gray-100">
+                        <th class="border border-gray-300 px-4 py-2 text-left">Date</th>
+                        <th class="border border-gray-300 px-4 py-2 text-left">Day</th>
+                        <th class="border border-gray-300 px-4 py-2 text-left">Course Code</th>
+                        <th class="border border-gray-300 px-4 py-2 text-left">Course Name</th>
+                        <th class="border border-gray-300 px-4 py-2 text-left">Time</th>
+                        <th class="border border-gray-300 px-4 py-2 text-left">Venue</th>
+                      </tr>
+                    </thead>
+                    <tbody id="examTimetableBody">
+                      <tr>
+                        <td class="border border-gray-300 px-4 py-2">25-03-2024</td>
+                        <td class="border border-gray-300 px-4 py-2">Monday</td>
+                        <td class="border border-gray-300 px-4 py-2">CS201</td>
+                        <td class="border border-gray-300 px-4 py-2">Data Structures</td>
+                        <td class="border border-gray-300 px-4 py-2">10:00 AM - 1:00 PM</td>
+                        <td class="border border-gray-300 px-4 py-2">Hall A - Block 1</td>
+                      </tr>
+                      <tr>
+                        <td class="border border-gray-300 px-4 py-2">27-03-2024</td>
+                        <td class="border border-gray-300 px-4 py-2">Wednesday</td>
+                        <td class="border border-gray-300 px-4 py-2">CS202</td>
+                        <td class="border border-gray-300 px-4 py-2">Algorithms</td>
+                        <td class="border border-gray-300 px-4 py-2">10:00 AM - 1:00 PM</td>
+                        <td class="border border-gray-300 px-4 py-2">Hall B - Block 2</td>
+                      </tr>
+                      <tr>
+                        <td class="border border-gray-300 px-4 py-2">29-03-2024</td>
+                        <td class="border border-gray-300 px-4 py-2">Friday</td>
+                        <td class="border border-gray-300 px-4 py-2">CS203</td>
+                        <td class="border border-gray-300 px-4 py-2">Database Systems</td>
+                        <td class="border border-gray-300 px-4 py-2">10:00 AM - 1:00 PM</td>
+                        <td class="border border-gray-300 px-4 py-2">Hall C - Block 1</td>
+                      </tr>
+                      <tr>
+                        <td class="border border-gray-300 px-4 py-2">01-04-2024</td>
+                        <td class="border border-gray-300 px-4 py-2">Monday</td>
+                        <td class="border border-gray-300 px-4 py-2">CS204</td>
+                        <td class="border border-gray-300 px-4 py-2">Web Development</td>
+                        <td class="border border-gray-300 px-4 py-2">10:00 AM - 1:00 PM</td>
+                        <td class="border border-gray-300 px-4 py-2">Hall A - Block 1</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Important Instructions -->
+              <div class="mb-6">
+                <h4 class="text-lg font-semibold mb-3">Important Instructions</h4>
+                <ul class="list-disc list-inside space-y-1 text-sm">
+                  <li>Carry this admit card and college ID card to the examination hall</li>
+                  <li>Report to the examination hall 30 minutes before the commencement of exam</li>
+                  <li>Mobile phones and electronic devices are strictly prohibited</li>
+                  <li>No candidate will be allowed to enter the exam hall after 15 minutes of commencement</li>
+                  <li>Follow all COVID-19 safety protocols during examination</li>
+                </ul>
+              </div>
+
+              <!-- Signature Section -->
+              <div class="grid grid-cols-2 gap-8 mt-8">
+                <div class="text-center">
+                  <div class="border-t-2 border-gray-400 pt-2">
+                    <p class="text-sm">Candidate's Signature</p>
+                  </div>
+                </div>
+                <div class="text-center">
+                  <div class="border-t-2 border-gray-400 pt-2">
+                    <p class="text-sm">Controller of Examinations</p>
+                  </div>
+                </div>
+              </div>
+              
+              <button class="btn-primary w-full mt-6" onclick="studentDownloadAdmitCard()">📥 Download Admit Card</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="fees-section" class="px-8 py-6 hidden">
+          <div class="glass p-6 rounded-2xl">
+            <h2 class="text-xl font-semibold mb-4">💳 Fee Details</h2>
+            <div class="space-y-3">
+              <div class="flex justify-between items-center p-3 border border-slate-700 rounded">
+                <span>Tuition Fee</span>
+                <span class="font-semibold">₹40,000</span>
+              </div>
+              <div class="flex justify-between items-center p-3 border border-slate-700 rounded">
+                <span>Library Fee</span>
+                <span class="font-semibold">₹3,000</span>
+              </div>
+              <div class="flex justify-between items-center p-3 border border-slate-700 rounded">
+                <span>Lab Fee</span>
+                <span class="font-semibold">₹2,000</span>
+              </div>
+              <button class="btn-primary w-full" onclick="studentDownloadFeeReceipt()">📥 Download Fee Receipt</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="results-section" class="px-8 py-6 hidden">
+          <div class="glass p-6 rounded-2xl">
+            <h2 class="text-xl font-semibold mb-4">📊 Academic Results</h2>
+            <div class="space-y-3">
+              <div class="flex justify-between items-center p-3 border border-slate-700 rounded">
+                <div>
+                  <p class="font-semibold">CS201 - Data Structures</p>
+                  <p class="text-sm text-slate-400">Credits: 4</p>
+                </div>
+                <span class="text-lg font-bold text-green-400">A+</span>
+              </div>
+              <div class="flex justify-between items-center p-3 border border-slate-700 rounded">
+                <div>
+                  <p class="font-semibold">CS202 - Algorithms</p>
+                  <p class="text-sm text-slate-400">Credits: 4</p>
+                </div>
+                <span class="text-lg font-bold text-blue-400">A</span>
+              </div>
+              <div class="mt-4 p-3 bg-slate-800/50 rounded">
+                <div class="flex justify-between items-center">
+                  <span class="font-semibold">Current CGPA:</span>
+                  <span class="text-2xl font-bold text-blue-400">8.5</span>
+                </div>
+              </div>
+              <button class="btn-primary w-full mt-4" onclick="studentDownloadGradeReport()">📥 Download Grade Report</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="calendar-section" class="px-8 py-6 hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="glass p-6 rounded-2xl lg:col-span-2">
+              <div class="calendar-toolbar">
+                <div>
+                  <h2 class="text-xl font-semibold mb-1">Academic Calendar</h2>
+                  <p class="text-sm text-slate-400" id="studentCalendarSubtitle">Month</p>
+                </div>
+                <div class="calendar-controls">
+                  <button class="btn-secondary" type="button" onclick="studentShiftCalendar(-1)">Previous</button>
+                  <button class="btn-secondary" type="button" onclick="studentResetCalendar()">Today</button>
+                  <button class="btn-secondary" type="button" onclick="studentShiftCalendar(1)">Next</button>
+                </div>
+              </div>
+              <div id="studentCalendarGrid" class="calendar-grid mt-4"></div>
+              <div class="calendar-legend">
+                <span><span class="calendar-dot today"></span>Today</span>
+                <span><span class="calendar-dot event"></span>Scheduled</span>
+              </div>
+            </div>
+            <div class="glass p-6 rounded-2xl">
+              <h3 class="text-lg font-semibold mb-4">Upcoming Events</h3>
+              <div id="studentCalendarEvents" class="space-y-3"></div>
+              <div class="mt-6">
+                <h4 class="text-sm font-semibold mb-2">Add Event</h4>
+                <form onsubmit="studentAddCalendarEvent(event)" class="space-y-3">
+                  <input id="studentEventTitle" class="input w-full" type="text" placeholder="Event title" required>
+                  <div class="grid grid-cols-2 gap-3">
+                    <input id="studentEventDate" class="input w-full" type="date" required>
+                    <input id="studentEventTime" class="input w-full" type="time">
+                  </div>
+                  <input id="studentEventLocation" class="input w-full" type="text" placeholder="Location">
+                  <select id="studentEventType" class="input w-full">
+                    <option value="Class">Class</option>
+                    <option value="Assessment">Assessment</option>
+                    <option value="Event">Event</option>
+                  </select>
+                  <button class="btn-primary w-full" type="submit">Add Event</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="files-section" class="px-8 py-6 hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="glass p-6 rounded-2xl lg:col-span-2">
+              <div class="flex items-center justify-between gap-4 flex-wrap mb-4">
+                <div>
+                  <h2 class="text-xl font-semibold">File Center</h2>
+                  <p class="text-sm text-slate-400">Course documents, submissions, and shared resources.</p>
+                </div>
+                <div class="flex gap-2 flex-wrap">
+                  <input id="studentFileSearch" class="input" type="search" placeholder="Search files" oninput="studentApplyFileFilters()">
+                  <select id="studentFileCategoryFilter" class="input" onchange="studentApplyFileFilters()">
+                    <option value="all">All categories</option>
+                    <option value="Notes">Notes</option>
+                    <option value="Assignments">Assignments</option>
+                    <option value="Career">Career</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+              <div id="studentFileList" class="file-grid"></div>
+            </div>
+            <div class="glass p-6 rounded-2xl">
+              <h3 class="text-lg font-semibold mb-3">Upload File</h3>
+              <form onsubmit="studentUploadFile(event)" class="space-y-3">
+                <input id="studentFileInput" class="input w-full" type="file" required>
+                <input id="studentFileTitle" class="input w-full" type="text" placeholder="Display name (optional)">
+                <select id="studentFileCategory" class="input w-full">
+                  <option value="Notes">Notes</option>
+                  <option value="Assignments">Assignments</option>
+                  <option value="Career">Career</option>
+                  <option value="Other">Other</option>
+                </select>
+                <select id="studentFileAccess" class="input w-full">
+                  <option value="Private">Private</option>
+                  <option value="Class Only">Class Only</option>
+                  <option value="All Students">All Students</option>
+                </select>
+                <button class="btn-primary w-full" type="submit">Upload File</button>
+              </form>
+              <p class="text-xs text-slate-400 mt-3">Uploads are stored locally for the demo view.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Placeholder sections for other pages -->
+        <section id="attendance-section" class="px-8 py-6 hidden">
+          <div class="glass p-6 rounded-2xl">
+            <h2 class="text-xl font-semibold mb-4">📅 Attendance Records</h2>
+            
+            <!-- Attendance Overview -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+              <div class="glass p-4 rounded-lg text-center">
+                <h3 class="text-2xl font-bold text-green-400" id="attendancePercentage">76%</h3>
+                <p class="text-slate-400">Overall Attendance</p>
+              </div>
+              <div class="glass p-4 rounded-lg text-center">
+                <h3 class="text-2xl font-bold text-blue-400" id="classesPresent">76</h3>
+                <p class="text-slate-400">Classes Present</p>
+              </div>
+              <div class="glass p-4 rounded-lg text-center">
+                <h3 class="text-2xl font-bold text-yellow-400" id="classesTotal">100</h3>
+                <p class="text-slate-400">Total Classes</p>
+              </div>
+            </div>
+
+            <!-- Monthly Attendance -->
+            <div class="mb-6">
+              <h3 class="text-lg font-semibold mb-3">Monthly Breakdown</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full border-collapse border border-slate-700">
+                  <thead>
+                    <tr class="bg-slate-800">
+                      <th class="border border-slate-700 px-4 py-2 text-left">Month</th>
+                      <th class="border border-slate-700 px-4 py-2 text-left">Present</th>
+                      <th class="border border-slate-700 px-4 py-2 text-left">Total</th>
+                      <th class="border border-slate-700 px-4 py-2 text-left">Percentage</th>
+                    </tr>
+                  </thead>
+                  <tbody id="monthlyAttendanceBody">
+                    <tr>
+                      <td class="border border-slate-700 px-4 py-2">January</td>
+                      <td class="border border-slate-700 px-4 py-2">22</td>
+                      <td class="border border-slate-700 px-4 py-2">25</td>
+                      <td class="border border-slate-700 px-4 py-2"><span class="text-green-400">88%</span></td>
+                    </tr>
+                    <tr>
+                      <td class="border border-slate-700 px-4 py-2">February</td>
+                      <td class="border border-slate-700 px-4 py-2">20</td>
+                      <td class="border border-slate-700 px-4 py-2">24</td>
+                      <td class="border border-slate-700 px-4 py-2"><span class="text-green-400">83%</span></td>
+                    </tr>
+                    <tr>
+                      <td class="border border-slate-700 px-4 py-2">March</td>
+                      <td class="border border-slate-700 px-4 py-2">19</td>
+                      <td class="border border-slate-700 px-4 py-2">25</td>
+                      <td class="border border-slate-700 px-4 py-2"><span class="text-yellow-400">76%</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Course-wise Attendance -->
+            <div>
+              <h3 class="text-lg font-semibold mb-3">Course-wise Attendance</h3>
+              <div class="space-y-3" id="courseAttendanceList">
+                <div class="flex justify-between items-center p-3 border border-slate-700 rounded">
+                  <div>
+                    <p class="font-semibold">CS201 - Data Structures</p>
+                    <p class="text-sm text-slate-400">Prof. Jane Smith</p>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-lg font-bold text-green-400">85%</p>
+                    <p class="text-xs text-slate-400">17/20 classes</p>
+                  </div>
+                </div>
+                <div class="flex justify-between items-center p-3 border border-slate-700 rounded">
+                  <div>
+                    <p class="font-semibold">CS202 - Algorithms</p>
+                    <p class="text-sm text-slate-400">Prof. John Davis</p>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-lg font-bold text-yellow-400">75%</p>
+                    <p class="text-xs text-slate-400">15/20 classes</p>
+                  </div>
+                </div>
+                <div class="flex justify-between items-center p-3 border border-slate-700 rounded">
+                  <div>
+                    <p class="font-semibold">CS203 - Database Systems</p>
+                    <p class="text-sm text-slate-400">Prof. Sarah Wilson</p>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-lg font-bold text-green-400">80%</p>
+                    <p class="text-xs text-slate-400">16/20 classes</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="courses-section" class="px-8 py-6 hidden">
+          <div class="glass p-6 rounded-2xl">
+            <h2 class="text-xl font-semibold mb-4">📚 Course Registration</h2>
+            
+            <!-- Current Semester Courses -->
+            <div class="mb-6">
+              <h3 class="text-lg font-semibold mb-3">Current Semester (Semester 6)</h3>
+              <div class="space-y-4" id="coursesList">
+                <div class="glass p-4 rounded-lg">
+                  <div class="flex justify-between items-start">
+                    <div class="flex-1">
+                      <h4 class="font-semibold text-lg">CS201 - Data Structures</h4>
+                      <p class="text-slate-400 mb-2">Prof. Jane Smith | 4 Credits</p>
+                      <div class="flex items-center gap-4 text-sm">
+                        <span class="px-2 py-1 bg-blue-500/20 text-blue-400 rounded">Core</span>
+                        <span class="px-2 py-1 bg-green-500/20 text-green-400 rounded">Lecture + Lab</span>
+                        <span>Mon/Wed/Fri 10:00-11:00 AM</span>
+                      </div>
+                    </div>
+                    <div class="text-right">
+                      <p class="text-2xl font-bold text-green-400">A+</p>
+                      <p class="text-xs text-slate-400">Current Grade</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="glass p-4 rounded-lg">
+                  <div class="flex justify-between items-start">
+                    <div class="flex-1">
+                      <h4 class="font-semibold text-lg">CS202 - Algorithms</h4>
+                      <p class="text-slate-400 mb-2">Prof. John Davis | 4 Credits</p>
+                      <div class="flex items-center gap-4 text-sm">
+                        <span class="px-2 py-1 bg-blue-500/20 text-blue-400 rounded">Core</span>
+                        <span class="px-2 py-1 bg-yellow-500/20 text-yellow-400 rounded">Theory</span>
+                        <span>Tue/Thu 2:00-3:30 PM</span>
+                      </div>
+                    </div>
+                    <div class="text-right">
+                      <p class="text-2xl font-bold text-blue-400">A</p>
+                      <p class="text-xs text-slate-400">Current Grade</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="glass p-4 rounded-lg">
+                  <div class="flex justify-between items-start">
+                    <div class="flex-1">
+                      <h4 class="font-semibold text-lg">CS203 - Database Systems</h4>
+                      <p class="text-slate-400 mb-2">Prof. Sarah Wilson | 3 Credits</p>
+                      <div class="flex items-center gap-4 text-sm">
+                        <span class="px-2 py-1 bg-blue-500/20 text-blue-400 rounded">Core</span>
+                        <span class="px-2 py-1 bg-green-500/20 text-green-400 rounded">Lecture + Lab</span>
+                        <span>Mon/Wed 2:00-3:30 PM</span>
+                      </div>
+                    </div>
+                    <div class="text-right">
+                      <p class="text-2xl font-bold text-yellow-400">B+</p>
+                      <p class="text-xs text-slate-400">Current Grade</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="glass p-4 rounded-lg">
+                  <div class="flex justify-between items-start">
+                    <div class="flex-1">
+                      <h4 class="font-semibold text-lg">CS204 - Web Development</h4>
+                      <p class="text-slate-400 mb-2">Prof. Mike Johnson | 3 Credits</p>
+                      <div class="flex items-center gap-4 text-sm">
+                        <span class="px-2 py-1 bg-purple-500/20 text-purple-400 rounded">Elective</span>
+                        <span class="px-2 py-1 bg-green-500/20 text-green-400 rounded">Lecture + Lab</span>
+                        <span>Thu/Fri 10:00-11:30 AM</span>
+                      </div>
+                    </div>
+                    <div class="text-right">
+                      <p class="text-2xl font-bold text-blue-400">A-</p>
+                      <p class="text-xs text-slate-400">Current Grade</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Course Statistics -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <div class="glass p-4 rounded-lg text-center">
+                <h3 class="text-2xl font-bold text-blue-400">4</h3>
+                <p class="text-slate-400">Total Courses</p>
+              </div>
+              <div class="glass p-4 rounded-lg text-center">
+                <h3 class="text-2xl font-bold text-green-400">14</h3>
+                <p class="text-slate-400">Total Credits</p>
+              </div>
+              <div class="glass p-4 rounded-lg text-center">
+                <h3 class="text-2xl font-bold text-yellow-400">8.5</h3>
+                <p class="text-slate-400">Current GPA</p>
+              </div>
+              <div class="glass p-4 rounded-lg text-center">
+                <h3 class="text-2xl font-bold text-purple-400">100%</h3>
+                <p class="text-slate-400">Registered</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="timetable-section" class="px-8 py-6 hidden">
+          <div class="glass p-6 rounded-2xl">
+            <h2 class="text-xl font-semibold mb-4">📅 Class Schedule</h2>
+            
+            <!-- Weekly Timetable -->
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse border border-slate-700">
+                <thead>
+                  <tr class="bg-slate-800">
+                    <th class="border border-slate-700 px-4 py-2 text-left">Time</th>
+                    <th class="border border-slate-700 px-4 py-2 text-center">Monday</th>
+                    <th class="border border-slate-700 px-4 py-2 text-center">Tuesday</th>
+                    <th class="border border-slate-700 px-4 py-2 text-center">Wednesday</th>
+                    <th class="border border-slate-700 px-4 py-2 text-center">Thursday</th>
+                    <th class="border border-slate-700 px-4 py-2 text-center">Friday</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="border border-slate-700 px-4 py-2 font-semibold">9:00-10:00 AM</td>
+                    <td class="border border-slate-700 px-4 py-2">
+                      <div class="bg-blue-500/20 text-blue-400 p-2 rounded text-center">
+                        <p class="font-semibold">Free Period</p>
+                      </div>
+                    </td>
+                    <td class="border border-slate-700 px-4 py-2">
+                      <div class="bg-green-500/20 text-green-400 p-2 rounded text-center">
+                        <p class="font-semibold">CS201 Lab</p>
+                        <p class="text-xs">Lab 1</p>
+                      </div>
+                    </td>
+                    <td class="border border-slate-700 px-4 py-2">
+                      <div class="bg-blue-500/20 text-blue-400 p-2 rounded text-center">
+                        <p class="font-semibold">Free Period</p>
+                      </div>
+                    </td>
+                    <td class="border border-slate-700 px-4 py-2">
+                      <div class="bg-green-500/20 text-green-400 p-2 rounded text-center">
+                        <p class="font-semibold">CS201 Lab</p>
+                        <p class="text-xs">Lab 1</p>
+                      </div>
+                    </td>
+                    <td class="border border-slate-700 px-4 py-2">
+                      <div class="bg-blue-500/20 text-blue-400 p-2 rounded text-center">
+                        <p class="font-semibold">Free Period</p>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="border border-slate-700 px-4 py-2 font-semibold">10:00-11:00 AM</td>
+                    <td class="border border-slate-700 px-4 py-2">
+                      <div class="bg-purple-500/20 text-purple-400 p-2 rounded text-center">
+                        <p class="font-semibold">CS201</p>
+                        <p class="text-xs">Data Structures</p>
+                        <p class="text-xs">Room 101</p>
+                      </div>
+                    </td>
+                    <td class="border border-slate-700 px-4 py-2">
+                      <div class="bg-blue-500/20 text-blue-400 p-2 rounded text-center">
+                        <p class="font-semibold">Free Period</p>
+                      </div>
+                    </td>
+                    <td class="border border-slate-700 px-4 py-2">
+                      <div class="bg-purple-500/20 text-purple-400 p-2 rounded text-center">
+                        <p class="font-semibold">CS201</p>
+                        <p class="text-xs">Data Structures</p>
+                        <p class="text-xs">Room 101</p>
+                      </div>
+                    </td>
+                    <td class="border border-slate-700 px-4 py-2">
+                      <div class="bg-blue-500/20 text-blue-400 p-2 rounded text-center">
+                        <p class="font-semibold">Free Period</p>
+                      </div>
+                    </td>
+                    <td class="border border-slate-700 px-4 py-2">
+                      <div class="bg-purple-500/20 text-purple-400 p-2 rounded text-center">
+                        <p class="font-semibold">CS201</p>
+                        <p class="text-xs">Data Structures</p>
+                        <p class="text-xs">Room 101</p>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="border border-slate-700 px-4 py-2 font-semibold">11:00-12:00 PM</td>
+                    <td class="border border-slate-700 px-4 py-2">
+                      <div class="bg-blue-500/20 text-blue-400 p-2 rounded text-center">
+                        <p class="font-semibold">Free Period</p>
+                      </div>
+                    </td>
+                    <td class="border border-slate-700 px-4 py-2">
+                      <div class="bg-yellow-500/20 text-yellow-400 p-2 rounded text-center">
+                        <p class="font-semibold">CS202</p>
+                        <p class="text-xs">Algorithms</p>
+                        <p class="text-xs">Room 102</p>
+                      </div>
+                    </td>
+                    <td class="border border-slate-700 px-4 py-2">
+                      <div class="bg-blue-500/20 text-blue-400 p-2 rounded text-center">
+                        <p class="font-semibold">Free Period</p>
+                      </div>
+                    </td>
+                    <td class="border border-slate-700 px-4 py-2">
+                      <div class="bg-yellow-500/20 text-yellow-400 p-2 rounded text-center">
+                        <p class="font-semibold">CS202</p>
+                        <p class="text-xs">Algorithms</p>
+                        <p class="text-xs">Room 102</p>
+                      </div>
+                    </td>
+                    <td class="border border-slate-700 px-4 py-2">
+                      <div class="bg-blue-500/20 text-blue-400 p-2 rounded text-center">
+                        <p class="font-semibold">Free Period</p>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="border border-slate-700 px-4 py-2 font-semibold">2:00-3:30 PM</td>
+                    <td class="border border-slate-700 px-4 py-2">
+                      <div class="bg-green-500/20 text-green-400 p-2 rounded text-center">
+                        <p class="font-semibold">CS203</p>
+                        <p class="text-xs">Database Systems</p>
+                        <p class="text-xs">Room 103</p>
+                      </div>
+                    </td>
+                    <td class="border border-slate-700 px-4 py-2">
+                      <div class="bg-blue-500/20 text-blue-400 p-2 rounded text-center">
+                        <p class="font-semibold">Free Period</p>
+                      </div>
+                    </td>
+                    <td class="border border-slate-700 px-4 py-2">
+                      <div class="bg-green-500/20 text-green-400 p-2 rounded text-center">
+                        <p class="font-semibold">CS203</p>
+                        <p class="text-xs">Database Systems</p>
+                        <p class="text-xs">Room 103</p>
+                      </div>
+                    </td>
+                    <td class="border border-slate-700 px-4 py-2">
+                      <div class="bg-blue-500/20 text-blue-400 p-2 rounded text-center">
+                        <p class="font-semibold">Free Period</p>
+                      </div>
+                    </td>
+                    <td class="border border-slate-700 px-4 py-2">
+                      <div class="bg-orange-500/20 text-orange-400 p-2 rounded text-center">
+                        <p class="font-semibold">CS204</p>
+                        <p class="text-xs">Web Development</p>
+                        <p class="text-xs">Room 104</p>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Legend -->
+            <div class="mt-6 flex flex-wrap gap-4">
+              <div class="flex items-center gap-2">
+                <div class="w-4 h-4 bg-purple-500/20 border border-purple-400 rounded"></div>
+                <span class="text-sm">Core Course</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="w-4 h-4 bg-green-500/20 border border-green-400 rounded"></div>
+                <span class="text-sm">Lab Session</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="w-4 h-4 bg-yellow-500/20 border border-yellow-400 rounded"></div>
+                <span class="text-sm">Theory</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="w-4 h-4 bg-orange-500/20 border border-orange-400 rounded"></div>
+                <span class="text-sm">Elective</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="placements-section" class="px-8 py-6 hidden">
+          <div class="glass p-6 rounded-2xl">
+            <h2 class="text-xl font-semibold mb-4">🚀 Placement Opportunities</h2>
+            
+            <!-- Placement Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+              <div class="glass p-4 rounded-lg text-center">
+                <h3 class="text-2xl font-bold text-green-400">85%</h3>
+                <p class="text-slate-400">Placement Rate</p>
+              </div>
+              <div class="glass p-4 rounded-lg text-center">
+                <h3 class="text-2xl font-bold text-blue-400">12 LPA</h3>
+                <p class="text-slate-400">Average Package</p>
+              </div>
+              <div class="glass p-4 rounded-lg text-center">
+                <h3 class="text-2xl font-bold text-yellow-400">45 LPA</h3>
+                <p class="text-slate-400">Highest Package</p>
+              </div>
+              <div class="glass p-4 rounded-lg text-center">
+                <h3 class="text-2xl font-bold text-purple-400">150+</h3>
+                <p class="text-slate-400">Companies</p>
+              </div>
+            </div>
+
+            <!-- Upcoming Drives -->
+            <div class="mb-6">
+              <h3 class="text-lg font-semibold mb-3">Upcoming Placement Drives</h3>
+              <div class="space-y-4" id="placementsList">
+                <div class="glass p-4 rounded-lg border-l-4 border-blue-500">
+                  <div class="flex justify-between items-start">
+                    <div class="flex-1">
+                      <h4 class="font-semibold text-lg">Google</h4>
+                      <p class="text-slate-400 mb-2">Software Engineer | 30 LPA</p>
+                      <div class="flex items-center gap-4 text-sm">
+                        <span class="px-2 py-1 bg-green-500/20 text-green-400 rounded">On-Campus</span>
+                        <span class="px-2 py-1 bg-blue-500/20 text-blue-400 rounded">Dream Company</span>
+                        <span>Deadline: March 20, 2024</span>
+                      </div>
+                      <div class="mt-2 text-sm text-slate-400">
+                        <p>Requirements: 8.5+ CGPA, Strong DSA, System Design</p>
+                      </div>
+                    </div>
+                    <button class="btn-primary" onclick="studentApplyForPlacement('Google')">Apply Now</button>
+                  </div>
+                </div>
+                
+                <div class="glass p-4 rounded-lg border-l-4 border-green-500">
+                  <div class="flex justify-between items-start">
+                    <div class="flex-1">
+                      <h4 class="font-semibold text-lg">Microsoft</h4>
+                      <p class="text-slate-400 mb-2">Product Manager | 25 LPA</p>
+                      <div class="flex items-center gap-4 text-sm">
+                        <span class="px-2 py-1 bg-green-500/20 text-green-400 rounded">On-Campus</span>
+                        <span class="px-2 py-1 bg-purple-500/20 text-purple-400 rounded">Management</span>
+                        <span>Deadline: March 25, 2024</span>
+                      </div>
+                      <div class="mt-2 text-sm text-slate-400">
+                        <p>Requirements: 8.0+ CGPA, Leadership experience, Communication skills</p>
+                      </div>
+                    </div>
+                    <button class="btn-primary" onclick="studentApplyForPlacement('Microsoft')">Apply Now</button>
+                  </div>
+                </div>
+                
+                <div class="glass p-4 rounded-lg border-l-4 border-yellow-500">
+                  <div class="flex justify-between items-start">
+                    <div class="flex-1">
+                      <h4 class="font-semibold text-lg">Amazon</h4>
+                      <p class="text-slate-400 mb-2">SDE-1 | 20 LPA</p>
+                      <div class="flex items-center gap-4 text-sm">
+                        <span class="px-2 py-1 bg-green-500/20 text-green-400 rounded">On-Campus</span>
+                        <span class="px-2 py-1 bg-orange-500/20 text-orange-400 rounded">Fast Track</span>
+                        <span>Deadline: March 30, 2024</span>
+                      </div>
+                      <div class="mt-2 text-sm text-slate-400">
+                        <p>Requirements: 7.5+ CGPA, Strong coding skills, Problem solving</p>
+                      </div>
+                    </div>
+                    <button class="btn-primary" onclick="studentApplyForPlacement('Amazon')">Apply Now</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Application Status -->
+            <div>
+              <h3 class="text-lg font-semibold mb-3">Your Applications</h3>
+              <div class="space-y-3" id="applicationStatus">
+                <div class="flex justify-between items-center p-3 border border-slate-700 rounded">
+                  <div>
+                    <p class="font-semibold">Meta</p>
+                    <p class="text-sm text-slate-400">Applied: March 10, 2024</p>
+                  </div>
+                  <span class="px-3 py-1 bg-yellow-500/20 text-yellow-400 rounded-full text-sm">Under Review</span>
+                </div>
+                <div class="flex justify-between items-center p-3 border border-slate-700 rounded">
+                  <div>
+                    <p class="font-semibold">Apple</p>
+                    <p class="text-sm text-slate-400">Applied: March 5, 2024</p>
+                  </div>
+                  <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-sm">Interview Scheduled</span>
+                </div>
+                <div class="flex justify-between items-center p-3 border border-slate-700 rounded">
+                  <div>
+                    <p class="font-semibold">Netflix</p>
+                    <p class="text-sm text-slate-400">Applied: March 1, 2024</p>
+                  </div>
+                  <span class="px-3 py-1 bg-red-500/20 text-red-400 rounded-full text-sm">Not Selected</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="feedback-section" class="px-8 py-6 hidden">
+          <div class="glass p-6 rounded-2xl">
+            <h2 class="text-xl font-semibold mb-4">💬 Student Feedback</h2>
+            
+            <!-- Feedback Form -->
+            <div class="mb-6">
+              <h3 class="text-lg font-semibold mb-3">Submit Your Feedback</h3>
+              <form id="feedbackForm" onsubmit="studentSubmitFeedback(event)">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                  <div>
+                    <label class="block text-sm font-medium mb-2">Feedback Type</label>
+                    <select id="feedbackType" class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white" required>
+                      <option value="">Select Type</option>
+                      <option value="course">Course Feedback</option>
+                      <option value="faculty">Faculty Feedback</option>
+                      <option value="facility">Facility Feedback</option>
+                      <option value="general">General Feedback</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium mb-2">Priority</label>
+                    <select id="feedbackPriority" class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white" required>
+                      <option value="">Select Priority</option>
+                      <option value="low">Low</option>
+                      <option value="medium">Medium</option>
+                      <option value="high">High</option>
+                      <option value="urgent">Urgent</option>
+                    </select>
+                  </div>
+                </div>
+                
+                <div class="mb-4">
+                  <label class="block text-sm font-medium mb-2">Subject</label>
+                  <input type="text" id="feedbackSubject" class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white" placeholder="Enter feedback subject" required>
+                </div>
+                
+                <div class="mb-4">
+                  <label class="block text-sm font-medium mb-2">Detailed Feedback</label>
+                  <textarea id="feedbackMessage" rows="5" class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white" placeholder="Please provide detailed feedback..." required></textarea>
+                </div>
+                
+                <div class="mb-4">
+                  <label class="block text-sm font-medium mb-2">Rating</label>
+                  <div class="flex gap-2">
+                    <button type="button" class="rating-btn px-4 py-2 bg-slate-700 rounded-lg hover:bg-yellow-500 hover:text-yellow-400" onclick="studentSetRating(1)">⭐</button>
+                    <button type="button" class="rating-btn px-4 py-2 bg-slate-700 rounded-lg hover:bg-yellow-500 hover:text-yellow-400" onclick="studentSetRating(2)">⭐</button>
+                    <button type="button" class="rating-btn px-4 py-2 bg-slate-700 rounded-lg hover:bg-yellow-500 hover:text-yellow-400" onclick="studentSetRating(3)">⭐</button>
+                    <button type="button" class="rating-btn px-4 py-2 bg-slate-700 rounded-lg hover:bg-yellow-500 hover:text-yellow-400" onclick="studentSetRating(4)">⭐</button>
+                    <button type="button" class="rating-btn px-4 py-2 bg-slate-700 rounded-lg hover:bg-yellow-500 hover:text-yellow-400" onclick="studentSetRating(5)">⭐</button>
+                  </div>
+                  <input type="hidden" id="feedbackRating" value="0">
+                </div>
+                
+                <button type="submit" class="btn-primary w-full">Submit Feedback</button>
+              </form>
+            </div>
+
+            <!-- Previous Feedback -->
+            <div>
+              <h3 class="text-lg font-semibold mb-3">Your Previous Feedback</h3>
+              <div class="space-y-4" id="previousFeedback">
+                <div class="glass p-4 rounded-lg">
+                  <div class="flex justify-between items-start mb-2">
+                    <h4 class="font-semibold">Course Feedback - CS201</h4>
+                    <span class="px-2 py-1 bg-green-500/20 text-green-400 rounded text-sm">Resolved</span>
+                  </div>
+                  <p class="text-slate-400 mb-2">The course content is excellent but the lab sessions need more hands-on practice.</p>
+                  <div class="flex items-center gap-4 text-sm text-slate-400">
+                    <span>Submitted: March 10, 2024</span>
+                    <span>Rating: ⭐⭐⭐⭐</span>
+                  </div>
+                </div>
+                
+                <div class="glass p-4 rounded-lg">
+                  <div class="flex justify-between items-start mb-2">
+                    <h4 class="font-semibold">Facility Feedback - Library</h4>
+                    <span class="px-2 py-1 bg-yellow-500/20 text-yellow-400 rounded text-sm">In Progress</span>
+                  </div>
+                  <p class="text-slate-400 mb-2">Library needs more computers and better internet connectivity during peak hours.</p>
+                  <div class="flex items-center gap-4 text-sm text-slate-400">
+                    <span>Submitted: March 5, 2024</span>
+                    <span>Rating: ⭐⭐⭐</span>
+                  </div>
+                </div>
+                
+                <div class="glass p-4 rounded-lg">
+                  <div class="flex justify-between items-start mb-2">
+                    <h4 class="font-semibold">Faculty Feedback - Prof. John Davis</h4>
+                    <span class="px-2 py-1 bg-green-500/20 text-green-400 rounded text-sm">Resolved</span>
+                  </div>
+                  <p class="text-slate-400 mb-2">Excellent teaching style, very approachable and explains concepts clearly.</p>
+                  <div class="flex items-center gap-4 text-sm text-slate-400">
+                    <span>Submitted: March 1, 2024</span>
+                    <span>Rating: ⭐⭐⭐⭐⭐</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="grievance-section" class="px-8 py-6 hidden">
+          <div class="glass p-6 rounded-2xl">
+            <h2 class="text-xl font-semibold mb-4">📋 Grievance Cell</h2>
+            
+            <!-- Grievance Form -->
+            <div class="mb-6">
+              <h3 class="text-lg font-semibold mb-3">File a Grievance</h3>
+              <form id="grievanceForm" onsubmit="studentSubmitGrievance(event)">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                  <div>
+                    <label class="block text-sm font-medium mb-2">Grievance Category</label>
+                    <select id="grievanceCategory" class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white" required>
+                      <option value="">Select Category</option>
+                      <option value="academic">Academic Issues</option>
+                      <option value="administrative">Administrative Issues</option>
+                      <option value="facility">Facility Issues</option>
+                      <option value="harassment">Harassment/Discrimination</option>
+                      <option value="examination">Examination Related</option>
+                      <option value="fee">Fee Related</option>
+                      <option value="other">Other Issues</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium mb-2">Urgency Level</label>
+                    <select id="grievanceUrgency" class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white" required>
+                      <option value="">Select Urgency</option>
+                      <option value="low">Low - Can wait</option>
+                      <option value="medium">Medium - Needs attention</option>
+                      <option value="high">High - Urgent</option>
+                      <option value="critical">Critical - Immediate action needed</option>
+                    </select>
+                  </div>
+                </div>
+                
+                <div class="mb-4">
+                  <label class="block text-sm font-medium mb-2">Grievance Title</label>
+                  <input type="text" id="grievanceTitle" class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white" placeholder="Brief title of your grievance" required>
+                </div>
+                
+                <div class="mb-4">
+                  <label class="block text-sm font-medium mb-2">Detailed Description</label>
+                  <textarea id="grievanceDescription" rows="6" class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white" placeholder="Please describe your grievance in detail..." required></textarea>
+                </div>
+                
+                <div class="mb-4">
+                  <label class="block text-sm font-medium mb-2">Expected Resolution</label>
+                  <textarea id="grievanceResolution" rows="3" class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white" placeholder="What resolution do you expect?" required></textarea>
+                </div>
+                
+                <div class="mb-4">
+                  <label class="block text-sm font-medium mb-2">Supporting Documents (Optional)</label>
+                  <input type="file" id="grievanceDocuments" class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white" accept=".pdf,.doc,.docx,.jpg,.png" multiple>
+                  <p class="text-xs text-slate-400 mt-1">Upload PDF, DOC, DOCX, JPG, or PNG files (Max 5MB each)</p>
+                </div>
+                
+                <div class="mb-4">
+                  <label class="flex items-center gap-2">
+                    <input type="checkbox" id="grievanceAnonymous" class="bg-slate-800 border border-slate-700 rounded">
+                    <span class="text-sm">File anonymously (Identity will be protected)</span>
+                  </label>
+                </div>
+                
+                <button type="submit" class="btn-primary w-full">Submit Grievance</button>
+              </form>
+            </div>
+
+            <!-- Previous Grievances -->
+            <div>
+              <h3 class="text-lg font-semibold mb-3">Your Previous Grievances</h3>
+              <div class="space-y-4" id="previousGrievances">
+                <div class="glass p-4 rounded-lg border-l-4 border-green-500">
+                  <div class="flex justify-between items-start mb-2">
+                    <h4 class="font-semibold">Library Computer Issues</h4>
+                    <span class="px-2 py-1 bg-green-500/20 text-green-400 rounded text-sm">Resolved</span>
+                  </div>
+                  <p class="text-slate-400 mb-2">Library computers are not working properly and need maintenance.</p>
+                  <div class="flex items-center gap-4 text-sm text-slate-400">
+                    <span>Category: Facility Issues</span>
+                    <span>Filed: March 8, 2024</span>
+                    <span>Resolved: March 12, 2024</span>
+                  </div>
+                </div>
+                
+                <div class="glass p-4 rounded-lg border-l-4 border-yellow-500">
+                  <div class="flex justify-between items-start mb-2">
+                    <h4 class="font-semibold">Exam Schedule Conflict</h4>
+                    <span class="px-2 py-1 bg-yellow-500/20 text-yellow-400 rounded text-sm">In Progress</span>
+                  </div>
+                  <p class="text-slate-400 mb-2">Two exams scheduled on the same day causing conflict.</p>
+                  <div class="flex items-center gap-4 text-sm text-slate-400">
+                    <span>Category: Examination Related</span>
+                    <span>Filed: March 15, 2024</span>
+                    <span>Expected: March 20, 2024</span>
+                  </div>
+                </div>
+                
+                <div class="glass p-4 rounded-lg border-l-4 border-blue-500">
+                  <div class="flex justify-between items-start mb-2">
+                    <h4 class="font-semibold">Fee Payment Portal Issues</h4>
+                    <span class="px-2 py-1 bg-blue-500/20 text-blue-400 rounded text-sm">Under Review</span>
+                  </div>
+                  <p class="text-slate-400 mb-2">Unable to pay fees through online portal due to technical issues.</p>
+                  <div class="flex items-center gap-4 text-sm text-slate-400">
+                    <span>Category: Fee Related</span>
+                    <span>Filed: March 18, 2024</span>
+                    <span>Ticket ID: GRV2024001</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Grievance Guidelines -->
+            <div class="mt-6 p-4 bg-blue-500/10 border border-blue-500/30 rounded-lg">
+              <h4 class="font-semibold text-blue-400 mb-2">📞 Grievance Cell Contact</h4>
+              <div class="text-sm text-slate-300">
+                <p>📧 Email: grievance@stanford.edu</p>
+                <p>📞 Phone: +1-650-723-1234</p>
+                <p>📍 Office: Admin Building, Room 205</p>
+                <p>⏰ Working Hours: Monday-Friday, 9:00 AM - 5:00 PM</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="studentToastContainer" class="toast-container"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="js/notification-system.js"></script>
+    <script src="js/ui-components.js"></script>
+    <script src="js/multi-session.js"></script>
+    <script src="js/demo-auth.js"></script>
+    <script src="js/data-fetch.js"></script>
+    <script>
+      // Student-specific isolated functions
+      AOS.init();
+
+      // Authentication check
+      function studentCheckAuth() {
+        const userInfo = localStorage.getItem('user_info');
+        if (!userInfo) {
+          window.location.href = 'login.html';
+          return false;
+        }
+        const user = JSON.parse(userInfo);
+        if (user.role !== 'student') {
+          window.location.href = 'login.html';
+          return false;
+        }
+        return true;
+      }
+
+      // Initialize student dashboard
+      document.addEventListener('DOMContentLoaded', function() {
+        if (!studentCheckAuth()) return;
+        
+        // Load student data
+        studentLoadDashboardData();
+        studentInitPhase2Features();
+
+        // Initialize session switcher
+        if (window.multiSessionManager) {
+          window.multiSessionManager.initSessionSwitcher('studentSessionSwitcher');
+        }
+      });
+
+      // Load dashboard data from database
+      async function studentLoadDashboardData() {
+        try {
+          console.log('Starting student data loading...');
+          if (window.toastManager) {
+            window.toastManager.info('Loading your data...');
+          }
+
+          // Check if dataFetcher is available
+          if (!window.dataFetcher) {
+            console.error('dataFetcher not available!');
+            return;
+          }
+
+          // Check if demoData is available
+          if (!window.demoData) {
+            console.error('demoData not available!');
+            return;
+          }
+
+          console.log('Available demoData:', window.demoData);
+
+          // Load student profile
+          console.log('Loading student profile...');
+          const profileData = await window.dataFetcher.fetchWithFallback('/student/profile', window.demoData.student.profile);
+          console.log('Profile data loaded:', profileData);
+          studentUpdateProfile(profileData);
+
+          // Load attendance data
+          console.log('Loading attendance data...');
+          const attendanceData = await window.dataFetcher.fetchWithFallback('/student/attendance', window.demoData.student.attendance);
+          console.log('Attendance data loaded:', attendanceData);
+          studentUpdateAttendance(attendanceData);
+
+          // Load results data
+          console.log('Loading results data...');
+          const resultsData = await window.dataFetcher.fetchWithFallback('/student/results', window.demoData.student.results);
+          console.log('Results data loaded:', resultsData);
+          studentUpdateResults(resultsData);
+
+          // Load fees data
+          console.log('Loading fees data...');
+          const feesData = await window.dataFetcher.fetchWithFallback('/student/fees', window.demoData.student.fees);
+          console.log('Fees data loaded:', feesData);
+          studentUpdateFees(feesData);
+
+          // Load announcements
+          console.log('Loading announcements...');
+          const announcementsData = await window.dataFetcher.fetchWithFallback('/student/announcements', window.demoData.student.announcements);
+          console.log('Announcements data loaded:', announcementsData);
+          studentUpdateAnnouncements(announcementsData);
+
+          // Load exam timetable for admit card
+          await studentLoadExamTimetable();
+
+          if (window.toastManager) {
+            window.toastManager.success('Dashboard loaded successfully!');
+          }
+
+        } catch (error) {
+          console.error('Error loading student data:', error);
+          if (window.toastManager) {
+            window.toastManager.error('Failed to load some data. Using demo data.');
+          }
+        }
+      }
+
+      // Load exam timetable for admit card
+      async function studentLoadExamTimetable() {
+        try {
+          // Try to fetch timetable from API
+          const timetableData = await window.dataFetcher.fetchWithFallback('/student/timetable', []);
+          studentUpdateExamTimetable(timetableData);
+        } catch (error) {
+          console.log('Using demo exam timetable');
+          // Demo exam timetable will be used (already in HTML)
+        }
+      }
+
+      // Update exam timetable in admit card
+      function studentUpdateExamTimetable(timetable) {
+        const timetableBody = document.getElementById('examTimetableBody');
+        
+        if (timetable && timetable.length > 0) {
+          // Clear existing demo data
+          timetableBody.innerHTML = '';
+          
+          // Add real timetable data
+          timetable.forEach(exam => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+              <td class="border border-gray-300 px-4 py-2">${exam.date || '25-03-2024'}</td>
+              <td class="border border-gray-300 px-4 py-2">${exam.day || 'Monday'}</td>
+              <td class="border border-gray-300 px-4 py-2">${exam.course_code || 'CS201'}</td>
+              <td class="border border-gray-300 px-4 py-2">${exam.course_name || 'Data Structures'}</td>
+              <td class="border border-gray-300 px-4 py-2">${exam.time || '10:00 AM - 1:00 PM'}</td>
+              <td class="border border-gray-300 px-4 py-2">${exam.venue || 'Hall A - Block 1'}</td>
+            `;
+            timetableBody.appendChild(row);
+          });
+        }
+        // If no timetable data, keep the demo data that's already in HTML
+      }
+
+      // Update profile information
+      function studentUpdateProfile(profile) {
+        console.log('Updating profile with:', profile);
+        document.getElementById('studentName').textContent = profile.name || 'Student';
+        document.getElementById('studentSemester').textContent = profile.semester || '6';
+        
+        // Update admit card profile information
+        document.getElementById('admitStudentName').textContent = profile.name || 'Student';
+        document.getElementById('admitErpId').textContent = profile.erp_id || 'STU2023001';
+        document.getElementById('admitDepartment').textContent = profile.department || 'Computer Science';
+        document.getElementById('admitSemester').textContent = profile.semester || '6';
+        document.getElementById('admitSection').textContent = profile.section || 'A';
+        
+        // Update CGPA if available
+        const cgpaElement = document.querySelector('.text-blue-400.text-3xl');
+        if (cgpaElement && profile.cgpa) {
+          cgpaElement.textContent = profile.cgpa;
+        }
+
+        // Add visual indicator that data is loaded
+        if (window.toastManager) {
+          window.toastManager.success(`Welcome, ${profile.name || 'Student'}!`);
+        }
+      }
+
+      // Update attendance information
+      function studentUpdateAttendance(attendance) {
+        console.log('Updating attendance with:', attendance);
+        const attendanceElement = document.querySelector('.text-green-400.text-3xl');
+        
+        let totalPresent = 0;
+        let totalClasses = 0;
+        let percentage = 0;
+        let courses = [];
+        let monthly = [];
+
+        // Handle different data formats
+        if (Array.isArray(attendance)) {
+          // Backend format: [{code, title, present_count, total_classes}, ...]
+          courses = attendance;
+          attendance.forEach(c => {
+            totalPresent += parseInt(c.present_count || 0);
+            totalClasses += parseInt(c.total_classes || 0);
+          });
+          percentage = totalClasses > 0 ? Math.round((totalPresent / totalClasses) * 100) : 0;
+        } else if (attendance && typeof attendance === 'object') {
+          // Demo data format
+          totalPresent = attendance.present || 0;
+          totalClasses = attendance.total || 0;
+          percentage = attendance.percentage || (totalClasses > 0 ? Math.round((totalPresent / totalClasses) * 100) : 0);
+          monthly = attendance.monthly || [];
+          courses = attendance.courses || [];
+        }
+
+        if (attendanceElement) {
+          attendanceElement.textContent = percentage + '%';
+        }
+        
+        // Update attendance overview section
+        const attendancePercentage = document.getElementById('attendancePercentage');
+        if (attendancePercentage) {
+          attendancePercentage.textContent = percentage + '%';
+        }
+        
+        const classesPresent = document.getElementById('classesPresent');
+        if (classesPresent) {
+          classesPresent.textContent = totalPresent;
+        }
+        
+        const classesTotal = document.getElementById('classesTotal');
+        if (classesTotal) {
+          classesTotal.textContent = totalClasses;
+        }
+        
+        // Update course-wise attendance list
+        const courseAttendanceList = document.getElementById('courseAttendanceList');
+        if (courseAttendanceList && courses.length > 0) {
+          courseAttendanceList.innerHTML = '';
+          courses.forEach(c => {
+            const p = c.total_classes > 0 ? Math.round((c.present_count / c.total_classes) * 100) : 
+                     (c.percentage || 0);
+            const statusColor = p >= 85 ? 'green' : p >= 75 ? 'yellow' : 'red';
+            const courseHtml = `
+              <div class="flex justify-between items-center p-3 border border-slate-700 rounded">
+                <div>
+                  <p class="font-semibold">${c.code} - ${c.title || c.name || 'Course'}</p>
+                  <p class="text-sm text-slate-400">${c.faculty || 'Professor'}</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-lg font-bold text-${statusColor}-400">${p}%</p>
+                  <p class="text-xs text-slate-400">${c.present_count || 0}/${c.total_classes || 0} classes</p>
+                </div>
+              </div>
+            `;
+            courseAttendanceList.innerHTML += courseHtml;
+          });
+        }
+        
+        // Update monthly attendance table
+        if (monthly && monthly.length > 0) {
+          const monthlyBody = document.getElementById('monthlyAttendanceBody');
+          if (monthlyBody) {
+            monthlyBody.innerHTML = '';
+            monthly.forEach(month => {
+              const statusColor = month.percentage >= 80 ? 'green' : month.percentage >= 60 ? 'yellow' : 'red';
+              const row = `
+                <tr>
+                  <td class="border border-slate-700 px-4 py-2">${month.month}</td>
+                  <td class="border border-slate-700 px-4 py-2">${month.present}</td>
+                  <td class="border border-slate-700 px-4 py-2">${month.total}</td>
+                  <td class="border border-slate-700 px-4 py-2">
+                    <span class="text-${statusColor}-400">${month.percentage}%</span>
+                  </td>
+                </tr>
+              `;
+              monthlyBody.innerHTML += row;
+            });
+          }
+        }
+      }
+
+      // Update courses information
+      function studentUpdateCourses(courses) {
+        if (courses && courses.length > 0) {
+          const coursesList = document.getElementById('coursesList');
+          if (coursesList) {
+            coursesList.innerHTML = '';
+            courses.forEach(course => {
+              const courseHtml = '<div class="glass p-4 rounded-lg"><div class="flex justify-between items-start"><div class="flex-1"><h4 class="font-semibold text-lg">' + course.code + ' - ' + course.name + '</h4><p class="text-slate-400 mb-2">Prof. ' + course.faculty + ' | ' + course.credits + ' Credits</p><div class="flex items-center gap-4 text-sm"><span class="px-2 py-1 bg-blue-500/20 text-blue-400 rounded">' + (course.type || 'Core') + '</span><span class="px-2 py-1 bg-green-500/20 text-green-400 rounded">' + (course.schedule || 'Lecture + Lab') + '</span><span>' + (course.timings || 'Mon/Wed/Fri 10:00-11:00 AM') + '</span></div></div><div class="text-right"><p class="text-2xl font-bold text-' + (course.grade && course.grade.startsWith('A') ? 'green' : course.grade && course.grade.startsWith('B') ? 'yellow' : 'blue') + '-400">' + (course.grade || 'N/A') + '</p><p class="text-xs text-slate-400">Current Grade</p></div></div></div>';
+              coursesList.innerHTML += courseHtml;
+            });
+          }
+        }
+      }
+
+      // Update timetable information
+      function studentUpdateTimetable(timetable) {
+        if (timetable && timetable.length > 0) {
+          // Update timetable with real data
+          console.log('Timetable data available:', timetable);
+        }
+      }
+
+      // Update placements information
+      function studentUpdatePlacements(placements) {
+        if (placements && placements.length > 0) {
+          const placementsList = document.getElementById('placementsList');
+          if (placementsList) {
+            placementsList.innerHTML = '';
+            placements.forEach(placement => {
+              const placementHtml = '<div class="glass p-4 rounded-lg border-l-4 border-blue-500"><div class="flex justify-between items-start"><div class="flex-1"><h4 class="font-semibold text-lg">' + placement.company + '</h4><p class="text-slate-400 mb-2">' + placement.role + ' | ' + placement.package + '</p><div class="flex items-center gap-4 text-sm"><span class="px-2 py-1 bg-green-500/20 text-green-400 rounded">On-Campus</span><span>Deadline: ' + placement.deadline + '</span></div></div><button class="btn-primary" onclick="studentApplyForPlacement(\'' + placement.company + '\')">Apply Now</button></div></div>';
+              placementsList.innerHTML += placementHtml;
+            });
+          }
+        }
+      }
+
+      // Placement application function
+      function studentApplyForPlacement(company) {
+        console.log('Applying for placement at:', company);
+        if (window.toastManager) {
+          window.toastManager.success('Application submitted for ' + company + '!');
+        }
+      }
+
+      // Feedback functions
+      function studentSetRating(rating) {
+        document.getElementById('feedbackRating').value = rating;
+        const buttons = document.querySelectorAll('.rating-btn');
+        buttons.forEach((btn, index) => {
+          if (index < rating) {
+            btn.classList.add('bg-yellow-500', 'text-yellow-400');
+            btn.classList.remove('bg-slate-700');
+          } else {
+            btn.classList.remove('bg-yellow-500', 'text-yellow-400');
+            btn.classList.add('bg-slate-700');
+          }
+        });
+      }
+
+      function studentSubmitFeedback(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        
+        const feedbackData = {
+          type: document.getElementById('feedbackType').value,
+          priority: document.getElementById('feedbackPriority').value,
+          subject: document.getElementById('feedbackSubject').value,
+          message: document.getElementById('feedbackMessage').value,
+          rating: document.getElementById('feedbackRating').value
+        };
+        
+        console.log('Submitting feedback:', feedbackData);
+        
+        if (window.toastManager) {
+          window.toastManager.success('Feedback submitted successfully!');
+        }
+        
+        event.target.reset();
+        document.getElementById('feedbackRating').value = '0';
+        const buttons = document.querySelectorAll('.rating-btn');
+        buttons.forEach(btn => {
+          btn.classList.remove('bg-yellow-500', 'text-yellow-400');
+          btn.classList.add('bg-slate-700');
+        });
+        
+        return false;
+      }
+
+      // Grievance functions
+      function studentSubmitGrievance(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        
+        const grievanceData = {
+          category: document.getElementById('grievanceCategory').value,
+          urgency: document.getElementById('grievanceUrgency').value,
+          title: document.getElementById('grievanceTitle').value,
+          description: document.getElementById('grievanceDescription').value,
+          resolution: document.getElementById('grievanceResolution').value,
+          anonymous: document.getElementById('grievanceAnonymous').checked
+        };
+        
+        console.log('Submitting grievance:', grievanceData);
+        
+        if (window.toastManager) {
+          window.toastManager.success('Grievance submitted successfully! Your ticket ID is GRV2024' + Math.floor(Math.random() * 10000));
+        }
+        
+        event.target.reset();
+        return false;
+      }
+
+      // Quick Attendance Submission
+      function studentSubmitAttendanceCode() {
+        const codeInput = document.getElementById('quickAttendanceCode');
+        const code = codeInput.value ? codeInput.value.trim().toUpperCase() : '';
+        
+        if (!code) {
+          if (window.toastManager) window.toastManager.error('Please enter an attendance code');
+          return;
+        }
+        
+        if (code.length !== 8) {
+          if (window.toastManager) window.toastManager.error('Attendance code must be exactly 8 characters');
+          return;
+        }
+        
+        // In a real app, this would be sent to the backend
+        console.log('Marking attendance with code:', code);
+        
+        if (window.toastManager) {
+          window.toastManager.success('Attendance marked successfully for your current class!');
+          // Smoothly clear the input
+          setTimeout(() => {
+            codeInput.value = '';
+          }, 1000);
+        }
+        
+        // Update dashboard UI (simulate)
+        const attendanceElement = document.querySelector('.text-green-400.text-3xl');
+        if (attendanceElement) {
+          let currentVal = parseInt(attendanceElement.textContent);
+          if (!isNaN(currentVal) && currentVal < 100) {
+            attendanceElement.textContent = (currentVal + 1) + '%';
+          }
+        }
+      }
+
+      // Update results information
+      function studentUpdateResults(results) {
+        // Calculate CGPA from results if available
+        if (results && results.length > 0) {
+          const totalPoints = results.reduce((sum, result) => sum + (result.points || 0), 0);
+          const totalCredits = results.reduce((sum, result) => sum + (result.credits || 0), 0);
+          const cgpa = totalCredits > 0 ? (totalPoints / totalCredits).toFixed(1) : 0;
+          
+          const cgpaElement = document.querySelector('.text-blue-400.text-3xl');
+          if (cgpaElement) {
+            cgpaElement.textContent = cgpa;
+          }
+        }
+      }
+
+      // Update fees information
+      function studentUpdateFees(fees) {
+        const feesElement = document.querySelector('.text-yellow-400.text-3xl');
+        if (feesElement && fees.pending) {
+          feesElement.textContent = `₹${fees.pending.toLocaleString()}`;
+        }
+      }
+
+      // Update announcements
+      function studentUpdateAnnouncements(announcements) {
+        const recentActivitySection = document.querySelector('.space-y-3');
+        if (recentActivitySection && announcements && announcements.length > 0) {
+          // Clear existing content
+          recentActivitySection.innerHTML = '';
+          
+          // Add announcements
+          announcements.slice(0, 3).forEach(announcement => {
+            const activityHtml = `
+              <div class="flex justify-between items-center p-3 border border-slate-700 rounded">
+                <div>
+                  <p class="font-semibold">${announcement.title}</p>
+                  <p class="text-sm text-slate-400">${announcement.message}</p>
+                </div>
+                <span class="text-xs text-slate-400">${new Date(announcement.date).toLocaleDateString()}</span>
+              </div>
+            `;
+          recentActivitySection.innerHTML += activityHtml;
+        });
+      }
+    }
+
+      const studentCalendarState = { monthOffset: 0, events: [] };
+      const studentFileState = { files: [] };
+
+      function studentInitPhase2Features() {
+        studentApplyTheme();
+        studentInitCalendar();
+        studentInitFileCenter();
+      }
+
+      function studentApplyTheme() {
+        const savedTheme = localStorage.getItem('theme');
+        const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        const theme = savedTheme || (prefersLight ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+        studentUpdateThemeToggle(theme);
+      }
+
+      function studentUpdateThemeToggle(theme) {
+        const toggle = document.getElementById('studentThemeToggle');
+        if (toggle) {
+          toggle.innerHTML = theme === 'dark' ? '☀️' : '🌙';
+        }
+      }
+
+      function studentToggleTheme() {
+        const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+        const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', nextTheme);
+        localStorage.setItem('theme', nextTheme);
+        studentUpdateThemeToggle(nextTheme);
+        if (window.toastManager) {
+          window.toastManager.info('Theme set to ' + nextTheme);
+        }
+      }
+
+      function studentInitCalendar() {
+        const stored = localStorage.getItem('student_calendar_events');
+        const fallbackEvents = (window.demoData && window.demoData.student && window.demoData.student.calendar) ? window.demoData.student.calendar : [];
+        if (stored) {
+          studentCalendarState.events = JSON.parse(stored) || [];
+        } else {
+          studentCalendarState.events = fallbackEvents.slice();
+          localStorage.setItem('student_calendar_events', JSON.stringify(studentCalendarState.events));
+        }
+
+        if (window.dataFetcher) {
+          window.dataFetcher.fetchWithFallback('/student/calendar', fallbackEvents)
+            .then((events) => {
+              if (!stored && Array.isArray(events)) {
+                studentCalendarState.events = events;
+                localStorage.setItem('student_calendar_events', JSON.stringify(events));
+              }
+              studentRenderCalendar();
+              studentRenderCalendarEvents();
+            })
+            .catch(() => {
+              studentRenderCalendar();
+              studentRenderCalendarEvents();
+            });
+        } else {
+          studentRenderCalendar();
+          studentRenderCalendarEvents();
+        }
+      }
+
+      function studentShiftCalendar(delta) {
+        studentCalendarState.monthOffset += delta;
+        studentRenderCalendar();
+      }
+
+      function studentResetCalendar() {
+        studentCalendarState.monthOffset = 0;
+        studentRenderCalendar();
+      }
+
+      function studentRenderCalendar() {
+        const grid = document.getElementById('studentCalendarGrid');
+        const subtitle = document.getElementById('studentCalendarSubtitle');
+        if (!grid || !subtitle) return;
+
+        const today = new Date();
+        const viewDate = new Date(today.getFullYear(), today.getMonth() + studentCalendarState.monthOffset, 1);
+        const year = viewDate.getFullYear();
+        const month = viewDate.getMonth();
+        subtitle.textContent = viewDate.toLocaleString('default', { month: 'long', year: 'numeric' });
+
+        const eventMap = studentBuildEventMap(studentCalendarState.events);
+        const dayLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        const firstDay = new Date(year, month, 1).getDay();
+        const leading = (firstDay + 6) % 7;
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        grid.innerHTML = '';
+        dayLabels.forEach((label) => {
+          const cell = document.createElement('div');
+          cell.className = 'calendar-cell header';
+          cell.textContent = label;
+          grid.appendChild(cell);
+        });
+
+        for (let i = 0; i < leading; i += 1) {
+          const cell = document.createElement('div');
+          cell.className = 'calendar-cell';
+          cell.textContent = '';
+          grid.appendChild(cell);
+        }
+
+        for (let day = 1; day <= daysInMonth; day += 1) {
+          const cell = document.createElement('div');
+          cell.className = 'calendar-cell';
+          const dateKey = studentFormatDateKey(year, month + 1, day);
+          if (eventMap[dateKey]) {
+            cell.classList.add('has-class');
+            cell.title = eventMap[dateKey].map(item => item.title).join(', ');
+          }
+          if (dateKey === studentFormatDateKey(today.getFullYear(), today.getMonth() + 1, today.getDate())) {
+            cell.classList.add('today');
+          }
+          cell.textContent = day.toString();
+          grid.appendChild(cell);
+        }
+      }
+
+      function studentRenderCalendarEvents() {
+        const list = document.getElementById('studentCalendarEvents');
+        if (!list) return;
+        const events = studentCalendarState.events.slice().sort(studentSortEvents);
+        if (events.length === 0) {
+          list.innerHTML = '<div class="empty-state"><div class="empty-icon">C</div><div><p class="font-semibold">No events yet</p><p class="text-sm text-slate-400">Add your first event on the right.</p></div></div>';
+          return;
+        }
+        list.innerHTML = '';
+        events.slice(0, 8).forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3 border border-slate-700 rounded';
+          row.innerHTML = `
+            <p class="font-semibold">${item.title}</p>
+            <p class="text-sm text-slate-400">${studentFormatEventLine(item)}</p>
+            <p class="text-xs text-slate-400">${item.type || 'Event'}</p>
+          `;
+          list.appendChild(row);
+        });
+      }
+
+      function studentAddCalendarEvent(event) {
+        event.preventDefault();
+        const title = document.getElementById('studentEventTitle').value.trim();
+        const date = document.getElementById('studentEventDate').value;
+        const time = document.getElementById('studentEventTime').value;
+        const location = document.getElementById('studentEventLocation').value.trim();
+        const type = document.getElementById('studentEventType').value;
+
+        if (!title || !date) return;
+
+        const newEvent = {
+          id: 'stu-cal-' + Date.now(),
+          title,
+          date,
+          time,
+          location,
+          type
+        };
+
+        studentCalendarState.events.unshift(newEvent);
+        localStorage.setItem('student_calendar_events', JSON.stringify(studentCalendarState.events));
+        studentRenderCalendar();
+        studentRenderCalendarEvents();
+        event.target.reset();
+        if (window.toastManager) {
+          window.toastManager.success('Event added to calendar.');
+        }
+      }
+
+      function studentBuildEventMap(events) {
+        return events.reduce((map, item) => {
+          if (!item.date) return map;
+          if (!map[item.date]) {
+            map[item.date] = [];
+          }
+          map[item.date].push(item);
+          return map;
+        }, {});
+      }
+
+      function studentFormatDateKey(year, month, day) {
+        const mm = month < 10 ? '0' + month : '' + month;
+        const dd = day < 10 ? '0' + day : '' + day;
+        return year + '-' + mm + '-' + dd;
+      }
+
+      function studentSortEvents(a, b) {
+        const dateA = new Date(a.date + 'T' + (a.time || '00:00'));
+        const dateB = new Date(b.date + 'T' + (b.time || '00:00'));
+        return dateA - dateB;
+      }
+
+      function studentFormatEventLine(item) {
+        const pieces = [];
+        if (item.date) pieces.push(item.date);
+        if (item.time) pieces.push(item.time);
+        if (item.location) pieces.push(item.location);
+        return pieces.join(' | ');
+      }
+
+      function studentInitFileCenter() {
+        const stored = localStorage.getItem('student_files');
+        const fallbackFiles = (window.demoData && window.demoData.student && window.demoData.student.files) ? window.demoData.student.files : [];
+        if (stored) {
+          studentFileState.files = JSON.parse(stored) || [];
+        } else {
+          studentFileState.files = fallbackFiles.slice();
+          localStorage.setItem('student_files', JSON.stringify(studentFileState.files));
+        }
+
+        if (window.dataFetcher) {
+          window.dataFetcher.fetchWithFallback('/student/files', fallbackFiles)
+            .then((files) => {
+              if (!stored && Array.isArray(files)) {
+                studentFileState.files = files;
+                localStorage.setItem('student_files', JSON.stringify(files));
+              }
+              studentApplyFileFilters();
+            })
+            .catch(() => studentApplyFileFilters());
+        } else {
+          studentApplyFileFilters();
+        }
+      }
+
+      function studentApplyFileFilters() {
+        const query = (document.getElementById('studentFileSearch') || {}).value || '';
+        const category = (document.getElementById('studentFileCategoryFilter') || {}).value || 'all';
+        const filtered = studentFileState.files.filter((file) => {
+          const matchesQuery = !query || (file.name || '').toLowerCase().includes(query.toLowerCase());
+          const matchesCategory = category === 'all' || file.category === category;
+          return matchesQuery && matchesCategory;
+        });
+        studentRenderFiles(filtered);
+      }
+
+      function studentRenderFiles(files) {
+        const list = document.getElementById('studentFileList');
+        if (!list) return;
+        if (!files || files.length === 0) {
+          list.innerHTML = '<div class="empty-state"><div class="empty-icon">F</div><div><p class="font-semibold">No files found</p><p class="text-sm text-slate-400">Upload a file or change filters.</p></div></div>';
+          return;
+        }
+
+        list.innerHTML = '';
+        files.forEach((file) => {
+          const card = document.createElement('div');
+          card.className = 'file-card';
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-3 flex-wrap">
+              <div>
+                <p class="font-semibold">${file.name}</p>
+                <div class="file-tags">
+                  <span class="file-tag">${file.category || 'File'}</span>
+                  <span class="file-tag">${file.access || 'Private'}</span>
+                </div>
+              </div>
+              <span class="text-xs text-slate-400">${file.date || ''}</span>
+            </div>
+            <div class="file-meta">
+              <span>Size: ${studentFormatFileSize(file.size || 0)}</span>
+              <span>Uploaded by: ${file.uploaded_by || 'System'}</span>
+            </div>
+            <div class="file-actions">
+              <button class="btn-secondary" type="button" onclick="studentDownloadFile('${file.id}')">Download</button>
+              <button class="btn-secondary" type="button" onclick="studentShareFile('${file.id}')">Share</button>
+            </div>
+          `;
+          list.appendChild(card);
+        });
+      }
+
+      function studentUploadFile(event) {
+        event.preventDefault();
+        const fileInput = document.getElementById('studentFileInput');
+        const fileTitle = document.getElementById('studentFileTitle').value.trim();
+        const category = document.getElementById('studentFileCategory').value;
+        const access = document.getElementById('studentFileAccess').value;
+        if (!fileInput || !fileInput.files || fileInput.files.length === 0) {
+          if (window.toastManager) {
+            window.toastManager.error('Please choose a file to upload.');
+          }
+          return;
+        }
+        const file = fileInput.files[0];
+        const newFile = {
+          id: 'stu-file-' + Date.now(),
+          name: fileTitle || file.name,
+          category,
+          size: file.size,
+          uploaded_by: 'You',
+          date: new Date().toISOString().slice(0, 10),
+          access
+        };
+        studentFileState.files.unshift(newFile);
+        localStorage.setItem('student_files', JSON.stringify(studentFileState.files));
+        event.target.reset();
+        studentApplyFileFilters();
+        if (window.toastManager) {
+          window.toastManager.success('File uploaded to File Center.');
+        }
+      }
+
+      function studentDownloadFile(fileId) {
+        const file = studentFileState.files.find(item => item.id === fileId);
+        if (window.toastManager && file) {
+          window.toastManager.info('Preparing download for ' + file.name);
+        }
+      }
+
+      function studentShareFile(fileId) {
+        const file = studentFileState.files.find(item => item.id === fileId);
+        if (window.toastManager && file) {
+          window.toastManager.info('Share link generated for ' + file.name);
+        }
+      }
+
+      function studentFormatFileSize(bytes) {
+        if (!bytes) return '0 KB';
+        const sizeUnits = ['B', 'KB', 'MB', 'GB'];
+        const index = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), sizeUnits.length - 1);
+        const value = (bytes / Math.pow(1024, index)).toFixed(index === 0 ? 0 : 1);
+        return value + ' ' + sizeUnits[index];
+      }
+
+      // Student navigation functions
+      function studentShowSection(sectionName) {
+        console.log('Student navigating to:', sectionName);
+        
+        // Hide all sections
+        const sections = document.querySelectorAll('section[id$="-section"]');
+        sections.forEach(section => {
+          section.classList.add('hidden');
+        });
+        
+        // Show selected section
+        const targetSection = document.getElementById(`${sectionName}-section`);
+        if (targetSection) {
+          targetSection.classList.remove('hidden');
+        }
+        
+        // Update active nav
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+        });
+
+        const activeLink = document.querySelector(`nav a[onclick="studentShowSection('${sectionName}')"]`);
+        if (activeLink) {
+          activeLink.classList.add('active');
+        }
+        
+        if (window.toastManager) {
+          window.toastManager.info(`Navigated to ${sectionName}`);
+        }
+      }
+
+      function studentShowQRScanner() {
+        window.location.href = 'student-qr-scan.html';
+      }
+
+      // Student action functions
+      function studentDownloadAdmitCard() {
+        if (window.downloadAdmitCard) {
+          window.downloadAdmitCard();
+        }
+      }
+
+      function studentDownloadFeeReceipt() {
+        if (window.downloadFeeReceipt) {
+          window.downloadFeeReceipt();
+        }
+      }
+
+      function studentDownloadGradeReport() {
+        if (window.downloadGradeReport) {
+          window.downloadGradeReport();
+        }
+      }
+
+      // Student UI functions
+      function studentToggleSidebar() {
+        const sidebar = document.querySelector('.sidebar');
+        sidebar.classList.toggle('collapsed');
+      }
+
+      function studentShowNotifications() {
+        if (window.toastManager) {
+          window.toastManager.info('You have 3 new notifications');
+        }
+      }
+
+      function studentToggleProfileMenu() {
+        const menu = document.getElementById('studentProfileMenu');
+        menu.classList.toggle('show');
+      }
+
+      function studentLogout() {
+        localStorage.removeItem('user_info');
+        localStorage.removeItem('token');
+        localStorage.removeItem('refresh_token');
+        window.location.href = 'login.html';
+      }
+
+      // Close dropdowns when clicking outside
+      document.addEventListener('click', function(event) {
+        const profileMenu = document.getElementById('studentProfileMenu');
+        const profile = document.querySelector('.profile');
+        
+        if (!profile.contains(event.target)) {
+          profileMenu.classList.remove('show');
+        }
+      });
+    </script>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/theme-manager.js"></script>
+    <script src="js/calendar-system.js"></script>
+    <script src="js/file-system.js"></script>
+    <script src="js/pwa.js"></script>
+  </body>
+</html>
+

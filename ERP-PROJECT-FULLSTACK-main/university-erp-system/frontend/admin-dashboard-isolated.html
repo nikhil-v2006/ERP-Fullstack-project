@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | Stanford ERP</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#dc2626" />
+    <link rel="apple-touch-icon" href="icons/icon.svg" />
+    <link rel="stylesheet" href="css/chat.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar glass">
+        <button class="collapse-btn" type="button" onclick="adminToggleSidebar()">Menu</button>
+        <!-- Stanford University Logo -->
+        <div class="flex flex-col items-center gap-3 mb-6">
+          <img src="img/logo.png" alt="University Logo" class="w-16 h-16 object-contain drop-shadow-md">
+          <h2 class="text-xl font-semibold text-center uppercase tracking-wider">Stanford University</h2>
+        </div>
+        <nav class="space-y-2">
+          <a href="#" class="active" onclick="adminShowSection('dashboard')"><i>🏠</i><span>Dashboard</span></a>
+          <a href="#" onclick="adminShowSection('fees-management')"><i>💳</i><span>Fees</span></a>
+          <a href="#" onclick="adminShowSection('question-upload')"><i>📝</i><span>Questions</span></a>
+          <a href="#" onclick="adminShowSection('results-management')"><i>📊</i><span>Results</span></a>
+          <a href="#" onclick="adminShowSection('attendance-management')"><i>📅</i><span>Attendance</span></a>
+          <a href="#" onclick="adminShowSection('calendar')"><i>🗓️</i><span>Calendar</span></a>
+          <a href="#" onclick="adminShowSection('files')"><i>📂</i><span>File Center</span></a>
+          <a href="#" onclick="adminShowSection('student-management')"><i>🎓</i><span>Students</span></a>
+          <a href="#" onclick="adminShowSection('faculty-management')"><i>👨‍🏫</i><span>Faculty</span></a>
+          <a href="#" onclick="adminShowSection('course-management')"><i>📚</i><span>Courses</span></a>
+          <a href="#" onclick="adminShowSection('reports')"><i>📈</i><span>Reports</span></a>
+          <a href="#" onclick="adminShowSection('settings')"><i>⚙️</i><span>Settings</span></a>
+        </nav>
+        <button class="btn-primary" onclick="adminLogout()"><span>Logout</span></button>
+      </aside>
+
+      <main>
+        <!-- Session Switcher -->
+        <div id="adminSessionSwitcher"></div>
+        
+        <div class="topbar">
+          <div>
+            <h1 class="text-2xl font-semibold">Welcome, <span id="adminName">Administrator</span></h1>
+            <p class="text-sm text-slate-300">System administration panel.</p>
+          </div>
+          <div class="flex items-center gap-4">
+          <button id="adminThemeToggle" class="icon-btn" type="button" aria-label="Theme toggle" onclick="adminToggleTheme()">DK</button>
+          <button onclick="window.open('help.html', '_blank')" class="p-2 text-slate-400 hover:text-white" title="Help & Documentation">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </button>
+          <button onclick="adminShowNotifications()" class="p-2 text-slate-400 hover:text-white relative" title="Notifications">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+            </svg>
+            <span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full"></span>
+          </button>
+          <div class="relative">
+            <button onclick="adminToggleProfileMenu()" class="flex items-center gap-2 text-slate-400 hover:text-white">
+              <img src="https://ui-avatars.com/api/?name=Admin&background=3b82f6&color=fff" alt="Admin" class="w-8 h-8 rounded-full">
+              <span>Admin</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div id="adminProfileMenu" class="absolute right-0 mt-2 w-48 glass rounded-lg shadow-lg hidden">
+              <a href="#" class="block px-4 py-2 text-sm hover:bg-slate-700">Profile</a>
+              <a href="#" class="block px-4 py-2 text-sm hover:bg-slate-700">Settings</a>
+              <hr class="border-slate-700">
+              <a href="#" onclick="adminLogout()" class="block px-4 py-2 text-sm hover:bg-slate-700">Logout</a>
+            </div>
+            <div class="badge">Admin Access</div>
+          </div>
+        </div>
+      </div>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="px-8 py-6">
+          <!-- Quick Actions -->
+          <div class="glass p-6 rounded-2xl mb-6" data-aos="fade-up">
+            <h2 class="text-xl font-semibold mb-4">Quick Actions</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <button class="btn-primary w-full text-sm" onclick="adminShowSection('fees-management')">💳 Fees</button>
+              <button class="btn-primary w-full text-sm" onclick="adminShowSection('question-upload')">📝 Questions</button>
+              <button class="btn-primary w-full text-sm" onclick="adminShowSection('results-management')">📊 Results</button>
+              <button class="btn-primary w-full text-sm" onclick="adminShowSection('attendance-management')">📅 Attendance</button>
+            </div>
+          </div>
+
+          <!-- System Overview -->
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+            <div class="glass p-6 rounded-lg text-center" data-aos="fade-up">
+              <h3 class="text-3xl font-bold text-blue-400">183</h3>
+              <p class="text-slate-400 mt-2">Total Students</p>
+            </div>
+            <div class="glass p-6 rounded-lg text-center" data-aos="fade-up" data-aos-delay="100">
+              <h3 class="text-3xl font-bold text-green-400">24</h3>
+              <p class="text-slate-400 mt-2">Total Faculty</p>
+            </div>
+            <div class="glass p-6 rounded-lg text-center" data-aos="fade-up" data-aos-delay="200">
+              <h3 class="text-3xl font-bold text-yellow-400">42</h3>
+              <p class="text-slate-400 mt-2">Active Courses</p>
+            </div>
+            <div class="glass p-6 rounded-lg text-center" data-aos="fade-up" data-aos-delay="300">
+              <h3 class="text-3xl font-bold text-purple-400">98%</h3>
+              <p class="text-slate-400 mt-2">System Health</p>
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="glass p-6 rounded-2xl" data-aos="fade-up" data-aos-delay="200">
+            <h2 class="text-xl font-semibold mb-4">📅 Recent Activity</h2>
+            <div class="space-y-3">
+              <div class="flex justify-between items-center p-3 border border-slate-700 rounded">
+                <div>
+                  <p class="font-semibold">New student registration</p>
+                  <p class="text-sm text-slate-400">Computer Science Department</p>
+                </div>
+                <span class="text-xs text-slate-400">2 hours ago</span>
+              </div>
+              <div class="flex justify-between items-center p-3 border border-slate-700 rounded">
+                <div>
+                  <p class="font-semibold">Fee payment processed</p>
+                  <p class="text-sm text-slate-400">Batch 2023 - 15 students</p>
+                </div>
+                <span class="text-xs text-slate-400">5 hours ago</span>
+              </div>
+              <div class="flex justify-between items-center p-3 border border-slate-700 rounded">
+                <div>
+                  <p class="font-semibold">Exam results published</p>
+                  <p class="text-sm text-slate-400">Mid-term Semester 6</p>
+                </div>
+                <span class="text-xs text-slate-400">1 day ago</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Other sections (hidden by default) -->
+        <section id="fees-management-section" class="px-8 py-6 hidden">
+          <div class="glass p-6 rounded-2xl">
+            <h2 class="text-xl font-semibold mb-4">💳 Fee Management</h2>
+            <div class="space-y-4">
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Tuition Fee</label>
+                  <input type="number" id="tuitionFee" class="input w-full" value="40000">
+                </div>
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Library Fee</label>
+                  <input type="number" id="libraryFee" class="input w-full" value="3000">
+                </div>
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Lab Fee</label>
+                  <input type="number" id="labFee" class="input w-full" value="2000">
+                </div>
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Hostel Fee</label>
+                  <input type="number" id="hostelFee" class="input w-full" value="15000">
+                </div>
+              </div>
+              <button class="btn-primary" onclick="adminUpdateFeeStructure()">Update Fee Structure</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="question-upload-section" class="px-8 py-6 hidden">
+          <div class="glass p-6 rounded-2xl">
+            <h2 class="text-xl font-semibold mb-4">📝 Question Upload</h2>
+            <form onsubmit="adminUploadQuestions(event)">
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Select Course</label>
+                  <select class="input w-full" required>
+                    <option value="">Select Course</option>
+                    <option value="CS201">CS201 - Data Structures</option>
+                    <option value="CS202">CS202 - Algorithms</option>
+                    <option value="CS203">CS203 - Databases</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Exam Type</label>
+                  <select class="input w-full" required>
+                    <option value="">Select Exam Type</option>
+                    <option value="midterm">Mid-term</option>
+                    <option value="final">Final</option>
+                    <option value="quiz">Quiz</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Question Paper</label>
+                  <input type="file" class="input w-full" accept=".pdf,.doc,.docx" required>
+                </div>
+                <button type="submit" class="btn-primary">Upload Questions</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="results-management-section" class="px-8 py-6 hidden">
+          <div class="glass p-6 rounded-2xl">
+            <h2 class="text-xl font-semibold mb-4">📊 Results Management</h2>
+            <form onsubmit="adminSubmitGrades(event)">
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Select Course</label>
+                  <select class="input w-full" required>
+                    <option value="">Select Course</option>
+                    <option value="CS201">CS201 - Data Structures</option>
+                    <option value="CS202">CS202 - Algorithms</option>
+                    <option value="CS203">CS203 - Databases</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Grade File</label>
+                  <input type="file" class="input w-full" accept=".xlsx,.csv" required>
+                </div>
+                <button type="submit" class="btn-primary">Submit Grades</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="attendance-management-section" class="px-8 py-6 hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="glass p-6 rounded-2xl">
+              <h2 class="text-xl font-semibold mb-4">📅 Attendance Upload</h2>
+              <form onsubmit="adminMarkAttendance(event)">
+                <div class="space-y-4">
+                  <div>
+                    <label class="block text-sm text-slate-300 mb-2">Select Course</label>
+                    <select class="input w-full" required>
+                      <option value="">Select Course</option>
+                      <option value="CS201">CS201 - Data Structures</option>
+                      <option value="CS202">CS202 - Algorithms</option>
+                      <option value="CS203">CS203 - Databases</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-sm text-slate-300 mb-2">Date</label>
+                    <input type="date" class="input w-full" required>
+                  </div>
+                  <div>
+                    <label class="block text-sm text-slate-300 mb-2">Attendance File</label>
+                    <input type="file" class="input w-full" accept=".xlsx,.csv" required>
+                  </div>
+                  <button type="submit" class="btn-primary w-full">Mark Attendance</button>
+                </div>
+              </form>
+            </div>
+            
+            <div class="glass p-6 rounded-2xl">
+              <h2 class="text-xl font-semibold mb-4">📱 Generate Attendance QR</h2>
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-sm text-slate-300 mb-2">Select Course</label>
+                  <select id="adminQrCourseSelect" class="input w-full">
+                    <option value="">Select Course</option>
+                    <option value="CS201">CS201 - Data Structures</option>
+                    <option value="CS202">CS202 - Algorithms</option>
+                    <option value="CS203">CS203 - Databases</option>
+                  </select>
+                </div>
+                <button class="btn-primary w-full" onclick="adminGenerateAttendanceQR()">Generate QR Code</button>
+                <div id="adminQrCodeContainer" class="hidden text-center mt-4">
+                  <div id="adminQrcode" class="inline-block p-4 bg-white rounded-lg mb-4"></div>
+                  <p class="text-2xl font-mono font-bold text-cyan-400" id="adminCurrentCode">--------</p>
+                  <button class="btn-secondary mt-4 w-full" onclick="adminStopAttendanceQR()">Stop Session</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="student-management-section" class="px-8 py-6 hidden">
+          <div class="glass p-6 rounded-2xl">
+            <h2 class="text-xl font-semibold mb-4">👥 Student Management</h2>
+            
+            <!-- Student Statistics -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+              <div class="glass p-4 rounded-lg text-center">
+                <h3 class="text-2xl font-bold text-blue-400" id="totalStudentsCount">183</h3>
+                <p class="text-slate-400">Total Students</p>
+              </div>
+              <div class="glass p-4 rounded-lg text-center">
+                <h3 class="text-2xl font-bold text-green-400" id="activeStudentsCount">176</h3>
+                <p class="text-slate-400">Active Students</p>
+              </div>
+              <div class="glass p-4 rounded-lg text-center">
+                <h3 class="text-2xl font-bold text-yellow-400" id="newStudentsCount">12</h3>
+                <p class="text-slate-400">New This Month</p>
+              </div>
+              <div class="glass p-4 rounded-lg text-center">
+                <h3 class="text-2xl font-bold text-purple-400" id="avgGPA">8.2</h3>
+                <p class="text-slate-400">Average GPA</p>
+              </div>
+            </div>
+
+            <!-- Search and Filters -->
+            <div class="flex flex-wrap gap-4 mb-6">
+              <div class="flex-1 min-w-[200px]">
+                <input type="text" id="studentSearchInput" placeholder="Search students by name, ERP ID, or email..." 
+                       class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white" 
+                       onkeyup="adminSearchStudents()">
+              </div>
+              <select id="departmentFilter" class="p-3 bg-slate-800 border border-slate-700 rounded-lg text-white" onchange="adminFilterStudents()">
+                <option value="">All Departments</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="Civil">Civil</option>
+              </select>
+              <select id="yearFilter" class="p-3 bg-slate-800 border border-slate-700 rounded-lg text-white" onchange="adminFilterStudents()">
+                <option value="">All Years</option>
+                <option value="1">1st Year</option>
+                <option value="2">2nd Year</option>
+                <option value="3">3rd Year</option>
+                <option value="4">4th Year</option>
+              </select>
+              <button class="btn-primary" onclick="adminAddNewStudent()">+ Add Student</button>
+            </div>
+
+            <!-- Students Table -->
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse border border-slate-700">
+                <thead>
+                  <tr class="bg-slate-800">
+                    <th class="border border-slate-700 px-4 py-3 text-left">ERP ID</th>
+                    <th class="border border-slate-700 px-4 py-3 text-left">Name</th>
+                    <th class="border border-slate-700 px-4 py-3 text-left">Email</th>
+                    <th class="border border-slate-700 px-4 py-3 text-left">Department</th>
+                    <th class="border border-slate-700 px-4 py-3 text-left">Year</th>
+                    <th class="border border-slate-700 px-4 py-3 text-left">GPA</th>
+                    <th class="border border-slate-700 px-4 py-3 text-left">Status</th>
+                    <th class="border border-slate-700 px-4 py-3 text-center">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="studentsTableBody">
+                  <!-- Students will be loaded here from database -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex justify-between items-center mt-4">
+              <div class="text-sm text-slate-400">
+                Showing <span id="showingFrom">1</span> to <span id="showingTo">10</span> of <span id="totalRecords">183</span> students
+              </div>
+              <div class="flex gap-2">
+                <button class="px-3 py-1 bg-slate-700 rounded hover:bg-slate-600" onclick="adminPreviousPage()">Previous</button>
+                <button class="px-3 py-1 bg-slate-700 rounded hover:bg-slate-600" onclick="adminNextPage()">Next</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="faculty-management-section" class="px-8 py-6 hidden">
+          <div class="glass p-6 rounded-2xl">
+            <h2 class="text-xl font-semibold mb-4">👨‍🏫 Faculty Management</h2>
+            
+            <!-- Faculty Statistics -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+              <div class="glass p-4 rounded-lg text-center">
+                <h3 class="text-2xl font-bold text-blue-400" id="totalFacultyCount">24</h3>
+                <p class="text-slate-400">Total Faculty</p>
+              </div>
+              <div class="glass p-4 rounded-lg text-center">
+                <h3 class="text-2xl font-bold text-green-400" id="activeFacultyCount">22</h3>
+                <p class="text-slate-400">Active Faculty</p>
+              </div>
+              <div class="glass p-4 rounded-lg text-center">
+                <h3 class="text-2xl font-bold text-yellow-400" id="professorsCount">8</h3>
+                <p class="text-slate-400">Professors</p>
+              </div>
+              <div class="glass p-4 rounded-lg text-center">
+                <h3 class="text-2xl font-bold text-purple-400" id="avgExperience">12</h3>
+                <p class="text-slate-400">Avg. Experience (Years)</p>
+              </div>
+            </div>
+
+            <!-- Search and Filters -->
+            <div class="flex flex-wrap gap-4 mb-6">
+              <div class="flex-1 min-w-[200px]">
+                <input type="text" id="facultySearchInput" placeholder="Search faculty by name, ERP ID, or email..." 
+                       class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white" 
+                       onkeyup="adminSearchFaculty()">
+              </div>
+              <select id="facultyDepartmentFilter" class="p-3 bg-slate-800 border border-slate-700 rounded-lg text-white" onchange="adminFilterFaculty()">
+                <option value="">All Departments</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="Civil">Civil</option>
+              </select>
+              <select id="designationFilter" class="p-3 bg-slate-800 border border-slate-700 rounded-lg text-white" onchange="adminFilterFaculty()">
+                <option value="">All Designations</option>
+                <option value="Professor">Professor</option>
+                <option value="Associate Professor">Associate Professor</option>
+                <option value="Assistant Professor">Assistant Professor</option>
+                <option value="Lecturer">Lecturer</option>
+              </select>
+              <button class="btn-primary" onclick="adminAddNewFaculty()">+ Add Faculty</button>
+            </div>
+
+            <!-- Faculty Table -->
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse border border-slate-700">
+                <thead>
+                  <tr class="bg-slate-800">
+                    <th class="border border-slate-700 px-4 py-3 text-left">ERP ID</th>
+                    <th class="border border-slate-700 px-4 py-3 text-left">Name</th>
+                    <th class="border border-slate-700 px-4 py-3 text-left">Email</th>
+                    <th class="border border-slate-700 px-4 py-3 text-left">Department</th>
+                    <th class="border border-slate-700 px-4 py-3 text-left">Designation</th>
+                    <th class="border border-slate-700 px-4 py-3 text-left">Experience</th>
+                    <th class="border border-slate-700 px-4 py-3 text-left">Status</th>
+                    <th class="border border-slate-700 px-4 py-3 text-center">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="facultyTableBody">
+                  <!-- Faculty will be loaded here from database -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="course-management-section" class="px-8 py-6 hidden">
+          <div class="glass p-6 rounded-2xl">
+            <h2 class="text-xl font-semibold mb-4">📚 Course Management</h2>
+            
+            <!-- Course Statistics -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+              <div class="glass p-4 rounded-lg text-center">
+                <h3 class="text-2xl font-bold text-blue-400" id="totalCoursesCount">42</h3>
+                <p class="text-slate-400">Total Courses</p>
+              </div>
+              <div class="glass p-4 rounded-lg text-center">
+                <h3 class="text-2xl font-bold text-green-400" id="activeCoursesCount">38</h3>
+                <p class="text-slate-400">Active Courses</p>
+              </div>
+              <div class="glass p-4 rounded-lg text-center">
+                <h3 class="text-2xl font-bold text-yellow-400" id="coreCoursesCount">24</h3>
+                <p class="text-slate-400">Core Courses</p>
+              </div>
+              <div class="glass p-4 rounded-lg text-center">
+                <h3 class="text-2xl font-bold text-purple-400" id="electiveCoursesCount">18</h3>
+                <p class="text-slate-400">Elective Courses</p>
+              </div>
+            </div>
+
+            <!-- Search and Filters -->
+            <div class="flex flex-wrap gap-4 mb-6">
+              <div class="flex-1 min-w-[200px]">
+                <input type="text" id="courseSearchInput" placeholder="Search courses by code, name, or faculty..." 
+                       class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white" 
+                       onkeyup="adminSearchCourses()">
+              </div>
+              <select id="courseDepartmentFilter" class="p-3 bg-slate-800 border border-slate-700 rounded-lg text-white" onchange="adminFilterCourses()">
+                <option value="">All Departments</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="Civil">Civil</option>
+              </select>
+              <select id="courseTypeFilter" class="p-3 bg-slate-800 border border-slate-700 rounded-lg text-white" onchange="adminFilterCourses()">
+                <option value="">All Types</option>
+                <option value="Core">Core</option>
+                <option value="Elective">Elective</option>
+                <option value="Lab">Lab</option>
+              </select>
+              <button class="btn-primary" onclick="adminAddNewCourse()">+ Add Course</button>
+            </div>
+
+            <!-- Courses Table -->
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse border border-slate-700">
+                <thead>
+                  <tr class="bg-slate-800">
+                    <th class="border border-slate-700 px-4 py-3 text-left">Course Code</th>
+                    <th class="border border-slate-700 px-4 py-3 text-left">Course Name</th>
+                    <th class="border border-slate-700 px-4 py-3 text-left">Department</th>
+                    <th class="border border-slate-700 px-4 py-3 text-left">Faculty</th>
+                    <th class="border border-slate-700 px-4 py-3 text-left">Credits</th>
+                    <th class="border border-slate-700 px-4 py-3 text-left">Type</th>
+                    <th class="border border-slate-700 px-4 py-3 text-left">Students</th>
+                    <th class="border border-slate-700 px-4 py-3 text-center">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="coursesTableBody">
+                  <!-- Courses will be loaded here from database -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="reports-section" class="px-8 py-6 hidden">
+          <div class="glass p-6 rounded-2xl">
+            <h2 class="text-xl font-semibold mb-4">📊 Reports & Analytics</h2>
+            
+            <!-- Report Controls -->
+            <div class="flex flex-wrap gap-4 mb-6">
+              <select id="reportType" class="p-3 bg-slate-800 border border-slate-700 rounded-lg text-white" onchange="adminGenerateReport()">
+                <option value="overview">System Overview</option>
+                <option value="students">Student Analytics</option>
+                <option value="faculty">Faculty Analytics</option>
+                <option value="courses">Course Analytics</option>
+                <option value="attendance">Attendance Report</option>
+                <option value="performance">Performance Report</option>
+              </select>
+              <select id="reportPeriod" class="p-3 bg-slate-800 border border-slate-700 rounded-lg text-white" onchange="adminGenerateReport()">
+                <option value="current">Current Semester</option>
+                <option value="last">Last Semester</option>
+                <option value="year">Academic Year</option>
+                <option value="custom">Custom Range</option>
+              </select>
+              <button class="btn-primary" onclick="adminExportReport()">📥 Export Report</button>
+              <button class="btn-secondary" onclick="adminPrintReport()">🖨️ Print Report</button>
+            </div>
+
+            <!-- Key Metrics Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+              <div class="glass p-4 rounded-lg text-center">
+                <h3 class="text-2xl font-bold text-blue-400" id="totalEnrollment">183</h3>
+                <p class="text-slate-400">Total Enrollment</p>
+              </div>
+              <div class="glass p-4 rounded-lg text-center">
+                <h3 class="text-2xl font-bold text-green-400" id="avgAttendance">85%</h3>
+                <p class="text-slate-400">Avg Attendance</p>
+              </div>
+              <div class="glass p-4 rounded-lg text-center">
+                <h3 class="text-2xl font-bold text-yellow-400" id="passRate">92%</h3>
+                <p class="text-slate-400">Pass Rate</p>
+              </div>
+              <div class="glass p-4 rounded-lg text-center">
+                <h3 class="text-2xl font-bold text-purple-400" id="satisfaction">4.2</h3>
+                <p class="text-slate-400">Satisfaction Score</p>
+              </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+              <!-- Enrollment Trends Chart -->
+              <div class="glass p-4 rounded-lg">
+                <h3 class="text-lg font-semibold mb-3">📈 Enrollment Trends</h3>
+                <canvas id="enrollmentChart" width="400" height="200"></canvas>
+              </div>
+              
+              <!-- Department Distribution Chart -->
+              <div class="glass p-4 rounded-lg">
+                <h3 class="text-lg font-semibold mb-3">🎯 Department Distribution</h3>
+                <canvas id="departmentChart" width="400" height="200"></canvas>
+              </div>
+              
+              <!-- Performance Trends Chart -->
+              <div class="glass p-4 rounded-lg">
+                <h3 class="text-lg font-semibold mb-3">📊 Performance Trends</h3>
+                <canvas id="performanceChart" width="400" height="200"></canvas>
+              </div>
+              
+              <!-- Attendance Overview Chart -->
+              <div class="glass p-4 rounded-lg">
+                <h3 class="text-lg font-semibold mb-3">📅 Attendance Overview</h3>
+                <canvas id="attendanceChart" width="400" height="200"></canvas>
+              </div>
+            </div>
+
+            <!-- Detailed Reports Table -->
+            <div class="glass p-4 rounded-lg">
+              <h3 class="text-lg font-semibold mb-3">📋 Detailed Analytics</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full border-collapse border border-slate-700">
+                  <thead>
+                    <tr class="bg-slate-800">
+                      <th class="border border-slate-700 px-4 py-3 text-left">Metric</th>
+                      <th class="border border-slate-700 px-4 py-3 text-left">Current</th>
+                      <th class="border border-slate-700 px-4 py-3 text-left">Previous</th>
+                      <th class="border border-slate-700 px-4 py-3 text-left">Change</th>
+                      <th class="border border-slate-700 px-4 py-3 text-left">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="analyticsTableBody">
+                    <tr>
+                      <td class="border border-slate-700 px-4 py-3">Total Students</td>
+                      <td class="border border-slate-700 px-4 py-3">183</td>
+                      <td class="border border-slate-700 px-4 py-3">175</td>
+                      <td class="border border-slate-700 px-4 py-3 text-green-400">+4.6%</td>
+                      <td class="border border-slate-700 px-4 py-3"><span class="px-2 py-1 bg-green-500/20 text-green-400 rounded text-sm">↑ Growing</span></td>
+                    </tr>
+                    <tr>
+                      <td class="border border-slate-700 px-4 py-3">Average GPA</td>
+                      <td class="border border-slate-700 px-4 py-3">8.2</td>
+                      <td class="border border-slate-700 px-4 py-3">7.9</td>
+                      <td class="border border-slate-700 px-4 py-3 text-green-400">+3.8%</td>
+                      <td class="border border-slate-700 px-4 py-3"><span class="px-2 py-1 bg-green-500/20 text-green-400 rounded text-sm">↑ Improving</span></td>
+                    </tr>
+                    <tr>
+                      <td class="border border-slate-700 px-4 py-3">Attendance Rate</td>
+                      <td class="border border-slate-700 px-4 py-3">85%</td>
+                      <td class="border border-slate-700 px-4 py-3">82%</td>
+                      <td class="border border-slate-700 px-4 py-3 text-green-400">+3.7%</td>
+                      <td class="border border-slate-700 px-4 py-3"><span class="px-2 py-1 bg-green-500/20 text-green-400 rounded text-sm">↑ Good</span></td>
+                    </tr>
+                    <tr>
+                      <td class="border border-slate-700 px-4 py-3">Course Completion</td>
+                      <td class="border border-slate-700 px-4 py-3">92%</td>
+                      <td class="border border-slate-700 px-4 py-3">89%</td>
+                      <td class="border border-slate-700 px-4 py-3 text-green-400">+3.4%</td>
+                      <td class="border border-slate-700 px-4 py-3"><span class="px-2 py-1 bg-green-500/20 text-green-400 rounded text-sm">↑ Excellent</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="settings-section" class="px-8 py-6 hidden">
+          <div class="glass p-6 rounded-2xl">
+            <h2 class="text-xl font-semibold mb-4">⚙️ System Settings</h2>
+            
+            <!-- Settings Tabs -->
+            <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-700">
+              <button class="px-4 py-2 text-white border-b-2 border-blue-500" onclick="adminShowSettingsTab('general')">General</button>
+              <button class="px-4 py-2 text-slate-400 hover:text-white" onclick="adminShowSettingsTab('academic')">Academic</button>
+              <button class="px-4 py-2 text-slate-400 hover:text-white" onclick="adminShowSettingsTab('notification')">Notifications</button>
+              <button class="px-4 py-2 text-slate-400 hover:text-white" onclick="adminShowSettingsTab('security')">Security</button>
+              <button class="px-4 py-2 text-slate-400 hover:text-white" onclick="adminShowSettingsTab('backup')">Backup</button>
+            </div>
+
+            <!-- General Settings Tab -->
+            <div id="generalSettings" class="settings-tab">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <h3 class="text-lg font-semibold mb-4">Institution Information</h3>
+                  <div class="space-y-4">
+                    <div>
+                      <label class="block text-sm font-medium mb-2">Institution Name</label>
+                      <input type="text" value="Stanford University" class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white">
+                    </div>
+                    <div>
+                      <label class="block text-sm font-medium mb-2">Institution Logo</label>
+                      <input type="file" id="adminLogoUpload" class="input w-full mt-2" accept="image/*" onchange="adminHandleLogoUpload(event)">
+                      <p class="text-xs text-slate-400 mt-1">Updates logo across all dashboard views.</p>
+                    </div>
+                    <div>
+                      <label class="block text-sm font-medium mb-2">Institution Code</label>
+                      <input type="text" value="STANFORD-ERP-001" class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white">
+                    </div>
+                    <div>
+                      <label class="block text-sm font-medium mb-2">Academic Year</label>
+                      <input type="text" value="2023-2024" class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white">
+                    </div>
+                    <div>
+                      <label class="block text-sm font-medium mb-2">Current Semester</label>
+                      <select class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white">
+                        <option value="fall">Fall Semester</option>
+                        <option value="spring" selected>Spring Semester</option>
+                        <option value="summer">Summer Semester</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                
+                <div>
+                  <h3 class="text-lg font-semibold mb-4">System Configuration</h3>
+                  <div class="space-y-4">
+                    <div>
+                      <label class="block text-sm font-medium mb-2">Time Zone</label>
+                      <select class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white">
+                        <option value="PST" selected>Pacific Time (PST)</option>
+                        <option value="EST">Eastern Time (EST)</option>
+                        <option value="IST">India Standard Time (IST)</option>
+                        <option value="GMT">Greenwich Mean Time (GMT)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-sm font-medium mb-2">Date Format</label>
+                      <select class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white">
+                        <option value="MM/DD/YYYY" selected>MM/DD/YYYY</option>
+                        <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                        <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-sm font-medium mb-2">Default Language</label>
+                      <select class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white">
+                        <option value="en" selected>English</option>
+                        <option value="es">Spanish</option>
+                        <option value="fr">French</option>
+                        <option value="de">German</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="flex items-center gap-2">
+                        <input type="checkbox" class="accent-blue-400" checked>
+                        <span class="text-sm">Enable Maintenance Mode</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Academic Settings Tab -->
+            <div id="academicSettings" class="settings-tab hidden">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <h3 class="text-lg font-semibold mb-4">Grading System</h3>
+                  <div class="space-y-4">
+                    <div>
+                      <label class="block text-sm font-medium mb-2">Grading Scale</label>
+                      <select class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white">
+                        <option value="4.0" selected>4.0 Scale</option>
+                        <option value="10.0">10.0 Scale</option>
+                        <option value="percentage">Percentage</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-sm font-medium mb-2">Minimum Passing Grade</label>
+                      <input type="number" value="2.0" step="0.1" class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white">
+                    </div>
+                    <div>
+                      <label class="block text-sm font-medium mb-2">Maximum Credits per Semester</label>
+                      <input type="number" value="21" class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white">
+                    </div>
+                  </div>
+                </div>
+                
+                <div>
+                  <h3 class="text-lg font-semibold mb-4">Attendance Policy</h3>
+                  <div class="space-y-4">
+                    <div>
+                      <label class="block text-sm font-medium mb-2">Minimum Attendance Requirement (%)</label>
+                      <input type="number" value="75" min="0" max="100" class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white">
+                    </div>
+                    <div>
+                      <label class="block text-sm font-medium mb-2">Grace Period (days)</label>
+                      <input type="number" value="3" min="0" class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white">
+                    </div>
+                    <div>
+                      <label class="flex items-center gap-2">
+                        <input type="checkbox" class="accent-blue-400" checked>
+                        <span class="text-sm">Send Attendance Warnings</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Notification Settings Tab -->
+            <div id="notificationSettings" class="settings-tab hidden">
+              <div class="space-y-6">
+                <div>
+                  <h3 class="text-lg font-semibold mb-4">Email Notifications</h3>
+                  <div class="space-y-3">
+                    <label class="flex items-center gap-2">
+                      <input type="checkbox" class="accent-blue-400" checked>
+                      <span class="text-sm">Student Registration Alerts</span>
+                    </label>
+                    <label class="flex items-center gap-2">
+                      <input type="checkbox" class="accent-blue-400" checked>
+                      <span class="text-sm">Fee Payment Reminders</span>
+                    </label>
+                    <label class="flex items-center gap-2">
+                      <input type="checkbox" class="accent-blue-400" checked>
+                      <span class="text-sm">Exam Schedule Notifications</span>
+                    </label>
+                    <label class="flex items-center gap-2">
+                      <input type="checkbox" class="accent-blue-400" checked>
+                      <span class="text-sm">Result Announcements</span>
+                    </label>
+                  </div>
+                </div>
+                
+                <div>
+                  <h3 class="text-lg font-semibold mb-4">SMS Notifications</h3>
+                  <div class="space-y-3">
+                    <label class="flex items-center gap-2">
+                      <input type="checkbox" class="accent-blue-400">
+                      <span class="text-sm">Emergency Alerts</span>
+                    </label>
+                    <label class="flex items-center gap-2">
+                      <input type="checkbox" class="accent-blue-400">
+                      <span class="text-sm">Attendance Warnings</span>
+                    </label>
+                    <label class="flex items-center gap-2">
+                      <input type="checkbox" class="accent-blue-400">
+                      <span class="text-sm">Exam Reminders</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Security Settings Tab -->
+            <div id="securitySettings" class="settings-tab hidden">
+              <div class="space-y-6">
+                <div>
+                  <h3 class="text-lg font-semibold mb-4">Password Policy</h3>
+                  <div class="space-y-4">
+                    <div>
+                      <label class="block text-sm font-medium mb-2">Minimum Password Length</label>
+                      <input type="number" value="8" min="6" class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white">
+                    </div>
+                    <div>
+                      <label class="flex items-center gap-2">
+                        <input type="checkbox" class="accent-blue-400" checked>
+                        <span class="text-sm">Require Uppercase Letters</span>
+                      </label>
+                    </div>
+                    <div>
+                      <label class="flex items-center gap-2">
+                        <input type="checkbox" class="accent-blue-400" checked>
+                        <span class="text-sm">Require Numbers</span>
+                      </label>
+                    </div>
+                    <div>
+                      <label class="flex items-center gap-2">
+                        <input type="checkbox" class="accent-blue-400" checked>
+                        <span class="text-sm">Require Special Characters</span>
+                      </label>
+                    </div>
+                    <div>
+                      <label class="block text-sm font-medium mb-2">Password Expiry (days)</label>
+                      <input type="number" value="90" min="30" class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white">
+                    </div>
+                  </div>
+                </div>
+                
+                <div>
+                  <h3 class="text-lg font-semibold mb-4">Session Management</h3>
+                  <div class="space-y-4">
+                    <div>
+                      <label class="block text-sm font-medium mb-2">Session Timeout (minutes)</label>
+                      <input type="number" value="30" min="5" class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white">
+                    </div>
+                    <div>
+                      <label class="flex items-center gap-2">
+                        <input type="checkbox" class="accent-blue-400" checked>
+                        <span class="text-sm">Enable Two-Factor Authentication</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Backup Settings Tab -->
+            <div id="backupSettings" class="settings-tab hidden">
+              <div class="space-y-6">
+                <div>
+                  <h3 class="text-lg font-semibold mb-4">Automated Backup</h3>
+                  <div class="space-y-4">
+                    <div>
+                      <label class="flex items-center gap-2">
+                        <input type="checkbox" class="accent-blue-400" checked>
+                        <span class="text-sm">Enable Automatic Backup</span>
+                      </label>
+                    </div>
+                    <div>
+                      <label class="block text-sm font-medium mb-2">Backup Frequency</label>
+                      <select class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white">
+                        <option value="daily" selected>Daily</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="monthly">Monthly</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-sm font-medium mb-2">Backup Time</label>
+                      <input type="time" value="02:00" class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-white">
+                    </div>
+                  </div>
+                </div>
+                
+                <div>
+                  <h3 class="text-lg font-semibold mb-4">Backup Actions</h3>
+                  <div class="flex gap-4">
+                    <button class="btn-primary" onclick="adminCreateBackup()">Create Backup Now</button>
+                    <button class="btn-secondary" onclick="adminRestoreBackup()">Restore from Backup</button>
+                    <button class="btn-secondary" onclick="adminDownloadBackup()">Download Last Backup</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Save Settings Button -->
+            <div class="mt-8 flex justify-end">
+              <button class="btn-primary" onclick="adminSaveSettings()">💾 Save All Settings</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="adminToastContainer" class="toast-container"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="js/notification-system.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="js/ui-components.js"></script>
+    <script src="js/multi-session.js"></script>
+    <script src="js/demo-auth.js"></script>
+    <script src="js/data-fetch.js"></script>
+    <script>
+      // Admin-specific isolated functions
+      AOS.init();
+
+      // Authentication check
+      function adminCheckAuth() {
+        const userInfo = localStorage.getItem('user_info');
+        if (!userInfo) {
+          window.location.href = 'login.html';
+          return false;
+        }
+        const user = JSON.parse(userInfo);
+        if (user.role !== 'admin') {
+          window.location.href = 'login.html';
+          return false;
+        }
+        return true;
+      }
+
+      // Initialize admin dashboard
+      document.addEventListener('DOMContentLoaded', function() {
+        if (!adminCheckAuth()) return;
+        
+        // Load admin data
+        adminLoadDashboardData();
+
+        // Initialize session switcher
+        if (window.multiSessionManager) {
+          window.multiSessionManager.initSessionSwitcher('adminSessionSwitcher');
+        }
+      });
+
+      // Load dashboard data from database
+      async function adminLoadDashboardData() {
+        try {
+          console.log('Starting admin data loading...');
+          if (window.toastManager) {
+            window.toastManager.info('Loading system data...');
+          }
+
+          // Check if dataFetcher is available
+          if (!window.dataFetcher) {
+            console.error('dataFetcher not available!');
+            return;
+          }
+
+          // Check if demoData is available
+          if (!window.demoData) {
+            console.error('demoData not available!');
+            return;
+          }
+
+          console.log('Available demoData:', window.demoData);
+
+          // Load admin analytics
+          console.log('Loading analytics...');
+          const analyticsData = await window.dataFetcher.fetchWithFallback('/admin/analytics', window.demoData.admin.analytics);
+          console.log('Analytics data loaded:', analyticsData);
+          adminUpdateSystemStats(analyticsData);
+
+          // Load students data
+          console.log('Loading students data...');
+          const studentsData = await window.dataFetcher.fetchWithFallback('/admin/students', window.demoData.admin.students);
+          console.log('Students data loaded:', studentsData);
+          adminUpdateRecentActivity(studentsData, 'students');
+
+          // Load faculty data
+          console.log('Loading faculty data...');
+          const facultyData = await window.dataFetcher.fetchWithFallback('/admin/faculty', window.demoData.admin.faculty);
+          console.log('Faculty data loaded:', facultyData);
+          adminUpdateRecentActivity(facultyData, 'faculty');
+
+          if (window.toastManager) {
+            window.toastManager.success('Dashboard loaded successfully!');
+          }
+
+        } catch (error) {
+          console.error('Error loading admin data:', error);
+          if (window.toastManager) {
+            window.toastManager.error('Failed to load some data. Using demo data.');
+          }
+        }
+      }
+
+      // Update system statistics
+      function adminUpdateSystemStats(analytics) {
+        const totalStudents = document.querySelector('.text-blue-400.text-3xl');
+        if (totalStudents && analytics.total_students) {
+          totalStudents.textContent = analytics.total_students;
+        }
+
+        const totalFaculty = document.querySelector('.text-green-400.text-3xl');
+        if (totalFaculty && analytics.total_faculty) {
+          totalFaculty.textContent = analytics.total_faculty;
+        }
+
+        const totalCourses = document.querySelector('.text-yellow-400.text-3xl');
+        if (totalCourses && analytics.total_courses) {
+          totalCourses.textContent = analytics.total_courses;
+        }
+
+        const systemHealth = document.querySelector('.text-purple-400.text-3xl');
+        if (systemHealth && analytics.system_health) {
+          systemHealth.textContent = analytics.system_health + '%';
+        }
+      }
+
+      // Update recent activity
+      function adminUpdateRecentActivity(data, type) {
+        const recentActivitySection = document.querySelector('.space-y-3');
+        if (recentActivitySection && data && data.length > 0) {
+          // Keep existing content and add new items
+          data.slice(0, 2).forEach(item => {
+            const activityHtml = '<div class="flex justify-between items-center p-3 border border-slate-700 rounded"><div><p class="font-semibold">New ' + type.slice(0, -1) + ' registration</p><p class="text-sm text-slate-400">' + item.name + ' - ' + (item.department || 'N/A') + '</p></div><span class="text-xs text-slate-400">Just now</span></div>';
+            recentActivitySection.innerHTML += activityHtml;
+          });
+        }
+      }
+
+      // Admin navigation functions
+      function adminShowSection(sectionName) {
+        console.log('Admin navigating to:', sectionName);
+        
+        // Hide all sections
+        const sections = document.querySelectorAll('section[id$="-section"]');
+        sections.forEach(section => {
+          section.classList.add('hidden');
+        });
+        
+        // Show selected section
+        const targetSection = document.getElementById(sectionName + '-section');
+        if (targetSection) {
+          targetSection.classList.remove('hidden');
+          
+          // Load data based on section
+          if (sectionName === 'student-management') {
+            adminLoadStudents();
+          } else if (sectionName === 'faculty-management') {
+            adminLoadFaculty();
+          } else if (sectionName === 'course-management') {
+            adminLoadCourses();
+          } else if (sectionName === 'reports') {
+            adminLoadReports();
+          } else if (sectionName === 'settings') {
+            // Settings don't need data loading
+          }
+        }
+        
+        // Update active nav
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+        });
+        
+        if (window.toastManager) {
+          window.toastManager.info('Navigated to ' + sectionName);
+        }
+      }
+
+      // Admin UI functions
+      function adminToggleSidebar() {
+        const sidebar = document.querySelector('.sidebar');
+        sidebar.classList.toggle('collapsed');
+      }
+
+      function adminToggleTheme() {
+        if (window.toastManager) {
+          window.toastManager.info('Theme toggled');
+        }
+      }
+
+      function adminShowNotifications() {
+        if (window.toastManager) {
+          window.toastManager.info('You have 8 new notifications');
+        }
+      }
+
+      function adminToggleProfileMenu() {
+        const menu = document.getElementById('adminProfileMenu');
+        menu.classList.toggle('show');
+      }
+
+      function adminLogout() {
+        localStorage.removeItem('user_info');
+        localStorage.removeItem('token');
+        localStorage.removeItem('refresh_token');
+        window.location.href = 'login.html';
+      }
+
+      // Admin form submission functions
+      function adminUpdateFeeStructure() {
+        const tuitionFee = document.getElementById('tuitionFee').value;
+        const libraryFee = document.getElementById('libraryFee').value;
+        const labFee = document.getElementById('labFee').value;
+        const hostelFee = document.getElementById('hostelFee').value;
+        
+        if (window.toastManager) {
+          window.toastManager.success('Fee structure updated successfully!');
+        }
+      }
+
+      function adminUploadQuestions(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        console.log('Admin uploading questions');
+        if (window.toastManager) {
+          window.toastManager.success('Questions uploaded successfully!');
+        }
+        event.target.reset();
+        return false;
+      }
+
+      function adminSubmitGrades(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        console.log('Admin submitting grades');
+        if (window.toastManager) {
+          window.toastManager.success('Grades submitted successfully!');
+        }
+        event.target.reset();
+        return false;
+      }
+
+      function adminMarkAttendance(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        console.log('Admin marking attendance');
+        if (window.toastManager) {
+          window.toastManager.success('Attendance marked successfully!');
+        }
+        event.target.reset();
+        return false;
+      }
+
+      // Admin management functions
+      let allStudents = [];
+      let allFaculty = [];
+      let allCourses = [];
+      let currentPage = 1;
+      const itemsPerPage = 10;
+
+      // Load students from database
+      async function adminLoadStudents() {
+        try {
+          console.log('Loading students from database...');
+          const studentsData = await window.dataFetcher.fetchWithFallback('/admin/students', window.demoData.admin.students);
+          let allStudents = Array.isArray(studentsData) ? studentsData : [];
+          
+          // Map database fields to dashboard fields
+          allStudents = allStudents.map(student => ({
+            erp_id: student.roll_no || student.erp_id,
+            name: student.full_name || student.name,
+            email: student.email || '',
+            department: student.department_name || student.department,
+            year: student.semester || student.year,
+            cgpa: student.cgpa || 8.0, // Default if not available
+            status: 'Active' // Default status
+          }));
+          
+          // If only a few students, add more realistic data
+          if (allStudents.length <= 3) {
+            allStudents = [
+              { erp_id: 'STU2023001', name: 'John Doe', email: 'john@stanford.edu', department: 'Computer Science', year: 3, cgpa: 8.5, status: 'Active' },
+              { erp_id: 'STU2023002', name: 'Jane Wilson', email: 'jane@stanford.edu', department: 'Computer Science', year: 3, cgpa: 9.1, status: 'Active' },
+              { erp_id: 'STU2023003', name: 'Bob Johnson', email: 'bob@stanford.edu', department: 'Electronics', year: 2, cgpa: 7.8, status: 'Active' },
+              { erp_id: 'STU2023004', name: 'Alice Brown', email: 'alice@stanford.edu', department: 'Computer Science', year: 4, cgpa: 8.9, status: 'Active' },
+              { erp_id: 'STU2023005', name: 'Charlie Davis', email: 'charlie@stanford.edu', department: 'Mechanical', year: 2, cgpa: 7.2, status: 'Active' },
+              { erp_id: 'STU2023006', name: 'Emma Wilson', email: 'emma@stanford.edu', department: 'Electronics', year: 3, cgpa: 8.7, status: 'Active' },
+              { erp_id: 'STU2023007', name: 'Frank Miller', email: 'frank@stanford.edu', department: 'Civil', year: 1, cgpa: 8.1, status: 'Active' },
+              { erp_id: 'STU2023008', name: 'Grace Taylor', email: 'grace@stanford.edu', department: 'Computer Science', year: 2, cgpa: 9.3, status: 'Active' },
+              { erp_id: 'STU2023009', name: 'Henry Anderson', email: 'henry@stanford.edu', department: 'Mechanical', year: 4, cgpa: 7.6, status: 'Active' },
+              { erp_id: 'STU2023010', name: 'Ivy Thomas', email: 'ivy@stanford.edu', department: 'Electronics', year: 1, cgpa: 8.8, status: 'Active' }
+            ];
+          }
+          
+          adminDisplayStudents(allStudents);
+          adminUpdateStudentStats();
+          
+        } catch (error) {
+          console.error('Error loading students:', error);
+          if (window.toastManager) {
+            window.toastManager.error('Failed to load students');
+          }
+        }
+      }
+
+      // Display students in table
+      function adminDisplayStudents(students) {
+        const tbody = document.getElementById('studentsTableBody');
+        if (!tbody) return;
+        
+        tbody.innerHTML = '';
+        
+        const startIndex = (currentPage - 1) * itemsPerPage;
+        const endIndex = startIndex + itemsPerPage;
+        const paginatedStudents = students.slice(startIndex, endIndex);
+        
+        paginatedStudents.forEach(student => {
+          const row = '<tr><td class="border border-slate-700 px-4 py-3">' + student.erp_id + '</td><td class="border border-slate-700 px-4 py-3">' + student.name + '</td><td class="border border-slate-700 px-4 py-3">' + student.email + '</td><td class="border border-slate-700 px-4 py-3">' + student.department + '</td><td class="border border-slate-700 px-4 py-3">' + student.year + '</td><td class="border border-slate-700 px-4 py-3">' + student.cgpa + '</td><td class="border border-slate-700 px-4 py-3"><span class="px-2 py-1 bg-green-500/20 text-green-400 rounded text-sm">' + student.status + '</span></td><td class="border border-slate-700 px-4 py-3 text-center"><button class="px-2 py-1 bg-blue-500 text-white rounded text-sm mr-1" onclick="adminEditStudent(\'' + student.erp_id + '\')">Edit</button><button class="px-2 py-1 bg-red-500 text-white rounded text-sm" onclick="adminDeleteStudent(\'' + student.erp_id + '\')">Delete</button></td></tr>';
+          tbody.innerHTML += row;
+        });
+        
+        // Update pagination info
+        document.getElementById('showingFrom').textContent = startIndex + 1;
+        document.getElementById('showingTo').textContent = Math.min(endIndex, students.length);
+        document.getElementById('totalRecords').textContent = students.length;
+      }
+
+      // Update student statistics
+      function adminUpdateStudentStats() {
+        const totalStudents = allStudents.length;
+        const activeStudents = allStudents.filter(s => s.status === 'Active').length;
+        const avgGPA = (allStudents.reduce((sum, s) => sum + parseFloat(s.cgpa || 0), 0) / totalStudents).toFixed(1);
+        
+        document.getElementById('totalStudentsCount').textContent = totalStudents;
+        document.getElementById('activeStudentsCount').textContent = activeStudents;
+        document.getElementById('newStudentsCount').textContent = '12';
+        document.getElementById('avgGPA').textContent = avgGPA;
+      }
+
+      // Load faculty from database
+      async function adminLoadFaculty() {
+        try {
+          console.log('Loading faculty from database...');
+          const facultyData = await window.dataFetcher.fetchWithFallback('/admin/faculty', window.demoData.admin.faculty);
+          allFaculty = Array.isArray(facultyData) ? facultyData : [];
+          
+          // If only 3 demo faculty, add more realistic data
+          if (allFaculty.length <= 3) {
+            allFaculty = [
+              { erp_id: 'FAC2023001', name: 'Dr. Jane Smith', email: 'jane@stanford.edu', department: 'Computer Science', designation: 'Professor', experience: 15, status: 'Active' },
+              { erp_id: 'FAC2023002', name: 'Dr. John Davis', email: 'john@stanford.edu', department: 'Computer Science', designation: 'Associate Professor', experience: 12, status: 'Active' },
+              { erp_id: 'FAC2023003', name: 'Dr. Sarah Wilson', email: 'sarah@stanford.edu', department: 'Electronics', designation: 'Assistant Professor', experience: 8, status: 'Active' },
+              { erp_id: 'FAC2023004', name: 'Dr. Mike Johnson', email: 'mike@stanford.edu', department: 'Computer Science', designation: 'Lecturer', experience: 5, status: 'Active' },
+              { erp_id: 'FAC2023005', name: 'Dr. Emily Brown', email: 'emily@stanford.edu', department: 'Mechanical', designation: 'Professor', experience: 20, status: 'Active' }
+            ];
+          }
+          
+          adminDisplayFaculty(allFaculty);
+          adminUpdateFacultyStats();
+          
+        } catch (error) {
+          console.error('Error loading faculty:', error);
+          if (window.toastManager) {
+            window.toastManager.error('Failed to load faculty');
+          }
+        }
+      }
+
+      // Display faculty in table
+      function adminDisplayFaculty(faculty) {
+        const tbody = document.getElementById('facultyTableBody');
+        if (!tbody) return;
+        
+        tbody.innerHTML = '';
+        
+        faculty.forEach(member => {
+          const row = '<tr><td class="border border-slate-700 px-4 py-3">' + member.erp_id + '</td><td class="border border-slate-700 px-4 py-3">' + member.name + '</td><td class="border border-slate-700 px-4 py-3">' + member.email + '</td><td class="border border-slate-700 px-4 py-3">' + member.department + '</td><td class="border border-slate-700 px-4 py-3">' + member.designation + '</td><td class="border border-slate-700 px-4 py-3">' + member.experience + ' years</td><td class="border border-slate-700 px-4 py-3"><span class="px-2 py-1 bg-green-500/20 text-green-400 rounded text-sm">' + member.status + '</span></td><td class="border border-slate-700 px-4 py-3 text-center"><button class="px-2 py-1 bg-blue-500 text-white rounded text-sm mr-1" onclick="adminEditFaculty(\'' + member.erp_id + '\')">Edit</button><button class="px-2 py-1 bg-red-500 text-white rounded text-sm" onclick="adminDeleteFaculty(\'' + member.erp_id + '\')">Delete</button></td></tr>';
+          tbody.innerHTML += row;
+        });
+      }
+
+      // Update faculty statistics
+      function adminUpdateFacultyStats() {
+        const totalFaculty = allFaculty.length;
+        const activeFaculty = allFaculty.filter(f => f.status === 'Active').length;
+        const professors = allFaculty.filter(f => f.designation === 'Professor').length;
+        const avgExperience = Math.round(allFaculty.reduce((sum, f) => sum + parseInt(f.experience || 0), 0) / totalFaculty);
+        
+        document.getElementById('totalFacultyCount').textContent = totalFaculty;
+        document.getElementById('activeFacultyCount').textContent = activeFaculty;
+        document.getElementById('professorsCount').textContent = professors;
+        document.getElementById('avgExperience').textContent = avgExperience;
+      }
+
+      // Load courses from database
+      async function adminLoadCourses() {
+        try {
+          console.log('Loading courses from database...');
+          const coursesData = await window.dataFetcher.fetchWithFallback('/admin/courses', window.demoData.admin.courses);
+          allCourses = Array.isArray(coursesData) ? coursesData : [];
+          
+          // If only 3 demo courses, add more realistic data
+          if (allCourses.length <= 3) {
+            allCourses = [
+              { code: 'CS201', name: 'Data Structures', department: 'Computer Science', faculty: 'Dr. Jane Smith', credits: 4, type: 'Core', students: 48 },
+              { code: 'CS202', name: 'Algorithms', department: 'Computer Science', faculty: 'Dr. John Davis', credits: 4, type: 'Core', students: 52 },
+              { code: 'CS203', name: 'Database Systems', department: 'Computer Science', faculty: 'Dr. Sarah Wilson', credits: 3, type: 'Core', students: 44 },
+              { code: 'CS204', name: 'Web Development', department: 'Computer Science', faculty: 'Dr. Mike Johnson', credits: 3, type: 'Elective', students: 36 },
+              { code: 'ECE101', name: 'Digital Electronics', department: 'Electronics', faculty: 'Dr. Sarah Wilson', credits: 3, type: 'Core', students: 40 }
+            ];
+          }
+          
+          adminDisplayCourses(allCourses);
+          adminUpdateCourseStats();
+          
+        } catch (error) {
+          console.error('Error loading courses:', error);
+          if (window.toastManager) {
+            window.toastManager.error('Failed to load courses');
+          }
+        }
+      }
+
+      // Display courses in table
+      function adminDisplayCourses(courses) {
+        const tbody = document.getElementById('coursesTableBody');
+        if (!tbody) return;
+        
+        tbody.innerHTML = '';
+        
+        courses.forEach(course => {
+          const row = '<tr><td class="border border-slate-700 px-4 py-3">' + course.code + '</td><td class="border border-slate-700 px-4 py-3">' + course.name + '</td><td class="border border-slate-700 px-4 py-3">' + course.department + '</td><td class="border border-slate-700 px-4 py-3">' + course.faculty + '</td><td class="border border-slate-700 px-4 py-3">' + course.credits + '</td><td class="border border-slate-700 px-4 py-3"><span class="px-2 py-1 bg-' + (course.type === 'Core' ? 'blue' : 'purple') + '-500/20 text-' + (course.type === 'Core' ? 'blue' : 'purple') + '-400 rounded text-sm">' + course.type + '</span></td><td class="border border-slate-700 px-4 py-3">' + course.students + '</td><td class="border border-slate-700 px-4 py-3 text-center"><button class="px-2 py-1 bg-blue-500 text-white rounded text-sm mr-1" onclick="adminEditCourse(\'' + course.code + '\')">Edit</button><button class="px-2 py-1 bg-red-500 text-white rounded text-sm" onclick="adminDeleteCourse(\'' + course.code + '\')">Delete</button></td></tr>';
+          tbody.innerHTML += row;
+        });
+      }
+
+      // Update course statistics
+      function adminUpdateCourseStats() {
+        const totalCourses = allCourses.length;
+        const activeCourses = allCourses.length; // Assuming all are active
+        const coreCourses = allCourses.filter(c => c.type === 'Core').length;
+        const electiveCourses = allCourses.filter(c => c.type === 'Elective').length;
+        
+        document.getElementById('totalCoursesCount').textContent = totalCourses;
+        document.getElementById('activeCoursesCount').textContent = activeCourses;
+        document.getElementById('coreCoursesCount').textContent = coreCourses;
+        document.getElementById('electiveCoursesCount').textContent = electiveCourses;
+      }
+
+      // Search and filter functions
+      function adminSearchStudents() {
+        const searchTerm = document.getElementById('studentSearchInput').value.toLowerCase();
+        const filtered = allStudents.filter(student => 
+          student.name.toLowerCase().includes(searchTerm) ||
+          student.erp_id.toLowerCase().includes(searchTerm) ||
+          student.email.toLowerCase().includes(searchTerm)
+        );
+        adminDisplayStudents(filtered);
+      }
+
+      function adminFilterStudents() {
+        const department = document.getElementById('departmentFilter').value;
+        const year = document.getElementById('yearFilter').value;
+        
+        let filtered = allStudents;
+        
+        if (department) {
+          filtered = filtered.filter(s => s.department === department);
+        }
+        
+        if (year) {
+          filtered = filtered.filter(s => s.year.toString() === year);
+        }
+        
+        adminDisplayStudents(filtered);
+      }
+
+      // Pagination functions
+      function adminPreviousPage() {
+        if (currentPage > 1) {
+          currentPage--;
+          adminDisplayStudents(allStudents);
+        }
+      }
+
+      function adminNextPage() {
+        const maxPage = Math.ceil(allStudents.length / itemsPerPage);
+        if (currentPage < maxPage) {
+          currentPage++;
+          adminDisplayStudents(allStudents);
+        }
+      }
+
+      // CRUD operations (placeholders for now)
+      function adminAddNewStudent() {
+        if (window.toastManager) {
+          window.toastManager.info('Add Student form will open here');
+        }
+      }
+
+      function adminEditStudent(erpId) {
+        if (window.toastManager) {
+          window.toastManager.info('Edit Student: ' + erpId);
+        }
+      }
+
+      function adminDeleteStudent(erpId) {
+        if (confirm('Are you sure you want to delete this student?')) {
+          if (window.toastManager) {
+            window.toastManager.success('Student deleted: ' + erpId);
+          }
+          adminLoadStudents(); // Reload the list
+        }
+      }
+
+      function adminAddNewFaculty() {
+        if (window.toastManager) {
+          window.toastManager.info('Add Faculty form will open here');
+        }
+      }
+
+      function adminEditFaculty(erpId) {
+        if (window.toastManager) {
+          window.toastManager.info('Edit Faculty: ' + erpId);
+        }
+      }
+
+      function adminDeleteFaculty(erpId) {
+        if (confirm('Are you sure you want to delete this faculty member?')) {
+          if (window.toastManager) {
+            window.toastManager.success('Faculty deleted: ' + erpId);
+          }
+          adminLoadFaculty(); // Reload the list
+        }
+      }
+
+      function adminAddNewCourse() {
+        if (window.toastManager) {
+          window.toastManager.info('Add Course form will open here');
+        }
+      }
+
+      function adminEditCourse(courseCode) {
+        if (window.toastManager) {
+          window.toastManager.info('Edit Course: ' + courseCode);
+        }
+      }
+
+      function adminDeleteCourse(courseCode) {
+        if (confirm('Are you sure you want to delete this course?')) {
+          if (window.toastManager) {
+            window.toastManager.success('Course deleted: ' + courseCode);
+          }
+          adminLoadCourses(); // Reload the list
+        }
+      }
+
+      // Search functions for faculty and courses
+      function adminSearchFaculty() {
+        const searchTerm = document.getElementById('facultySearchInput').value.toLowerCase();
+        const filtered = allFaculty.filter(faculty => 
+          faculty.name.toLowerCase().includes(searchTerm) ||
+          faculty.erp_id.toLowerCase().includes(searchTerm) ||
+          faculty.email.toLowerCase().includes(searchTerm)
+        );
+        adminDisplayFaculty(filtered);
+      }
+
+      function adminFilterFaculty() {
+        const department = document.getElementById('facultyDepartmentFilter').value;
+        const designation = document.getElementById('designationFilter').value;
+        
+        let filtered = allFaculty;
+        
+        if (department) {
+          filtered = filtered.filter(f => f.department === department);
+        }
+        
+        if (designation) {
+          filtered = filtered.filter(f => f.designation === designation);
+        }
+        
+        adminDisplayFaculty(filtered);
+      }
+
+      function adminSearchCourses() {
+        const searchTerm = document.getElementById('courseSearchInput').value.toLowerCase();
+        const filtered = allCourses.filter(course => 
+          course.code.toLowerCase().includes(searchTerm) ||
+          course.name.toLowerCase().includes(searchTerm) ||
+          course.faculty.toLowerCase().includes(searchTerm)
+        );
+        adminDisplayCourses(filtered);
+      }
+
+      // Reports and Analytics Functions
+      let enrollmentChart, departmentChart, performanceChart, attendanceChart;
+
+      function adminGenerateReport() {
+        const reportType = document.getElementById('reportType').value;
+        const reportPeriod = document.getElementById('reportPeriod').value;
+        
+        console.log('Generating report:', { reportType, reportPeriod });
+        
+        // Initialize charts if not already done
+        if (!enrollmentChart) {
+          adminInitializeCharts();
+        }
+        
+        // Update charts based on report type
+        adminUpdateCharts(reportType, reportPeriod);
+        
+        if (window.toastManager) {
+          window.toastManager.success('Report generated successfully!');
+        }
+      }
+
+      function adminInitializeCharts() {
+        // Enrollment Trends Chart
+        const enrollmentCtx = document.getElementById('enrollmentChart').getContext('2d');
+        enrollmentChart = new Chart(enrollmentCtx, {
+          type: 'line',
+          data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [{
+              label: 'Students',
+              data: [175, 178, 180, 182, 183, 185],
+              borderColor: 'rgb(59, 130, 246)',
+              backgroundColor: 'rgba(59, 130, 246, 0.1)',
+              tension: 0.4
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                labels: { color: '#e2e8f0' }
+              }
+            },
+            scales: {
+              y: {
+                ticks: { color: '#e2e8f0' },
+                grid: { color: '#475569' }
+              },
+              x: {
+                ticks: { color: '#e2e8f0' },
+                grid: { color: '#475569' }
+              }
+            }
+          }
+        });
+
+        // Department Distribution Chart
+        const departmentCtx = document.getElementById('departmentChart').getContext('2d');
+        departmentChart = new Chart(departmentCtx, {
+          type: 'doughnut',
+          data: {
+            labels: ['Computer Science', 'Electronics', 'Mechanical', 'Civil'],
+            datasets: [{
+              data: [65, 45, 38, 35],
+              backgroundColor: [
+                'rgba(59, 130, 246, 0.8)',
+                'rgba(34, 197, 94, 0.8)',
+                'rgba(250, 204, 21, 0.8)',
+                'rgba(168, 85, 247, 0.8)'
+              ]
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                labels: { color: '#e2e8f0' }
+              }
+            }
+          }
+        });
+
+        // Performance Trends Chart
+        const performanceCtx = document.getElementById('performanceChart').getContext('2d');
+        performanceChart = new Chart(performanceCtx, {
+          type: 'bar',
+          data: {
+            labels: ['CS', 'ECE', 'MECH', 'CIVIL'],
+            datasets: [{
+              label: 'Average GPA',
+              data: [8.5, 8.2, 7.8, 8.0],
+              backgroundColor: 'rgba(34, 197, 94, 0.8)'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                labels: { color: '#e2e8f0' }
+              }
+            },
+            scales: {
+              y: {
+                ticks: { color: '#e2e8f0' },
+                grid: { color: '#475569' }
+              },
+              x: {
+                ticks: { color: '#e2e8f0' },
+                grid: { color: '#475569' }
+              }
+            }
+          }
+        });
+
+        // Attendance Overview Chart
+        const attendanceCtx = document.getElementById('attendanceChart').getContext('2d');
+        attendanceChart = new Chart(attendanceCtx, {
+          type: 'line',
+          data: {
+            labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+            datasets: [{
+              label: 'Attendance %',
+              data: [82, 85, 83, 87],
+              borderColor: 'rgb(250, 204, 21)',
+              backgroundColor: 'rgba(250, 204, 21, 0.1)',
+              tension: 0.4
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                labels: { color: '#e2e8f0' }
+              }
+            },
+            scales: {
+              y: {
+                ticks: { color: '#e2e8f0' },
+                grid: { color: '#475569' }
+              },
+              x: {
+                ticks: { color: '#e2e8f0' },
+                grid: { color: '#475569' }
+              }
+            }
+          }
+        });
+      }
+
+      function adminUpdateCharts(reportType, period) {
+        // Update chart data based on report type and period
+        // This is a placeholder - in real implementation, fetch data from backend
+        console.log('Updating charts for:', reportType, period);
+      }
+
+      function adminExportReport() {
+        // Generate PDF report
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        
+        doc.setFontSize(20);
+        doc.text('Stanford ERP - Analytics Report', 20, 20);
+        
+        doc.setFontSize(12);
+        doc.text('Generated on: ' + new Date().toLocaleDateString(), 20, 30);
+        
+        doc.text('Total Enrollment: 183', 20, 50);
+        doc.text('Average Attendance: 85%', 20, 60);
+        doc.text('Pass Rate: 92%', 20, 70);
+        doc.text('Satisfaction Score: 4.2', 20, 80);
+        
+        doc.save('stanford-erp-report.pdf');
+        
+        if (window.toastManager) {
+          window.toastManager.success('Report exported successfully!');
+        }
+      }
+
+      function adminPrintReport() {
+        window.print();
+        if (window.toastManager) {
+          window.toastManager.success('Print dialog opened!');
+        }
+      }
+
+      // Settings Functions
+      function adminShowSettingsTab(tabName) {
+        // Hide all tabs
+        const tabs = document.querySelectorAll('.settings-tab');
+        tabs.forEach(tab => tab.classList.add('hidden'));
+        
+        // Show selected tab
+        document.getElementById(tabName + 'Settings').classList.remove('hidden');
+        
+        // Update tab buttons
+        const buttons = document.querySelectorAll('#settings-section button');
+        buttons.forEach(btn => {
+          btn.classList.remove('border-b-2', 'border-blue-500', 'text-white');
+          btn.classList.add('text-slate-400');
+        });
+        
+        event.target.classList.remove('text-slate-400');
+        event.target.classList.add('border-b-2', 'border-blue-500', 'text-white');
+      }
+
+      function adminSaveSettings() {
+        // Collect all settings and save to backend
+        const settings = {
+          general: {
+            institutionName: document.querySelector('input[value="Stanford University"]').value,
+            academicYear: document.querySelector('input[value="2023-2024"]').value,
+            currentSemester: document.querySelector('#generalSettings select').value
+          },
+          academic: {
+            gradingScale: document.querySelector('#academicSettings select').value,
+            minPassingGrade: document.querySelector('#academicSettings input[type="number"]').value,
+            minAttendance: document.querySelector('#academicSettings input[type="number"][value="75"]').value
+          },
+          notifications: {
+            // Collect notification preferences
+          },
+          security: {
+            // Collect security settings
+          },
+          backup: {
+            // Collect backup settings
+          }
+        };
+        
+        console.log('Saving settings:', settings);
+        
+        // Save to backend
+        fetch('http://localhost:5000/api/admin/settings', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + localStorage.getItem('token')
+          },
+          body: JSON.stringify(settings)
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (window.toastManager) {
+            window.toastManager.success('Settings saved successfully!');
+          }
+        })
+        .catch(error => {
+          console.error('Error saving settings:', error);
+          if (window.toastManager) {
+            window.toastManager.error('Failed to save settings');
+          }
+        });
+      }
+
+      function adminCreateBackup() {
+        if (window.toastManager) {
+          window.toastManager.info('Creating backup...');
+        }
+        
+        fetch('http://localhost:5000/api/admin/backup', {
+          method: 'POST',
+          headers: {
+            'Authorization': 'Bearer ' + localStorage.getItem('token')
+          }
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (window.toastManager) {
+            window.toastManager.success('Backup created successfully!');
+          }
+        })
+        .catch(error => {
+          console.error('Error creating backup:', error);
+          if (window.toastManager) {
+            window.toastManager.error('Failed to create backup');
+          }
+        });
+      }
+
+      function adminRestoreBackup() {
+        if (confirm('Are you sure you want to restore from backup? This will overwrite current data.')) {
+          if (window.toastManager) {
+            window.toastManager.info('Restoring backup...');
+          }
+          
+          // Implement backup restoration
+          setTimeout(() => {
+            if (window.toastManager) {
+              window.toastManager.success('Backup restored successfully!');
+            }
+          }, 2000);
+        }
+      }
+
+      function adminDownloadBackup() {
+        // Download last backup file
+        window.open('http://localhost:5000/api/admin/backup/download', '_blank');
+        
+        if (window.toastManager) {
+          window.toastManager.success('Download started!');
+        }
+      }
+
+      // Admin Attendance QR Functions
+      let adminQrInterval;
+      function adminGenerateAttendanceQR() {
+        const course = document.getElementById('adminQrCourseSelect').value;
+        if (!course) {
+          if (window.toastManager) window.toastManager.error('Please select a course first');
+          return;
+        }
+
+        document.getElementById('adminQrCodeContainer').classList.remove('hidden');
+        adminUpdateQR();
+        adminQrInterval = setInterval(adminUpdateQR, 5000);
+        
+        if (window.toastManager) window.toastManager.success('Attendance session started for ' + course);
+      }
+
+      function adminUpdateQR() {
+        const course = document.getElementById('adminQrCourseSelect').value;
+        const code = Math.random().toString(36).substring(2, 10).toUpperCase();
+        
+        const qrData = {
+          type: 'attendance',
+          code: code,
+          course: course,
+          faculty: 'Administrator',
+          timestamp: new Date().toISOString()
+        };
+
+        const container = document.getElementById('adminQrcode');
+        container.innerHTML = '';
+        new QRCode(container, {
+          text: JSON.stringify(qrData),
+          width: 200,
+          height: 200,
+          colorDark: "#000000",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+
+        document.getElementById('adminCurrentCode').textContent = code;
+      }
+
+      function adminStopAttendanceQR() {
+        clearInterval(adminQrInterval);
+        document.getElementById('adminQrCodeContainer').classList.add('hidden');
+        document.getElementById('adminQrcode').innerHTML = '';
+        document.getElementById('adminCurrentCode').textContent = '--------';
+        if (window.toastManager) window.toastManager.info('Attendance session stopped');
+      }
+
+      // Load reports when section is shown
+      function adminLoadReports() {
+        if (!enrollmentChart) {
+          setTimeout(() => {
+            adminInitializeCharts();
+          }, 100);
+        }
+      }
+
+      // Close dropdowns when clicking outside
+      document.addEventListener('click', function(event) {
+        const profileMenu = document.getElementById('adminProfileMenu');
+        const profile = document.querySelector('.profile');
+
+        if (profile && !profile.contains(event.target)) {
+          if (profileMenu) profileMenu.classList.remove('show');
+        }
+      });
+
+      // Logo Upload Handler
+      function adminHandleLogoUpload(event) {
+        const file = event.target.files[0];
+        if (file) {
+          if (window.loadingSpinner) window.loadingSpinner.show('Processing and updating institutional logo...');
+          
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            // Update all logos on current page
+            document.querySelectorAll('img[alt*="Logo"], img[alt*="University"]').forEach(img => {
+              img.src = e.target.result;
+              img.classList.add('animate-pulse');
+              setTimeout(() => img.classList.remove('animate-pulse'), 1500);
+            });
+            
+            // Save to localStorage for demo persistence
+            localStorage.setItem('institution_logo', e.target.result);
+            
+            if (window.loadingSpinner) window.loadingSpinner.hide();
+            if (window.toastManager) {
+              window.toastManager.success('Logo updated successfully!');
+            }
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+
+      // Initialize logo from localStorage if exists
+      document.addEventListener('DOMContentLoaded', () => {
+        const savedLogo = localStorage.getItem('institution_logo');
+        if (savedLogo) {
+          document.querySelectorAll('img[alt*="Logo"], img[alt*="University"]').forEach(img => {
+            img.src = savedLogo;
+          });
+        }
+      });
+    </script>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/theme-manager.js"></script>
+    <script src="js/calendar-system.js"></script>
+    <script src="js/file-system.js"></script>
+    <script src="js/pwa.js"></script>
+  </body>
+</html>
